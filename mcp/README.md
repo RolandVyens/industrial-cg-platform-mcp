@@ -7,7 +7,9 @@ Allows LLM assistants to interact with a running Blender Industrial CG Platform 
 
 ## Installation
 
-Install the MCP Server package:
+Install the MCP Server package in a dedicated Python virtual environment.
+The upstream `blmcp` module name is retained; the `uvx` client configuration
+in the repository README provides an isolated environment automatically.
 
 ```sh
 pip install ./mcp

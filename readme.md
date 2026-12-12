@@ -62,7 +62,10 @@ An MCP client launches this process and communicates with it over
 stdio. The server connects to the add-on's TCP socket to relay
 requests to Blender.
 
-Install from this repository (the command does not require a PyPI release):
+Install from this repository in a dedicated Python virtual environment (the
+command does not require a PyPI release). The fork retains the upstream
+`blmcp` Python module name; the `uvx` configuration below isolates the server
+from an existing official Blender MCP installation.
 
 ```sh
 pip install "git+https://github.com/RolandVyens/industrial-cg-platform-mcp.git@icp-blender-mcp-1.0.2#subdirectory=mcp"
