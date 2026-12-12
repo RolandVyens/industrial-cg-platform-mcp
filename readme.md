@@ -25,8 +25,15 @@ MCP Client  <= MCP/stdio =>  icp-blender-mcp  <= TCP socket =>  Blender ICP Add-
 Located in ``addon/blender_mcp_addon/``.
 
 A Blender extension that allows the MCP server to communicate with a
-running Blender instance. It must be installed and enabled for any of
-the MCP tools to work.
+running Blender instance. Enable **MCP (Industrial CG Platform)** in
+**Edit > Preferences > Add-ons**. The bridge is included in the Windows
+5.2.5 LTS and 5.3.1 packages and is disabled by default.
+
+Allow **Online Access** in Blender's System preferences to start the bridge.
+After enabling the extension, its **Auto Start** preference controls startup;
+otherwise use **Start MCP Bridge Server**. Offline Blender startup remains
+available and does not start a listener. Background `*_for_cli` tools use
+`BLENDER_PATH` and do not require the interactive bridge.
 
 The add-on provides a preferences panel for configuring the host, port,
 and an optional auto-start setting.
@@ -49,11 +56,42 @@ Connectivity
 ## MCP Server
 
 Located in ``mcp/blmcp/``, installed as a Python package with the
-entry point ``blender-mcp``.
+entry point ``icp-blender-mcp``.
 
 An MCP client launches this process and communicates with it over
 stdio. The server connects to the add-on's TCP socket to relay
 requests to Blender.
+
+Install from this repository (the command does not require a PyPI release):
+
+```sh
+pip install "git+https://github.com/RolandVyens/industrial-cg-platform-mcp.git@icp-blender-mcp-1.0.2#subdirectory=mcp"
+```
+
+For MCP clients that support a JSON configuration, `uvx` can launch the server:
+
+```json
+{
+  "mcpServers": {
+    "industrial-cg-platform": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/RolandVyens/industrial-cg-platform-mcp.git@icp-blender-mcp-1.0.2#subdirectory=mcp",
+        "icp-blender-mcp"
+      ],
+      "env": {
+        "BLENDER_PATH": "C:/path/to/industrial-cg-platform/blender.exe"
+      }
+    }
+  }
+}
+```
+
+Set `BLENDER_PATH` to the actual ICP executable for background tools. The
+interactive bridge defaults to `localhost:9876`; use `BLENDER_MCP_HOST` and
+`BLENDER_MCP_PORT` if you change the extension's Host or Port preferences.
+`get_icp_environment_info` checks the connected runtime and its ICP APIs.
 
 ``mcp/blmcp/data/``
    Data files bundled with the package.

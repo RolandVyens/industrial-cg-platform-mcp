@@ -12,14 +12,16 @@ Install the MCP Server package:
 ```sh
 pip install ./mcp
 # or from GitHub once published:
-pip install git+https://github.com/RolandVyens/industrial-cg-platform-mcp.git#subdirectory=mcp
+pip install "git+https://github.com/RolandVyens/industrial-cg-platform-mcp.git@icp-blender-mcp-1.0.2#subdirectory=mcp"
 ```
 
 Set `BLENDER_PATH` to your Industrial CG Platform `blender` executable if you use `*_for_cli` background tools.
 
 ### Add-on
 * Bundled with Industrial CG Platform 5.2.5 / 5.3.1 releases, or installable from `addon/blender_mcp_addon/`.
-* Enable the add-on in Blender Preferences (ensure Online Access is permitted or start with `--online-mode`).
+* Enable **MCP (Industrial CG Platform)** in **Edit > Preferences > Add-ons**. It is included but disabled by default.
+* Allow **Online Access** in System preferences, then use **Auto Start** or **Start MCP Bridge Server**. Offline startup does not start the bridge.
+* See the [repository README](https://github.com/RolandVyens/industrial-cg-platform-mcp#readme) for an `uvx` MCP client configuration. No PyPI publication is required for these Git installation commands.
 
 ## Examples
 
@@ -69,4 +71,4 @@ Depending on whether or not the RENDER context was used (as oppose to the VIEWPO
 See our privacy policy: https://www.blender.org/privacy-policy/
 
 ## Support
-For issues: https://projects.blender.org/lab/blender_mcp/issues
+For ICP issues: https://github.com/RolandVyens/industrial-cg-platform-mcp/issues
