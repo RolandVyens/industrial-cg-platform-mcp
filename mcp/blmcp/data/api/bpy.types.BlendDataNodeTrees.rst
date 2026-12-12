@@ -28,14 +28,14 @@ base class --- :class:`bpy_prop_collection`
            Texture Node Editor -- Edit textures using nodes.
       :type type: Literal['GeometryNodeTree', 'CompositorNodeTree', 'ShaderNodeTree', 'TextureNodeTree']
       :return: New node tree data-block
-      :rtype: :class:`NodeTree`
+      :rtype: :class:`NodeTree` | None
 
    .. method:: remove(tree, *, do_unlink=True, do_id_user=True, do_ui_user=True)
 
       Remove a node tree from the current blendfile
 
       :param tree: Node tree to remove (never None)
-      :type tree: :class:`NodeTree` | None
+      :type tree: :class:`NodeTree`
       :param do_unlink: Unlink all usages of this node tree before deleting it (optional)
       :type do_unlink: bool
       :param do_id_user: Decrement user counter of all data-blocks used by this node tree (optional)

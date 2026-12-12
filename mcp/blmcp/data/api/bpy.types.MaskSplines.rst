@@ -26,7 +26,7 @@ base class --- :class:`bpy_prop_collection`
 
       Add a new spline to the layer
 
-      :return: The newly created spline
+      :return: The newly created spline (never None)
       :rtype: :class:`MaskSpline`
 
    .. method:: remove(spline)
@@ -34,7 +34,7 @@ base class --- :class:`bpy_prop_collection`
       Remove a spline from a layer
 
       :param spline: The spline to remove (never None)
-      :type spline: :class:`MaskSpline` | None
+      :type spline: :class:`MaskSpline`
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

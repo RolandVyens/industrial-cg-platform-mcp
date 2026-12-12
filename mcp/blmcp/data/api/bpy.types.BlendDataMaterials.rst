@@ -16,7 +16,7 @@ base class --- :class:`bpy_prop_collection`
 
       :param name: New name for the data-block (never None)
       :type name: str
-      :return: New material data-block
+      :return: New material data-block (never None)
       :rtype: :class:`Material`
 
    .. method:: create_gpencil_data(material)
@@ -24,21 +24,21 @@ base class --- :class:`bpy_prop_collection`
       Add Grease Pencil material settings
 
       :param material: Material (never None)
-      :type material: :class:`Material` | None
+      :type material: :class:`Material`
 
    .. method:: remove_gpencil_data(material)
 
       Remove Grease Pencil material settings
 
       :param material: Material (never None)
-      :type material: :class:`Material` | None
+      :type material: :class:`Material`
 
    .. method:: remove(material, *, do_unlink=True, do_id_user=True, do_ui_user=True)
 
       Remove a material from the current blendfile
 
       :param material: Material to remove (never None)
-      :type material: :class:`Material` | None
+      :type material: :class:`Material`
       :param do_unlink: Unlink all usages of this material before deleting it (optional)
       :type do_unlink: bool
       :param do_id_user: Decrement user counter of all data-blocks used by this material (optional)

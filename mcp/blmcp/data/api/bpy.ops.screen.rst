@@ -191,6 +191,15 @@ Screen Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+.. function:: project_settings_show(*, section="General")
+
+   Create and manage projects
+
+   :param section: Active Section, Section to activate in Project Settings (optional, never None)
+   :type section: str
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+
 .. function:: quadview_size()
 
    Resize Quad View areas

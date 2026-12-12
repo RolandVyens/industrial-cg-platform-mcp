@@ -19,14 +19,14 @@ base class --- :class:`bpy_prop_collection`
       Add a new color to the palette
 
       :return: The newly created color
-      :rtype: :class:`PaletteColor`
+      :rtype: :class:`PaletteColor` | None
 
    .. method:: remove(color)
 
       Remove a color from the palette
 
       :param color: The color to remove (never None)
-      :type color: :class:`PaletteColor` | None
+      :type color: :class:`PaletteColor`
 
    .. method:: clear()
 

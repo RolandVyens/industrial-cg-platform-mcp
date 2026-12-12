@@ -9,6 +9,9 @@ Snap Element Items
 :GRID: Grid.
 
    Snap to grid.
+:ORIGIN: Origin.
+
+   Snap to origins.
 :VERTEX: Vertex.
 
    Snap to vertices.

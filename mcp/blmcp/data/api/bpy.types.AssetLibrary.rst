@@ -33,6 +33,12 @@ base class --- :class:`bpy_struct`
 
       :type: Literal['ALL', 'LOCAL', 'ESSENTIALS', 'ONLINE_ESSENTIALS', 'CUSTOM']
 
+   .. data:: user_library
+
+      The preferences entry defining this library, if there is one (readonly)
+
+      :type: :class:`UserAssetLibrary` | None
+
    .. classmethod:: online_assets_url()
 
       online_assets_url

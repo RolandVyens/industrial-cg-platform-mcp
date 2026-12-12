@@ -63,6 +63,12 @@ base class --- :class:`bpy_struct`
 
       :type: bool
 
+   .. attribute:: show_text_info
+
+      Display overlay text (default False)
+
+      :type: bool
+
    .. attribute:: show_timing
 
       Display each node's last execution time (default False)

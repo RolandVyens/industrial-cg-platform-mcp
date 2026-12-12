@@ -37,7 +37,7 @@ Object Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_ui/properties_data_modifier.py\:303 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_ui/properties_data_modifier.py#L303>`__
+   :File: `startup\bl_ui\properties_data_modifier.py\:304 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_ui\properties_data_modifier.py#L304>`__
 
 .. function:: add_named(*, linked=False, name="", session_uid=0, matrix=((0.0, 0.0, 0.0, 0.0), (0.0, 0.0, 0.0, 0.0), (0.0, 0.0, 0.0, 0.0), (0.0, 0.0, 0.0, 0.0)), drop_x=0, drop_y=0)
 
@@ -81,7 +81,7 @@ Object Operators
    :type align_axis: set[Literal['X', 'Y', 'Z']]
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/object_align.py\:386 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/object_align.py#L386>`__
+   :File: `startup\bl_operators\object_align.py\:386 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\object_align.py#L386>`__
 
 
 .. function:: anim_transforms_to_deltas()
@@ -90,7 +90,7 @@ Object Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/object.py\:839 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/object.py#L839>`__
+   :File: `startup\bl_operators\object.py\:839 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\object.py#L839>`__
 
 .. function:: armature_add(*, radius=1.0, enter_editmode=False, align='WORLD', location=(0.0, 0.0, 0.0), rotation=(0.0, 0.0, 0.0), scale=(0.0, 0.0, 0.0))
 
@@ -128,7 +128,7 @@ Object Operators
    :type process_bones: bool
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/object.py\:1001 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/object.py#L1001>`__
+   :File: `startup\bl_operators\object.py\:1001 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\object.py#L1001>`__
 
 
 .. function:: bake(*, type='COMBINED', pass_filter=set(), filepath="", width=512, height=512, margin=16, margin_type='EXTEND', use_selected_to_active=False, max_ray_distance=0.0, cage_extrusion=0.0, cage_object="", normal_space='TANGENT', normal_r='POS_X', normal_g='POS_Y', normal_b='POS_Z', target='IMAGE_TEXTURES', save_mode='INTERNAL', use_clear=False, use_cage=False, use_split_materials=False, use_automatic_name=False, uv_layer="")
@@ -387,7 +387,7 @@ Object Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/copy_global_transform.py\:150 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/copy_global_transform.py#L150>`__
+   :File: `startup\bl_operators\copy_global_transform.py\:151 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\copy_global_transform.py#L151>`__
 
 .. function:: copy_relative_transform()
 
@@ -395,7 +395,7 @@ Object Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/copy_global_transform.py\:180 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/copy_global_transform.py#L180>`__
+   :File: `startup\bl_operators\copy_global_transform.py\:181 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\copy_global_transform.py#L181>`__
 
 .. function:: correctivesmooth_bind(*, modifier="")
 
@@ -613,7 +613,7 @@ Object Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/copy_global_transform.py\:639 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/copy_global_transform.py#L639>`__
+   :File: `startup\bl_operators\copy_global_transform.py\:640 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\copy_global_transform.py#L640>`__
 
 .. function:: drop_geometry_nodes(*, session_uid=0, show_datablock_in_modifier=True)
 
@@ -862,7 +862,7 @@ Object Operators
    :type use_scale: bool
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/copy_global_transform.py\:639 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/copy_global_transform.py#L639>`__
+   :File: `startup\bl_operators\copy_global_transform.py\:640 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\copy_global_transform.py#L640>`__
 
 
 .. function:: forcefield_toggle()
@@ -950,7 +950,7 @@ Object Operators
    :type use_selected_objects: bool
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/geometry_nodes.py\:262 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/geometry_nodes.py#L262>`__
+   :File: `startup\bl_operators\geometry_nodes.py\:262 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\geometry_nodes.py#L262>`__
 
 
 .. function:: grease_pencil_add(*, type='EMPTY', use_in_front=True, stroke_depth_offset=0.05, use_lights=True, stroke_depth_order='3D', radius=1.0, align='WORLD', location=(0.0, 0.0, 0.0), rotation=(0.0, 0.0, 0.0), scale=(0.0, 0.0, 0.0))
@@ -1073,7 +1073,7 @@ Object Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/object.py\:743 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/object.py#L743>`__
+   :File: `startup\bl_operators\object.py\:743 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\object.py#L743>`__
 
 .. function:: hide_view_clear(*, select=True)
 
@@ -1159,7 +1159,7 @@ Object Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/object.py\:936 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/object.py#L936>`__
+   :File: `startup\bl_operators\object.py\:936 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\object.py#L936>`__
 
 .. function:: instance_offset_from_object()
 
@@ -1167,7 +1167,7 @@ Object Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/object.py\:968 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/object.py#L968>`__
+   :File: `startup\bl_operators\object.py\:968 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\object.py#L968>`__
 
 .. function:: instance_offset_to_cursor()
 
@@ -1175,7 +1175,7 @@ Object Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/object.py\:951 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/object.py#L951>`__
+   :File: `startup\bl_operators\object.py\:951 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\object.py#L951>`__
 
 .. function:: isolate_type_render()
 
@@ -1183,7 +1183,7 @@ Object Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/object.py\:723 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/object.py#L723>`__
+   :File: `startup\bl_operators\object.py\:723 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\object.py#L723>`__
 
 .. function:: join()
 
@@ -1206,7 +1206,7 @@ Object Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/object.py\:623 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/object.py#L623>`__
+   :File: `startup\bl_operators\object.py\:623 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\object.py#L623>`__
 
 .. function:: laplaciandeform_bind(*, modifier="")
 
@@ -1315,7 +1315,7 @@ Object Operators
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 .. function:: light_linking_receivers_link(*, link_state='INCLUDE')
 
-   Light link selected receivers to the active emitter object
+   Light link selected objects to the active emitter object
 
    :param link_state: Link State, State of the light linking (optional)
 
@@ -1452,7 +1452,7 @@ Object Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/object.py\:706 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/object.py#L706>`__
+   :File: `startup\bl_operators\object.py\:706 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\object.py#L706>`__
 
 .. function:: make_links_data(*, type='OBDATA')
 
@@ -2074,7 +2074,7 @@ Object Operators
    :type use_relative: bool
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/copy_global_transform.py\:325 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/copy_global_transform.py#L325>`__
+   :File: `startup\bl_operators\copy_global_transform.py\:326 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\copy_global_transform.py#L326>`__
 
 
 .. function:: paths_calculate(*, display_type='RANGE', range='SCENE')
@@ -2193,7 +2193,7 @@ Object Operators
    :type fade: bool
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/object_quick_effects.py\:280 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/object_quick_effects.py#L280>`__
+   :File: `startup\bl_operators\object_quick_effects.py\:274 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\object_quick_effects.py#L274>`__
 
 
 .. function:: quick_fur(*, density='MEDIUM', length=0.1, radius=0.001, view_percentage=1.0, apply_hair_guides=True, use_noise=True, use_frizz=True)
@@ -2216,7 +2216,7 @@ Object Operators
    :type use_frizz: bool
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/object_quick_effects.py\:103 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/object_quick_effects.py#L103>`__
+   :File: `startup\bl_operators\object_quick_effects.py\:92 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\object_quick_effects.py#L92>`__
 
 
 .. function:: quick_liquid(*, show_flows=False)
@@ -2227,7 +2227,7 @@ Object Operators
    :type show_flows: bool
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/object_quick_effects.py\:556 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/object_quick_effects.py#L556>`__
+   :File: `startup\bl_operators\object_quick_effects.py\:550 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\object_quick_effects.py#L550>`__
 
 
 .. function:: quick_smoke(*, style='SMOKE', show_flows=False)
@@ -2240,7 +2240,7 @@ Object Operators
    :type show_flows: bool
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/object_quick_effects.py\:454 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/object_quick_effects.py#L454>`__
+   :File: `startup\bl_operators\object_quick_effects.py\:448 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\object_quick_effects.py#L448>`__
 
 
 .. function:: randomize_transform(*, random_seed=0, use_delta=False, use_loc=True, loc=(0.0, 0.0, 0.0), use_rot=True, rot=(0.0, 0.0, 0.0), use_scale=True, scale_even=False, scale=(1.0, 1.0, 1.0))
@@ -2267,7 +2267,7 @@ Object Operators
    :type scale: Sequence[float]
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/object_randomize_transform.py\:163 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/object_randomize_transform.py#L163>`__
+   :File: `startup\bl_operators\object_randomize_transform.py\:163 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\object_randomize_transform.py#L163>`__
 
 
 .. function:: reset_override_library()
@@ -2331,7 +2331,7 @@ Object Operators
    :type extend: bool
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/object.py\:124 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/object.py#L124>`__
+   :File: `startup\bl_operators\object.py\:124 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\object.py#L124>`__
 
 
 .. function:: select_grouped(*, extend=False, type='CHILDREN_RECURSIVE')
@@ -2378,7 +2378,7 @@ Object Operators
    :type extend: bool
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/object.py\:174 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/object.py#L174>`__
+   :File: `startup\bl_operators\object.py\:174 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\object.py#L174>`__
 
 
 .. function:: select_less()
@@ -2425,7 +2425,7 @@ Object Operators
    :type extend: bool
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/object.py\:45 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/object.py#L45>`__
+   :File: `startup\bl_operators\object.py\:45 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\object.py#L45>`__
 
 
 .. function:: select_random(*, ratio=0.5, seed=0, action='SELECT')
@@ -2557,7 +2557,7 @@ Object Operators
 
    Add shape key to the object
 
-   :param from_mix: From Mix, Create the new shape key from the existing mix of keys (optional)
+   :param from_mix: From Mix, Create a new shape key from the visual result of existing mix of keys (optional)
    :type from_mix: bool
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
@@ -2596,13 +2596,14 @@ Object Operators
 
 .. function:: shape_key_make_basis()
 
-   Make this shape key the new basis key, effectively applying it to the mesh. Note that this applies the shape key at its 100% value
+   Make the active shape key the new basis key, effectively applying it to the mesh.
+   Note that this applies the shape key at its 100% value
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 .. function:: shape_key_mirror(*, use_topology=False)
 
-   Mirror the current shape key along the local X axis
+   Mirror the active shape key along the local X axis
 
    :param use_topology: Topology Mirror, Use topology based mirroring (for when both sides of mesh have matching, unique topology) (optional)
    :type use_topology: bool
@@ -2629,7 +2630,7 @@ Object Operators
 
 .. function:: shape_key_remove(*, all=False, apply_mix=False)
 
-   Remove shape key from the object
+   Remove selected shape keys from the object
 
    :param all: All, Remove all shape keys (optional)
    :type all: bool
@@ -2661,7 +2662,7 @@ Object Operators
    :type use_clamp: bool
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/object.py\:515 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/object.py#L515>`__
+   :File: `startup\bl_operators\object.py\:515 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\object.py#L515>`__
 
 
 .. function:: simulation_nodes_cache_bake(*, selected=False)
@@ -2762,7 +2763,7 @@ Object Operators
    :type ensure_modifier: bool
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/object.py\:242 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/object.py#L242>`__
+   :File: `startup\bl_operators\object.py\:242 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\object.py#L242>`__
 
 
 .. function:: surfacedeform_bind(*, modifier="")
@@ -2774,12 +2775,12 @@ Object Operators
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
-.. function:: text_add(*, radius=1.0, enter_editmode=False, align='WORLD', location=(0.0, 0.0, 0.0), rotation=(0.0, 0.0, 0.0), scale=(0.0, 0.0, 0.0))
+.. function:: text_add(*, size=1.0, enter_editmode=False, align='WORLD', location=(0.0, 0.0, 0.0), rotation=(0.0, 0.0, 0.0), scale=(0.0, 0.0, 0.0))
 
    Add a text object to the scene
 
-   :param radius: Radius, (in [0, inf], optional)
-   :type radius: float
+   :param size: Size, (in [0, inf], optional)
+   :type size: float
    :param enter_editmode: Enter Edit Mode, Enter edit mode when adding this object (optional)
    :type enter_editmode: bool
    :param align: Align, The alignment of the new object (optional)
@@ -2888,7 +2889,7 @@ Object Operators
    :type reset_values: bool
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/object.py\:777 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/object.py#L777>`__
+   :File: `startup\bl_operators\object.py\:777 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\object.py#L777>`__
 
 
 .. function:: unlink_data()
@@ -3213,7 +3214,7 @@ Object Operators
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
-.. function:: volume_import(*, filepath="", directory="", files=None, hide_props_region=True, check_existing=False, filter_blender=False, filter_backup=False, filter_image=False, filter_movie=False, filter_python=False, filter_font=False, filter_sound=False, filter_text=False, filter_archive=False, filter_btx=False, filter_alembic=False, filter_usd=False, filter_obj=False, filter_volume=True, filter_folder=True, filter_blenlib=False, filemode=9, relative_path=True, display_type='DEFAULT', sort_method='', use_sequence_detection=True, align='WORLD', location=(0.0, 0.0, 0.0), rotation=(0.0, 0.0, 0.0), scale=(0.0, 0.0, 0.0))
+.. function:: volume_import(*, filepath="", directory="", files=(), hide_props_region=True, check_existing=False, filter_blender=False, filter_backup=False, filter_image=False, filter_movie=False, filter_python=False, filter_font=False, filter_sound=False, filter_text=False, filter_archive=False, filter_btx=False, filter_alembic=False, filter_usd=False, filter_obj=False, filter_volume=True, filter_folder=True, filter_blenlib=False, filemode=9, relative_path=True, display_type='DEFAULT', sort_method='', use_sequence_detection=True, align='WORLD', location=(0.0, 0.0, 0.0), rotation=(0.0, 0.0, 0.0), scale=(0.0, 0.0, 0.0))
 
    Import OpenVDB volume file
 
@@ -3221,8 +3222,8 @@ Object Operators
    :type filepath: str
    :param directory: Directory, Directory of the file (optional, never None)
    :type directory: str
-   :param files: Files, (optional)
-   :type files: :class:`bpy_prop_collection`\ [:class:`OperatorFileListElement`] | None
+   :param files: Files, (optional, :class:`bpy.types.OperatorFileListElement` properties)
+   :type files: Sequence[dict[str, Any]]
    :param hide_props_region: Hide Operator Properties, Collapse the region displaying the operator settings (optional)
    :type hide_props_region: bool
    :param check_existing: Check Existing, Check and warn on overwriting existing files (optional)

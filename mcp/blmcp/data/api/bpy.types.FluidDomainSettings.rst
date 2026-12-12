@@ -189,6 +189,12 @@ base class --- :class:`bpy_struct`
 
       :type: float
 
+   .. data:: color_grid
+
+      Smoke color grid (array of 32 items, in [-inf, inf], default (0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0), readonly)
+
+      :type: :class:`bpy_prop_array`\ [float]
+
    .. data:: color_ramp
 
       (readonly)
@@ -212,6 +218,12 @@ base class --- :class:`bpy_struct`
       Delete fluid inside obstacles (default False)
 
       :type: bool
+
+   .. data:: density_grid
+
+      Smoke density grid (array of 32 items, in [-inf, inf], default (0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0), readonly)
+
+      :type: :class:`bpy_prop_array`\ [float]
 
    .. attribute:: display_interpolation
 
@@ -272,6 +284,12 @@ base class --- :class:`bpy_struct`
       Generate and export Mantaflow script from current domain settings during bake. This is only needed if you plan to analyze the cache (e.g. view grids, velocity vectors, particles) in Mantaflow directly (outside of Blender) after baking the simulation. (default False)
 
       :type: bool
+
+   .. data:: flame_grid
+
+      Smoke flame grid (array of 32 items, in [-inf, inf], default (0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0), readonly)
+
+      :type: :class:`bpy_prop_array`\ [float]
 
    .. attribute:: flame_ignition
 
@@ -460,6 +478,12 @@ base class --- :class:`bpy_struct`
 
       :type: bool
 
+   .. data:: heat_grid
+
+      Smoke heat grid (array of 32 items, in [-inf, inf], default (0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0), readonly)
+
+      :type: :class:`bpy_prop_array`\ [float]
+
    .. attribute:: highres_sampling
 
       Method for sampling the high resolution flow (default ``'FULLSAMPLE'``)
@@ -575,14 +599,16 @@ base class --- :class:`bpy_struct`
 
    .. attribute:: openvdb_cache_compress_type
 
-      Compression method to be used (default ``'ZIP'``)
+      Compression method to be used (default ``'BLOSC'``)
 
       - ``ZIP``
         Zip -- Effective but slow compression.
+      - ``BLOSC``
+        Blosc -- Multithreaded compression, similar in size and quality as 'Zip'.
       - ``NONE``
         None -- Do not use any compression.
 
-      :type: Literal['ZIP', 'NONE']
+      :type: Literal['ZIP', 'BLOSC', 'NONE']
 
    .. attribute:: openvdb_data_depth
 
@@ -818,6 +844,12 @@ base class --- :class:`bpy_struct`
 
       :type: int
 
+   .. data:: temperature_grid
+
+      Smoke temperature grid, range 0 to 1 represents 0 to 1000K (array of 32 items, in [-inf, inf], default (0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0), readonly)
+
+      :type: :class:`bpy_prop_array`\ [float]
+
    .. attribute:: time_scale
 
       Adjust simulation speed (in [0.0001, 10], default 1.0)
@@ -1035,6 +1067,12 @@ base class --- :class:`bpy_struct`
       Show Z-component of MAC Grid (default True)
 
       :type: bool
+
+   .. data:: velocity_grid
+
+      Smoke velocity grid (array of 32 items, in [-inf, inf], default (0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0), readonly)
+
+      :type: :class:`bpy_prop_array`\ [float]
 
    .. attribute:: velocity_scale
 

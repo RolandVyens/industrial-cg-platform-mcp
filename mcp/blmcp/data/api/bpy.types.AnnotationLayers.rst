@@ -30,7 +30,7 @@ base class --- :class:`bpy_prop_collection`
       :type name: str
       :param set_active: Set Active, Set the newly created layer to the active layer (optional)
       :type set_active: bool
-      :return: The newly created layer
+      :return: The newly created layer (never None)
       :rtype: :class:`AnnotationLayer`
 
    .. method:: remove(layer)
@@ -38,7 +38,7 @@ base class --- :class:`bpy_prop_collection`
       Remove a annotation layer
 
       :param layer: The layer to remove (never None)
-      :type layer: :class:`AnnotationLayer` | None
+      :type layer: :class:`AnnotationLayer`
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

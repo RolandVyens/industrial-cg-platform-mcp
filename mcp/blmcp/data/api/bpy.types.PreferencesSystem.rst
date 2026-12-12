@@ -105,12 +105,6 @@ base class --- :class:`bpy_struct`
 
       :type: int
 
-   .. attribute:: geometry_nodes_stack_limit
-
-      Approximate maximum size of the call stack used by Geometry Nodes. For example, this corresponds to the number of allowed nested node groups. Setting this too high can result in crashes caused by running out of stack memory. (in [1, inf], default 100)
-
-      :type: int
-
    .. attribute:: gl_clip_alpha
 
       Clip alpha below this threshold in the 3D textured view (in [0, 1], default 0.004)
@@ -125,7 +119,7 @@ base class --- :class:`bpy_struct`
 
    .. attribute:: gpu_backend
 
-      GPU backend to use (requires restarting Blender for changes to take effect) (default ``'OPENGL'``)
+      GPU backend to use (requires restarting Blender for changes to take effect) (default ``'VULKAN'``)
 
       - ``OPENGL``
         OpenGL -- Use OpenGL backend.
@@ -157,6 +151,12 @@ base class --- :class:`bpy_struct`
 
       :type: bool
 
+   .. data:: legacy_compute_device_type
+
+      For backwards compatibility only (in [-inf, inf], default 0, readonly)
+
+      :type: int
+
    .. attribute:: light_ambient
 
       Color of the ambient light that uniformly lit the scene (array of 3 items, in [0, inf], default (0.0, 0.0, 0.0))
@@ -178,6 +178,12 @@ base class --- :class:`bpy_struct`
    .. attribute:: network_timeout
 
       The time in seconds to wait for online operations before a connection may fail with a time-out error. Zero uses the systems default. (in [0, 255], default 0)
+
+      :type: int
+
+   .. attribute:: nodes_stack_limit
+
+      Approximate maximum size of the call stack used by node group evaluation. For example, this corresponds to the number of allowed nested node groups. Setting this too high can result in crashes caused by running out of stack memory. (in [1, inf], default 100)
 
       :type: int
 
@@ -269,6 +275,12 @@ base class --- :class:`bpy_struct`
 
       :type: bool
 
+   .. attribute:: use_hardware_video_decoding
+
+      Use the GPU to decode videos when supported. Videos that are already open are not affected (default False)
+
+      :type: bool
+
    .. attribute:: use_online_access
 
       Allow Blender to access the internet. Add-ons that follow this setting will only connect to the internet if enabled. However, Blender cannot prevent third-party add-ons from violating this rule. (default False)
@@ -284,6 +296,12 @@ base class --- :class:`bpy_struct`
    .. attribute:: use_region_overlap
 
       Display tool/property regions over the main region (default True)
+
+      :type: bool
+
+   .. attribute:: use_rt_shadows
+
+      Enable raytraced shadows. Requires Vulkan and a GPU with hardware raytracing support (default False)
 
       :type: bool
 
@@ -304,6 +322,23 @@ base class --- :class:`bpy_struct`
       Time since last access of a GL vertex buffer object in seconds after which it is freed (set to 0 to keep VBO allocated) (in [0, 3600], default 120)
 
       :type: int
+
+   .. attribute:: video_decoding_device
+
+      Force a specific hardware device to decode videos with. Videos that are already open are not affected (default ``'AUTOMATIC'``)
+
+      - ``AUTOMATIC``
+        Automatic -- Use the first device that supports the video.
+      - ``VIDEOTOOLBOX``
+        VideoToolbox.
+      - ``D3D11VA``
+        Direct3D 11.
+      - ``CUDA``
+        CUDA.
+      - ``VULKAN``
+        Vulkan.
+
+      :type: Literal['AUTOMATIC', 'VIDEOTOOLBOX', 'D3D11VA', 'CUDA', 'VULKAN']
 
    .. attribute:: viewport_aa
 

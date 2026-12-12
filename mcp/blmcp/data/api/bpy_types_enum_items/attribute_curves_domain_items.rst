@@ -3,7 +3,8 @@
 Attribute Curves Domain Items
 #############################
 
-:POINT: Control Point.
+:POINT: Point.
 
-:CURVE: Curve.
+   Vertex or point.
+:CURVE: Spline.
 

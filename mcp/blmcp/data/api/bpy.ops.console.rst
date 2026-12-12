@@ -9,7 +9,7 @@ Console Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/console.py\:61 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/console.py#L61>`__
+   :File: `startup\bl_operators\console.py\:61 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\console.py#L61>`__
 
 .. function:: banner()
 
@@ -17,7 +17,7 @@ Console Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/console.py\:104 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/console.py#L104>`__
+   :File: `startup\bl_operators\console.py\:104 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\console.py#L104>`__
 
 .. function:: clear(*, scrollback=True, history=False)
 
@@ -51,7 +51,7 @@ Console Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/console.py\:82 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/console.py#L82>`__
+   :File: `startup\bl_operators\console.py\:82 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\console.py#L82>`__
 
 .. function:: delete(*, type='NEXT_CHARACTER')
 
@@ -70,7 +70,7 @@ Console Operators
    :type interactive: bool
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/console.py\:38 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/console.py#L38>`__
+   :File: `startup\bl_operators\console.py\:38 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\console.py#L38>`__
 
 
 .. function:: history_append(*, text="", current_character=0, remove_duplicates=False)
@@ -124,7 +124,7 @@ Console Operators
    :type language: str
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/console.py\:136 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/console.py#L136>`__
+   :File: `startup\bl_operators\console.py\:136 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\console.py#L136>`__
 
 
 .. function:: move(*, type='LINE_BEGIN', select=False)

@@ -12,7 +12,7 @@ base classes --- :class:`bpy_struct`, :class:`Constraint`
 
    .. attribute:: free_axis
 
-      The free scaling axis of the object (default ``'SAMEVOL_X'``)
+      The free scaling axis of the object (default ``'SAMEVOL_Y'``)
 
       :type: Literal['SAMEVOL_X', 'SAMEVOL_Y', 'SAMEVOL_Z']
 
@@ -31,7 +31,7 @@ base classes --- :class:`bpy_struct`, :class:`Constraint`
 
    .. attribute:: volume
 
-      Volume of the bone at rest (in [0, inf], default 0.0)
+      Volume of the bone at rest (in [0, inf], default 1.0)
 
       :type: float
 

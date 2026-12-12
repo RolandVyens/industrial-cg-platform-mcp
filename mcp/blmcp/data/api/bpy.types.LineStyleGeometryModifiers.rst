@@ -18,7 +18,7 @@ base class --- :class:`bpy_prop_collection`
       :type name: str
       :param type: Geometry modifier type to add
       :type type: Literal[:ref:`rna_enum_linestyle_geometry_modifier_type_items`]
-      :return: Newly added geometry modifier
+      :return: Newly added geometry modifier (never None)
       :rtype: :class:`LineStyleGeometryModifier`
 
    .. method:: remove(modifier)
@@ -26,7 +26,7 @@ base class --- :class:`bpy_prop_collection`
       Remove a geometry modifier from line style
 
       :param modifier: Geometry modifier to remove (never None)
-      :type modifier: :class:`LineStyleGeometryModifier` | None
+      :type modifier: :class:`LineStyleGeometryModifier`
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

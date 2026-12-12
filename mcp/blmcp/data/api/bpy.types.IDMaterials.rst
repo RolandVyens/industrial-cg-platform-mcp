@@ -24,7 +24,7 @@ base class --- :class:`bpy_prop_collection`
       :param index: Index of material to remove (in [-32766, 32766], optional)
       :type index: int
       :return: Material to remove
-      :rtype: :class:`Material`
+      :rtype: :class:`Material` | None
 
    .. method:: clear()
 

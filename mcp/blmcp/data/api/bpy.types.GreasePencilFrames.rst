@@ -16,7 +16,7 @@ base class --- :class:`bpy_prop_collection`
 
       :param frame_number: Frame Number, The frame on which the drawing appears (in [-1048574, 1048574])
       :type frame_number: int
-      :return: The newly created frame
+      :return: The newly created frame (never None)
       :rtype: :class:`GreasePencilFrame`
 
    .. method:: remove(frame_number)
@@ -37,7 +37,7 @@ base class --- :class:`bpy_prop_collection`
       :param instance_drawing: Instance Drawing, Let the copied frame use the same drawing as the source (optional)
       :type instance_drawing: bool
       :return: The newly copied frame
-      :rtype: :class:`GreasePencilFrame`
+      :rtype: :class:`GreasePencilFrame` | None
 
    .. method:: move(from_frame_number, to_frame_number)
 
@@ -48,7 +48,7 @@ base class --- :class:`bpy_prop_collection`
       :param to_frame_number: Target Frame Number, The frame number to move the frame to (in [-1048574, 1048574])
       :type to_frame_number: int
       :return: The moved frame
-      :rtype: :class:`GreasePencilFrame`
+      :rtype: :class:`GreasePencilFrame` | None
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

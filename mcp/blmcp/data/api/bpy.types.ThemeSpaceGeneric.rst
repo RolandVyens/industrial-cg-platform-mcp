@@ -21,18 +21,6 @@ base class --- :class:`bpy_struct`
 
       :type: :class:`bpy_prop_array`\ [float]
 
-   .. attribute:: header_text
-
-      (array of 3 items, in [0, 1], default (0.0, 0.0, 0.0))
-
-      :type: :class:`mathutils.Color`
-
-   .. attribute:: header_text_hi
-
-      (array of 3 items, in [0, 1], default (0.0, 0.0, 0.0))
-
-      :type: :class:`mathutils.Color`
-
    .. attribute:: text
 
       (array of 3 items, in [0, 1], default (0.0, 0.0, 0.0))
@@ -40,12 +28,6 @@ base class --- :class:`bpy_struct`
       :type: :class:`mathutils.Color`
 
    .. attribute:: text_hi
-
-      (array of 3 items, in [0, 1], default (0.0, 0.0, 0.0))
-
-      :type: :class:`mathutils.Color`
-
-   .. attribute:: title
 
       (array of 3 items, in [0, 1], default (0.0, 0.0, 0.0))
 

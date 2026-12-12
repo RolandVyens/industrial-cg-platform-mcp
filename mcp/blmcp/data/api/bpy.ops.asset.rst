@@ -28,7 +28,7 @@ Asset Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `addons_core/pose_library/operators.py\:103 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core/pose_library/operators.py#L103>`__
+   :File: `addons_core\pose_library\operators.py\:103 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core\pose_library\operators.py#L103>`__
 
 .. function:: browse_containing_blend_file()
 
@@ -36,7 +36,7 @@ Asset Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/assets.py\:183 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/assets.py#L183>`__
+   :File: `startup\bl_operators\assets.py\:183 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\assets.py#L183>`__
 
 .. function:: bundle_install(*, asset_library_reference='', filepath="", hide_props_region=True, check_existing=True, filter_blender=True, filter_backup=False, filter_image=False, filter_movie=False, filter_python=False, filter_font=False, filter_sound=False, filter_text=False, filter_archive=False, filter_btx=False, filter_alembic=False, filter_usd=False, filter_obj=False, filter_volume=False, filter_folder=True, filter_blenlib=False, filemode=8, display_type='DEFAULT', sort_method='')
 
@@ -160,6 +160,15 @@ Asset Operators
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
+.. function:: external_asset_rename(*, new_name="")
+
+   Change the name of this asset. Note that this cannot be un-done via the undo system
+
+   :param new_name: New Name, (optional, never None)
+   :type new_name: str
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+
 .. function:: library_refresh(*, use_remote_listing=False, use_shift_for_remote_listing=False)
 
    Reread assets and asset catalogs from the asset library on disk
@@ -195,7 +204,7 @@ Asset Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/assets.py\:111 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/assets.py#L111>`__
+   :File: `startup\bl_operators\assets.py\:111 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\assets.py#L111>`__
 
 .. function:: screenshot_preview(*, p1=(0, 0), p2=(0, 0), force_square=True)
 
@@ -216,7 +225,7 @@ Asset Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/assets.py\:42 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/assets.py#L42>`__
+   :File: `startup\bl_operators\assets.py\:42 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\assets.py#L42>`__
 
 .. function:: tag_remove()
 
@@ -224,5 +233,5 @@ Asset Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/assets.py\:65 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/assets.py#L65>`__
+   :File: `startup\bl_operators\assets.py\:65 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\assets.py#L65>`__
 

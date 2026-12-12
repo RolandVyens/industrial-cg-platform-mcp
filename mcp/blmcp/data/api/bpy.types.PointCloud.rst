@@ -40,6 +40,12 @@ base classes --- :class:`bpy_struct`, :class:`ID`
 
       :type: :class:`bpy_prop_collection`\ [:class:`Point`]
 
+   .. attribute:: type
+
+      Representation type of the pointcloud (default ``'POINTS'``)
+
+      :type: Literal[:ref:`rna_enum_pointcloud_type_items`]
+
    .. method:: resize(size)
 
       resize
@@ -78,6 +84,7 @@ Inherited Properties
    - :class:`ID.name_full`
    - :class:`ID.id_type`
    - :class:`ID.session_uid`
+   - :class:`ID.deep_hash`
    - :class:`ID.is_evaluated`
    - :class:`ID.original`
    - :class:`ID.users`

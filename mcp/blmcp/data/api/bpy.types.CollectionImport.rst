@@ -10,6 +10,18 @@ base class --- :class:`bpy_struct`
 
    Importer configured for the collection
 
+   .. data:: archive_library
+
+      Archive library owning all imported data from this collection importer (None if no data has been imported yet) (readonly)
+
+      :type: :class:`Library` | None
+
+   .. attribute:: filepath
+
+      The file path used for importing (default "", never None, blend relative ``//`` prefix supported)
+
+      :type: str
+
    .. data:: import_properties
 
       Properties associated with the configured importer (readonly)
@@ -80,4 +92,12 @@ Inherited Functions
    - :class:`bpy_struct.rna_ancestors`
    - :class:`bpy_struct.type_recast`
    - :class:`bpy_struct.values`
+
+References
+----------
+
+.. hlist::
+   :columns: 2
+
+   - :class:`Collection.importer`
 

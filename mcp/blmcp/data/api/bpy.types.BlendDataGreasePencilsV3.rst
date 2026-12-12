@@ -23,7 +23,7 @@ base class --- :class:`bpy_prop_collection`
 
       :param name: New name for the data-block (never None)
       :type name: str
-      :return: New Grease Pencil data-block
+      :return: New Grease Pencil data-block (never None)
       :rtype: :class:`GreasePencil`
 
    .. method:: remove(grease_pencil, *, do_unlink=True, do_id_user=True, do_ui_user=True)
@@ -31,7 +31,7 @@ base class --- :class:`bpy_prop_collection`
       Remove a Grease Pencil instance from the current blendfile
 
       :param grease_pencil: Grease Pencil to remove (never None)
-      :type grease_pencil: :class:`GreasePencil` | None
+      :type grease_pencil: :class:`GreasePencil`
       :param do_unlink: Unlink all usages of this Grease Pencil before deleting it (optional)
       :type do_unlink: bool
       :param do_id_user: Decrement user counter of all data-blocks used by this Grease Pencil (optional)

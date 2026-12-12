@@ -18,7 +18,7 @@ base class --- :class:`bpy_prop_collection`
       :type filepath: str
       :param check_existing: Using existing data-block if this file is already loaded (optional)
       :type check_existing: bool
-      :return: New font data-block
+      :return: New font data-block (never None)
       :rtype: :class:`VectorFont`
 
    .. method:: remove(vfont, *, do_unlink=True, do_id_user=True, do_ui_user=True)
@@ -26,7 +26,7 @@ base class --- :class:`bpy_prop_collection`
       Remove a font from the current blendfile
 
       :param vfont: Font to remove (never None)
-      :type vfont: :class:`VectorFont` | None
+      :type vfont: :class:`VectorFont`
       :param do_unlink: Unlink all usages of this font before deleting it (optional)
       :type do_unlink: bool
       :param do_id_user: Decrement user counter of all data-blocks used by this font (optional)

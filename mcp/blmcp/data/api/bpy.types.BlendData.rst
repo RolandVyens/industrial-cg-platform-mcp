@@ -18,7 +18,7 @@ base class --- :class:`bpy_struct`
 
    .. data:: all_ids
 
-      Read-only list of all IDs listed in Blender data-base (default None, readonly)
+      Read-only list of all IDs listed in Blender data-base. Warning: Order is not guaranteed and should be considered an internal implementation detail (default None, readonly)
 
       :type: :class:`bpy_prop_collection`\ [:class:`ID`]
 
@@ -208,6 +208,12 @@ base class --- :class:`bpy_struct`
 
       :type: :class:`BlendDataPointClouds`\ [:class:`PointCloud`]
 
+   .. data:: project
+
+      The currently active Blender project, if any (readonly)
+
+      :type: :class:`BlenderProject` | None
+
    .. data:: scenes
 
       Scene data-blocks (default None, readonly)
@@ -293,7 +299,7 @@ base class --- :class:`bpy_struct`
       :param root_id: Root linked ID to pack
       :type root_id: :class:`ID` | None
       :return: The packed ID matching the given root ID
-      :rtype: :class:`ID`
+      :rtype: :class:`ID` | None
 
    .. method:: batch_remove(ids)
    
@@ -335,7 +341,7 @@ base class --- :class:`bpy_struct`
       :param visit_path_fn: function that takes three parameters: the data-block, a file path, and a :class:`bpy.types.BlendDataPathMeta` metadata object. The function should return either ``None`` or a ``str``. In the latter case, the visited file path will be replaced with the returned string.
       :type visit_path_fn: Callable[[:class:`bpy.types.ID`, str, :class:`bpy.types.BlendDataPathMeta`], str|None]
       :param subset: When given, only these data-blocks and their used file paths will be visited.
-      :type subset: set[str] | None
+      :type subset: set[:class:`bpy.types.ID`] | None
       :param visit_types: When given, only visit data-blocks of these types. Ignored if ``subset`` is also given.
       :type visit_types: set[str] | None
       :type flags: set[str]

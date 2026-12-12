@@ -18,7 +18,7 @@ base class --- :class:`bpy_prop_collection`
       :type name: str
       :param type: Color modifier type to add
       :type type: Literal[:ref:`rna_enum_linestyle_color_modifier_type_items`]
-      :return: Newly added color modifier
+      :return: Newly added color modifier (never None)
       :rtype: :class:`LineStyleColorModifier`
 
    .. method:: remove(modifier)
@@ -26,7 +26,7 @@ base class --- :class:`bpy_prop_collection`
       Remove a color modifier from line style
 
       :param modifier: Color modifier to remove (never None)
-      :type modifier: :class:`LineStyleColorModifier` | None
+      :type modifier: :class:`LineStyleColorModifier`
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

@@ -3,9 +3,9 @@ requires = ["setuptools>=68.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "blender-mcp"
+name = "icp-blender-mcp"
 version = "1.0.2"
-description = "MCP server for Blender"
+description = "MCP server for Blender Industrial CG Platform"
 requires-python = ">=3.10"
 dependencies = [
     "docutils",
@@ -14,7 +14,7 @@ dependencies = [
 ]
 
 [project.scripts]
-blender-mcp = "blmcp:main"
+icp-blender-mcp = "blmcp:main"
 
 [tool.setuptools.packages.find]
 where = ["."]

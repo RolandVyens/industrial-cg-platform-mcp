@@ -30,7 +30,7 @@ base class --- :class:`bpy_prop_collection`
       :type is_data: bool
       :param tiled: Tiled, Create a tiled image (optional)
       :type tiled: bool
-      :return: New image data-block
+      :return: New image data-block (never None)
       :rtype: :class:`Image`
 
    .. method:: load(filepath, *, check_existing=False)
@@ -41,7 +41,7 @@ base class --- :class:`bpy_prop_collection`
       :type filepath: str
       :param check_existing: Using existing data-block if this file is already loaded (optional)
       :type check_existing: bool
-      :return: New image data-block
+      :return: New image data-block (never None)
       :rtype: :class:`Image`
 
    .. method:: remove(image, *, do_unlink=True, do_id_user=True, do_ui_user=True)
@@ -49,7 +49,7 @@ base class --- :class:`bpy_prop_collection`
       Remove an image from the current blendfile
 
       :param image: Image to remove (never None)
-      :type image: :class:`Image` | None
+      :type image: :class:`Image`
       :param do_unlink: Unlink all usages of this image before deleting it (optional)
       :type do_unlink: bool
       :param do_id_user: Decrement user counter of all data-blocks used by this image (optional)

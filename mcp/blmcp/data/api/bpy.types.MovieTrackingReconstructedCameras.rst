@@ -17,7 +17,7 @@ base class --- :class:`bpy_prop_collection`
       :param frame: Frame, Frame number to find camera for (in [0, 1048574], optional)
       :type frame: int
       :return: Camera for a given frame
-      :rtype: :class:`MovieReconstructedCamera`
+      :rtype: :class:`MovieReconstructedCamera` | None
 
    .. method:: matrix_from_frame(*, frame=1)
 

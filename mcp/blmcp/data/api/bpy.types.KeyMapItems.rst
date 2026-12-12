@@ -40,7 +40,7 @@ base class --- :class:`bpy_prop_collection`
       :type repeat: bool
       :param head: At Head, Force item to be added at start (not end) of key map so that it doesn't get blocked by an existing key map item (optional)
       :type head: bool
-      :return: Item, Added key map item
+      :return: Item, Added key map item (never None)
       :rtype: :class:`KeyMapItem`
 
    .. method:: new_modal(propvalue, type, value, *, any=False, shift=0, ctrl=0, alt=0, oskey=0, hyper=0, key_modifier='NONE', direction='ANY', repeat=False)
@@ -71,7 +71,7 @@ base class --- :class:`bpy_prop_collection`
       :type direction: Literal[:ref:`rna_enum_event_direction_items`]
       :param repeat: Repeat, When set, accept key-repeat events (optional)
       :type repeat: bool
-      :return: Item, Added key map item
+      :return: Item, Added key map item (never None)
       :rtype: :class:`KeyMapItem`
 
    .. method:: new_from_item(item, *, head=False)
@@ -79,10 +79,10 @@ base class --- :class:`bpy_prop_collection`
       new_from_item
 
       :param item: Item, Item to use as a reference (never None)
-      :type item: :class:`KeyMapItem` | None
+      :type item: :class:`KeyMapItem`
       :param head: At Head, (optional)
       :type head: bool
-      :return: Item, Added key map item
+      :return: Item, Added key map item (never None)
       :rtype: :class:`KeyMapItem`
 
    .. method:: remove(item)
@@ -90,7 +90,7 @@ base class --- :class:`bpy_prop_collection`
       remove
 
       :param item: Item, (never None)
-      :type item: :class:`KeyMapItem` | None
+      :type item: :class:`KeyMapItem`
 
    .. method:: from_id(id)
 
@@ -99,7 +99,7 @@ base class --- :class:`bpy_prop_collection`
       :param id: id, ID of the item (in [-inf, inf])
       :type id: int
       :return: Item
-      :rtype: :class:`KeyMapItem`
+      :rtype: :class:`KeyMapItem` | None
 
    .. method:: find_from_operator(idname, *, properties=None, include={'ACTIONZONE', 'KEYBOARD', 'MOUSE', 'NDOF'}, exclude=set())
 
@@ -113,7 +113,7 @@ base class --- :class:`bpy_prop_collection`
       :type include: set[Literal[:ref:`rna_enum_event_type_mask_items`]]
       :param exclude: Exclude, (optional)
       :type exclude: set[Literal[:ref:`rna_enum_event_type_mask_items`]]
-      :rtype: :class:`KeyMapItem`
+      :rtype: :class:`KeyMapItem` | None
 
    .. method:: find_match(keymap, item)
 
@@ -124,7 +124,7 @@ base class --- :class:`bpy_prop_collection`
       :param item: The matching keymap item
       :type item: :class:`KeyMapItem` | None
       :return: The keymap item from this keymap which matches the keymap item from the arguments passed in
-      :rtype: :class:`KeyMapItem`
+      :rtype: :class:`KeyMapItem` | None
 
    .. method:: match_event(event)
 
@@ -132,7 +132,7 @@ base class --- :class:`bpy_prop_collection`
 
       :param event: Event to match against
       :type event: :class:`Event` | None
-      :rtype: :class:`KeyMapItem`
+      :rtype: :class:`KeyMapItem` | None
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

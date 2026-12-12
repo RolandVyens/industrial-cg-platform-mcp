@@ -25,14 +25,14 @@ base class --- :class:`bpy_prop_collection`
       :param type: Modifier type to add
       :type type: Literal[:ref:`rna_enum_object_modifier_type_items`]
       :return: Newly created modifier
-      :rtype: :class:`Modifier`
+      :rtype: :class:`Modifier` | None
 
    .. method:: remove(modifier)
 
       Remove an existing modifier from the object
 
       :param modifier: Modifier to remove (never None)
-      :type modifier: :class:`Modifier` | None
+      :type modifier: :class:`Modifier`
 
    .. method:: clear()
 

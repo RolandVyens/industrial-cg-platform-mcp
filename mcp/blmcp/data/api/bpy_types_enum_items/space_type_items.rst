@@ -75,3 +75,6 @@ Space Type Items
 :PREFERENCES: Preferences.
 
    Edit persistent configuration settings.
+:PROJECT: Project Settings.
+
+   Manage the current Blender project.

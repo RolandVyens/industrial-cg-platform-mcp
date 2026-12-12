@@ -93,9 +93,19 @@ base classes --- :class:`bpy_struct`, :class:`ID`
 
    .. attribute:: compositing_node_group
 
-      Compositor Nodes
+      Returns and sets the node group of the active scene compositor effect. Creates a new effect if none exists
+
+      .. deprecated:: 5.0 removal planned in version 6.0
+
+         Use compositor_effects instead.
 
       :type: :class:`NodeTree` | None
+
+   .. data:: compositor_effects
+
+      Compositor effects for this scene (default None, readonly)
+
+      :type: :class:`SceneCompositorEffects`\ [:class:`SceneCompositorEffect`]
 
    .. data:: cursor
 
@@ -412,6 +422,12 @@ base classes --- :class:`bpy_struct`, :class:`ID`
 
       :type: :class:`World` | None
 
+   .. attribute:: wrap_timeline_navigation
+
+      Wrap the playhead around the playback range when navigating the timeline (default False)
+
+      :type: bool
+
    .. classmethod:: update_render_engine()
 
       Trigger a render engine update
@@ -422,7 +438,7 @@ base classes --- :class:`bpy_struct`, :class:`ID`
       statistics
 
       :param view_layer: View Layer, (never None)
-      :type view_layer: :class:`ViewLayer` | None
+      :type view_layer: :class:`ViewLayer`
       :return: Statistics, (never None)
       :rtype: str
 
@@ -440,7 +456,7 @@ base classes --- :class:`bpy_struct`, :class:`ID`
       Get uv aspect for current object
 
       :param object: Object (never None)
-      :type object: :class:`Object` | None
+      :type object: :class:`Object`
       :return: aspect (array of 2 items, in [0, inf])
       :rtype: :class:`mathutils.Vector`
 
@@ -449,7 +465,7 @@ base classes --- :class:`bpy_struct`, :class:`ID`
       Cast a ray onto evaluated geometry in world-space
 
       :param depsgraph: The current dependency graph (never None)
-      :type depsgraph: :class:`Depsgraph` | None
+      :type depsgraph: :class:`Depsgraph`
       :param origin: (array of 3 items, in [-inf, inf])
       :type origin: :class:`mathutils.Vector` | Sequence[float]
       :param direction: (array of 3 items, in [-inf, inf])
@@ -465,17 +481,17 @@ base classes --- :class:`bpy_struct`, :class:`ID`
 
          ``index``, The face index, -1 when original data isn't available, int
 
-         ``object``, The original (un-evaluated) object that was hit. Note that ``location``, ``normal``, and ``index`` correspond to the evaluated object's mesh., :class:`Object`
+         ``object``, The original (un-evaluated) object that was hit. Note that ``location``, ``normal``, and ``index`` correspond to the evaluated object's mesh., :class:`Object` | None
 
          ``matrix``, Matrix, :class:`mathutils.Matrix`
 
-      :rtype: tuple[bool, :class:`mathutils.Vector`, :class:`mathutils.Vector`, int, :class:`Object`, :class:`mathutils.Matrix`]
+      :rtype: tuple[bool, :class:`mathutils.Vector`, :class:`mathutils.Vector`, int, :class:`Object` | None, :class:`mathutils.Matrix`]
 
    .. method:: sequence_editor_create()
 
       Ensure sequence editor is valid in this scene
 
-      :return: New sequence editor data or None
+      :return: Sequence editor data (never None)
       :rtype: :class:`SequenceEditor`
 
    .. method:: sequence_editor_clear()
@@ -514,6 +530,7 @@ Inherited Properties
    - :class:`ID.name_full`
    - :class:`ID.id_type`
    - :class:`ID.session_uid`
+   - :class:`ID.deep_hash`
    - :class:`ID.is_evaluated`
    - :class:`ID.original`
    - :class:`ID.users`

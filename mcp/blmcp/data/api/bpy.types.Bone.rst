@@ -155,13 +155,13 @@ base class --- :class:`bpy_struct`
 
    .. attribute:: bbone_x
 
-      B-Bone X size (in [-inf, inf], default 0.0)
+      B-Bone X size (in [-inf, inf], default 0.1)
 
       :type: float
 
    .. attribute:: bbone_z
 
-      B-Bone Z size (in [-inf, inf], default 0.0)
+      B-Bone Z size (in [-inf, inf], default 0.1)
 
       :type: float
 
@@ -440,7 +440,7 @@ base class --- :class:`bpy_struct`
       :param do_create: Ensure that system properties are created if they do not exist yet (optional)
       :type do_create: bool
       :return: The system properties root container, or None if there are no system properties stored in this data yet, and its creation was not requested
-      :rtype: :class:`PropertyGroup`
+      :rtype: :class:`PropertyGroup` | None
 
    .. method:: evaluate_envelope(point)
 

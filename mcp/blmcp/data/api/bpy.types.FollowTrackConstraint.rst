@@ -54,7 +54,7 @@ base classes --- :class:`bpy_struct`, :class:`Constraint`
 
    .. attribute:: use_active_clip
 
-      Use active clip defined in scene (default False)
+      Use active clip defined in scene (default True)
 
       :type: bool
 

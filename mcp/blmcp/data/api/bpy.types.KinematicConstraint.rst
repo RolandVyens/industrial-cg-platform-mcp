@@ -30,7 +30,7 @@ base classes --- :class:`bpy_struct`, :class:`Constraint`
 
    .. attribute:: iterations
 
-      Maximum number of solving iterations (in [0, 10000], default 0)
+      Maximum number of solving iterations (in [0, 10000], default 500)
 
       :type: int
 
@@ -85,7 +85,7 @@ base classes --- :class:`bpy_struct`, :class:`Constraint`
 
    .. attribute:: orient_weight
 
-      For Tree-IK: Weight of orientation control for this target (in [0.01, 1], default 0.0)
+      For Tree-IK: Weight of orientation control for this target (in [0.01, 1], default 1.0)
 
       :type: float
 
@@ -127,7 +127,7 @@ base classes --- :class:`bpy_struct`, :class:`Constraint`
 
    .. attribute:: use_location
 
-      Chain follows position of target (default False)
+      Chain follows position of target (default True)
 
       :type: bool
 
@@ -139,19 +139,19 @@ base classes --- :class:`bpy_struct`, :class:`Constraint`
 
    .. attribute:: use_stretch
 
-      Enable IK Stretching (default False)
+      Enable IK Stretching (default True)
 
       :type: bool
 
    .. attribute:: use_tail
 
-      Include bone's tail as last element in chain (default False)
+      Include bone's tail as last element in chain (default True)
 
       :type: bool
 
    .. attribute:: weight
 
-      For Tree-IK: Weight of position control for this target (in [0.01, 1], default 0.0)
+      For Tree-IK: Weight of position control for this target (in [0.01, 1], default 1.0)
 
       :type: float
 

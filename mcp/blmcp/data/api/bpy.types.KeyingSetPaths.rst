@@ -37,14 +37,14 @@ base class --- :class:`bpy_prop_collection`
       :param group_name: Group Name, Name of Action Group to assign destination to (only if grouping mode is to use this name) (optional, never None)
       :type group_name: str
       :return: New Path, Path created and added to the Keying Set
-      :rtype: :class:`KeyingSetPath`
+      :rtype: :class:`KeyingSetPath` | None
 
    .. method:: remove(path)
 
       Remove the given path from the Keying Set
 
       :param path: Path, (never None)
-      :type path: :class:`KeyingSetPath` | None
+      :type path: :class:`KeyingSetPath`
 
    .. method:: clear()
 

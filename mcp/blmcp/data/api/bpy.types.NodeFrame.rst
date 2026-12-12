@@ -12,13 +12,13 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`
 
    .. attribute:: label_size
 
-      Font size to use for displaying the label (in [8, 64], default 0)
+      Font size to use for displaying the label (in [8, 64], default 20)
 
       :type: int
 
    .. attribute:: shrink
 
-      Shrink the frame to minimal bounding box (default False)
+      Shrink the frame to minimal bounding box (default True)
 
       :type: bool
 
@@ -40,7 +40,7 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`
       :param index: Index, (in [0, inf])
       :type index: int
       :return: result
-      :rtype: :class:`NodeInternalSocketTemplate`
+      :rtype: :class:`NodeInternalSocketTemplate` | None
 
    .. classmethod:: output_template(index)
 
@@ -49,7 +49,7 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`
       :param index: Index, (in [0, inf])
       :type index: int
       :return: result
-      :rtype: :class:`NodeInternalSocketTemplate`
+      :rtype: :class:`NodeInternalSocketTemplate` | None
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

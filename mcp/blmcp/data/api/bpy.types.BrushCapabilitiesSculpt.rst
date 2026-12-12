@@ -172,6 +172,12 @@ base class --- :class:`bpy_struct`
 
       :type: bool
 
+   .. data:: has_tip_roundness
+
+      (default False, readonly)
+
+      :type: bool
+
    .. data:: has_topology_rake
 
       (default False, readonly)

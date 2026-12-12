@@ -5,13 +5,13 @@ Attribute Domain Only Mesh Items
 
 :POINT: Point.
 
-   Attribute on point.
+   Vertex or point.
 :EDGE: Edge.
 
-   Attribute on mesh edge.
+   Mesh edge.
 :FACE: Face.
 
-   Attribute on mesh faces.
+   Mesh face.
 :CORNER: Face Corner.
 
-   Attribute on mesh face corner.
+   Mesh face corner.

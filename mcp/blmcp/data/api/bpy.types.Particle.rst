@@ -117,7 +117,7 @@ base class --- :class:`bpy_struct`
       Obtain UV coordinates for a particle on an evaluated mesh.
 
       :param modifier: Particle modifier from an evaluated object (never None)
-      :type modifier: :class:`ParticleSystemModifier` | None
+      :type modifier: :class:`ParticleSystemModifier`
       :return: uv, (array of 2 items, in [-inf, inf])
       :rtype: :class:`mathutils.Vector`
 

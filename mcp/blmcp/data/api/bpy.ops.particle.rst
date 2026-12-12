@@ -3,12 +3,12 @@ Particle Operators
 
 .. module:: bpy.ops.particle
 
-.. function:: brush_edit(*, stroke=None, pen_flip=False)
+.. function:: brush_edit(*, stroke=(), pen_flip=False)
 
    Apply a stroke of brush to the particles
 
-   :param stroke: Stroke, (optional)
-   :type stroke: :class:`bpy_prop_collection`\ [:class:`OperatorStrokeElement`] | None
+   :param stroke: Stroke, (optional, :class:`bpy.types.OperatorStrokeElement` properties)
+   :type stroke: Sequence[dict[str, Any]]
    :param pen_flip: Pen Flip, Whether a tablet's eraser mode is being used (optional)
    :type pen_flip: bool
    :return: Result of the operator call.
@@ -116,7 +116,7 @@ Particle Operators
    :type remove_active: bool
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/presets.py\:119 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/presets.py#L119>`__
+   :File: `startup\bl_operators\presets.py\:119 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\presets.py#L119>`__
 
 
 .. function:: hide(*, unselected=False)

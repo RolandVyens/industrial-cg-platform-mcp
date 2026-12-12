@@ -6,6 +6,31 @@ Path Utilities (bpy.path)
 This module has a similar scope to os.path, containing utility
 functions for dealing with paths in Blender.
 
+.. function:: is_autoexec(path, *, skip_overrides=False, canonicalize=False, strip_filename=False)
+
+   Return false when a directory is excluded from running scripts automatically,
+   see :class:`bpy.types.PreferencesFilePaths.autoexec_paths`.
+
+   .. note:: The preference to enable automatic script execution & any command line
+      override are checked unless ``skip_overrides`` is set,
+      see :class:`bpy.types.PreferencesFilePaths.use_scripts_auto_execute`.
+
+   :param path: The directory to check, expected to end with a path separator,
+      must not be empty.
+   :type path: str | bytes
+   :param skip_overrides: Only check the excluded paths, skipping the preference to enable
+      automatic script execution & any command line override.
+      When false, the result is the default for "Trusted Source" when opening the path.
+   :type skip_overrides: bool
+   :param canonicalize: Resolve the path first,
+      disable when it's known to be resolved.
+   :type canonicalize: bool
+   :param strip_filename: Use the directory of `path`, otherwise it is a directory already.
+   :type strip_filename: bool
+   :return: True when blend-files in the directory are trusted to run scripts.
+   :rtype: bool
+
+
 .. function:: abspath(path, *, start=None, library=None)
 
    Returns the absolute path relative to the current blend file

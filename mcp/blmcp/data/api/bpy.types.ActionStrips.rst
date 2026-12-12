@@ -19,15 +19,15 @@ base class --- :class:`bpy_prop_collection`
          - ``KEYFRAME``
            Keyframe -- Strip containing keyframes on F-Curves.
       :type type: Literal['KEYFRAME']
-      :return: Newly created animation strip
+      :return: Newly created animation strip (never None)
       :rtype: :class:`ActionStrip`
 
    .. method:: remove(anim_strip)
 
       Remove the strip from the animation layer
 
-      :param anim_strip: Animation Strip, The strip to remove
-      :type anim_strip: :class:`ActionStrip` | None
+      :param anim_strip: Animation Strip, The strip to remove (never None)
+      :type anim_strip: :class:`ActionStrip`
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

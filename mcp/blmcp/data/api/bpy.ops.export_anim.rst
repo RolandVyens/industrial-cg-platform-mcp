@@ -42,6 +42,6 @@ Export Anim Operators
    :type sort_children_by_names: bool
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `addons_core/io_anim_bvh/__init__.py\:286 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core/io_anim_bvh/__init__.py#L286>`__
+   :File: `addons_core\io_anim_bvh\__init__.py\:286 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core\io_anim_bvh\__init__.py#L286>`__
 
 

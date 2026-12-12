@@ -12,7 +12,7 @@ base classes --- :class:`bpy_struct`, :class:`StripModifier`
 
    .. attribute:: adaptation
 
-      If 0, global; if 1, based on pixel intensity (in [0, 1], default 0.0)
+      If 0, global; if 1, based on pixel intensity (in [0, 1], default 1.0)
 
       :type: float
 
@@ -30,7 +30,7 @@ base classes --- :class:`bpy_struct`, :class:`StripModifier`
 
    .. attribute:: gamma
 
-      If not used, set to 1 (in [0.001, 3], default 0.0)
+      If not used, set to 1 (in [0.001, 3], default 1.0)
 
       :type: float
 
@@ -42,13 +42,13 @@ base classes --- :class:`bpy_struct`, :class:`StripModifier`
 
    .. attribute:: key
 
-      The value the average luminance is mapped to (in [0, 1], default 0.0)
+      The value the average luminance is mapped to (in [0, 1], default 0.18)
 
       :type: float
 
    .. attribute:: offset
 
-      Normally always 1, but can be used as an extra control to alter the brightness curve (in [0.001, 10], default 0.0)
+      Normally always 1, but can be used as an extra control to alter the brightness curve (in [0.001, 10], default 1.0)
 
       :type: float
 
@@ -60,7 +60,7 @@ base classes --- :class:`bpy_struct`, :class:`StripModifier`
 
    .. attribute:: tonemap_type
 
-      Tone mapping algorithm (default ``'RH_SIMPLE'``)
+      Tone mapping algorithm (default ``'RD_PHOTORECEPTOR'``)
 
       :type: Literal['RD_PHOTORECEPTOR', 'RH_SIMPLE']
 

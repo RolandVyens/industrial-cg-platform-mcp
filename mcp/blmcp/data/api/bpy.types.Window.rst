@@ -10,6 +10,12 @@ base class --- :class:`bpy_struct`
 
    Open window
 
+   .. data:: global_areas
+
+      Areas at the edges of the window that are not part of the flexible screen layout (such as top and status bar) (default None, readonly)
+
+      :type: :class:`bpy_prop_collection`\ [:class:`Area`]
+
    .. data:: height
 
       Window height (in [0, 32767], default 0, readonly)
@@ -134,7 +140,7 @@ base class --- :class:`bpy_struct`
       :type oskey: bool
       :param hyper: Hyper, (optional)
       :type hyper: bool
-      :return: Item, Added key map item
+      :return: Item, Added key map item (never None)
       :rtype: :class:`Event`
 
    .. method:: find_playing_scene(*, scrub=False)
@@ -144,7 +150,7 @@ base class --- :class:`bpy_struct`
       :param scrub: Scrubbing, Check if time in the scene is being scrubbed (optional)
       :type scrub: bool
       :return: Scene, Scene that is currently playing
-      :rtype: :class:`Scene`
+      :rtype: :class:`Scene` | None
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

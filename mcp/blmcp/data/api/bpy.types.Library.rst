@@ -24,7 +24,7 @@ base classes --- :class:`bpy_struct`, :class:`ID`
 
    .. attribute:: filepath
 
-      Path to the library .blend file (default "", never None, blend relative ``//`` prefix supported)
+      Path to the library .blend file. WARNING: Typically, this value should be considered read-only, changing this path without proper processing afterwards can leave Blender data in an invalid state (default "", never None, blend relative ``//`` prefix supported)
 
       :type: str
 
@@ -42,7 +42,7 @@ base classes --- :class:`bpy_struct`, :class:`ID`
 
    .. attribute:: needs_liboverride_resync
 
-      True if this library contains library overrides that are linked in current blendfile, and that had to be recursively resynced on load (it is recommended to open and re-save that library blendfile then) (default False)
+      True if this library contains library overrides that are linked in current blend-file, and that had to be recursively resynced on load (it is recommended to open and re-save that library blend-file then) (default False)
 
       :type: bool
 
@@ -113,6 +113,7 @@ Inherited Properties
    - :class:`ID.name_full`
    - :class:`ID.id_type`
    - :class:`ID.session_uid`
+   - :class:`ID.deep_hash`
    - :class:`ID.is_evaluated`
    - :class:`ID.original`
    - :class:`ID.users`
@@ -190,6 +191,7 @@ References
    - :class:`BlendData.libraries`
    - :class:`BlendDataLibraries.remove`
    - :class:`BlendImportContextItem.source_library`
+   - :class:`CollectionImport.archive_library`
    - :class:`ID.library`
    - :class:`Library.archive_libraries`
    - :class:`Library.archive_parent_library`

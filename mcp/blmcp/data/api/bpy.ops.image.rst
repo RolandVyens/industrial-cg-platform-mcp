@@ -107,7 +107,7 @@ Image Operators
    :type delete_ref: bool
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/image_as_planes.py\:1133 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/image_as_planes.py#L1133>`__
+   :File: `startup\bl_operators\image_as_planes.py\:1133 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\image_as_planes.py#L1133>`__
 
 
 .. function:: curves_point_set(*, point='BLACK_POINT', size=1)
@@ -138,7 +138,7 @@ Image Operators
    :type filepath: str
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/image.py\:54 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/image.py#L54>`__
+   :File: `startup\bl_operators\image.py\:54 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\image.py#L54>`__
 
 
 .. function:: file_browse(*, filepath="", hide_props_region=True, check_existing=False, filter_blender=False, filter_backup=False, filter_image=True, filter_movie=True, filter_python=False, filter_font=False, filter_sound=False, filter_text=False, filter_archive=False, filter_btx=False, filter_alembic=False, filter_usd=False, filter_obj=False, filter_volume=False, filter_folder=True, filter_blenlib=False, filemode=9, relative_path=True, show_multiview=False, use_multiview=False, display_type='DEFAULT', sort_method='')
@@ -218,7 +218,7 @@ Image Operators
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
-.. function:: import_as_mesh_planes(*, interpolation='Linear', extension='CLIP', use_auto_refresh=True, relative=True, shader='PRINCIPLED', emit_strength=1.0, use_transparency=True, render_method='DITHERED', use_backface_culling=False, show_transparent_back=True, overwrite_material=True, filepath="", align='WORLD', location=(0.0, 0.0, 0.0), rotation=(0.0, 0.0, 0.0), files=None, directory="", filter_image=True, filter_movie=True, filter_folder=True, force_reload=False, image_sequence=False, offset=True, offset_axis='+X', offset_amount=0.1, align_axis='CAM_AX', prev_align_axis='NONE', align_track=False, size_mode='ABSOLUTE', fill_mode='FILL', height=1.0, factor=600.0)
+.. function:: import_as_mesh_planes(*, interpolation='Linear', extension='CLIP', use_auto_refresh=True, relative=True, shader='PRINCIPLED', emit_strength=1.0, use_transparency=True, render_method='DITHERED', use_backface_culling=False, show_transparent_back=True, overwrite_material=True, filepath="", align='WORLD', location=(0.0, 0.0, 0.0), rotation=(0.0, 0.0, 0.0), files=(), directory="", filter_image=True, filter_movie=True, filter_folder=True, force_reload=False, image_sequence=False, offset=True, offset_axis='+X', offset_amount=0.1, align_axis='CAM_AX', prev_align_axis='NONE', align_track=False, size_mode='ABSOLUTE', fill_mode='FILL', height=1.0, factor=600.0)
 
    Create mesh plane(s) from image files with the appropriate aspect ratio
 
@@ -287,8 +287,8 @@ Image Operators
    :type location: :class:`mathutils.Vector` | Sequence[float]
    :param rotation: Rotation, (array of 3 items, in [-inf, inf], optional)
    :type rotation: :class:`mathutils.Euler` | Sequence[float]
-   :param files: files, (optional)
-   :type files: :class:`bpy_prop_collection`\ [:class:`OperatorFileListElement`] | None
+   :param files: files, (optional, :class:`bpy.types.OperatorFileListElement` properties)
+   :type files: Sequence[dict[str, Any]]
    :param directory: directory, (optional, never None)
    :type directory: str
    :param filter_image: filter_image, (optional)
@@ -386,7 +386,7 @@ Image Operators
    :type factor: float
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/image_as_planes.py\:857 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/image_as_planes.py#L857>`__
+   :File: `startup\bl_operators\image_as_planes.py\:857 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\image_as_planes.py#L857>`__
 
 
 .. function:: invert(*, invert_r=False, invert_g=False, invert_b=False, invert_a=False)
@@ -435,7 +435,7 @@ Image Operators
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
-.. function:: open(*, allow_path_tokens=True, filepath="", directory="", files=None, hide_props_region=True, check_existing=False, filter_blender=False, filter_backup=False, filter_image=True, filter_movie=True, filter_python=False, filter_font=False, filter_sound=False, filter_text=False, filter_archive=False, filter_btx=False, filter_alembic=False, filter_usd=False, filter_obj=False, filter_volume=False, filter_folder=True, filter_blenlib=False, filemode=9, relative_path=True, show_multiview=False, use_multiview=False, display_type='DEFAULT', sort_method='', use_sequence_detection=True, use_udim_detecting=True)
+.. function:: open(*, allow_path_tokens=True, filepath="", directory="", files=(), hide_props_region=True, check_existing=False, filter_blender=False, filter_backup=False, filter_image=True, filter_movie=True, filter_python=False, filter_font=False, filter_sound=False, filter_text=False, filter_archive=False, filter_btx=False, filter_alembic=False, filter_usd=False, filter_obj=False, filter_volume=False, filter_folder=True, filter_blenlib=False, filemode=9, relative_path=True, show_multiview=False, use_multiview=False, display_type='DEFAULT', sort_method='', use_sequence_detection=True, use_udim_detecting=True)
 
    Open image
 
@@ -445,8 +445,8 @@ Image Operators
    :type filepath: str
    :param directory: Directory, Directory of the file (optional, never None)
    :type directory: str
-   :param files: Files, (optional)
-   :type files: :class:`bpy_prop_collection`\ [:class:`OperatorFileListElement`] | None
+   :param files: Files, (optional, :class:`bpy.types.OperatorFileListElement` properties)
+   :type files: Sequence[dict[str, Any]]
    :param hide_props_region: Hide Operator Properties, Collapse the region displaying the operator settings (optional)
    :type hide_props_region: bool
    :param check_existing: Check Existing, Check and warn on overwriting existing files (optional)
@@ -511,14 +511,14 @@ Image Operators
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
-.. function:: open_images(*, directory="", files=None, relative_path=True, use_sequence_detection=True, use_udim_detection=True)
+.. function:: open_images(*, directory="", files=(), relative_path=True, use_sequence_detection=True, use_udim_detection=True)
 
    Undocumented, consider `contributing <https://developer.blender.org/>`__.
 
    :param directory: directory, (optional, never None)
    :type directory: str
-   :param files: files, (optional)
-   :type files: :class:`bpy_prop_collection`\ [:class:`OperatorFileListElement`] | None
+   :param files: files, (optional, :class:`bpy.types.OperatorFileListElement` properties)
+   :type files: Sequence[dict[str, Any]]
    :param relative_path: Relative Path, (optional)
    :type relative_path: bool
    :param use_sequence_detection: Detect Sequence, (optional)
@@ -527,7 +527,7 @@ Image Operators
    :type use_udim_detection: bool
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/image.py\:238 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/image.py#L238>`__
+   :File: `startup\bl_operators\image.py\:239 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\image.py#L239>`__
 
 
 .. function:: pack()
@@ -542,7 +542,7 @@ Image Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/image.py\:192 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/image.py#L192>`__
+   :File: `startup\bl_operators\image.py\:193 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\image.py#L193>`__
 
 .. function:: project_edit()
 
@@ -550,7 +550,7 @@ Image Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/image.py\:122 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/image.py#L122>`__
+   :File: `startup\bl_operators\image.py\:123 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\image.py#L123>`__
 
 .. function:: read_viewlayers()
 

@@ -65,8 +65,9 @@ def send_code(code: str, strict_json: bool) -> dict[str, object]:
                     break
     except ConnectionRefusedError as ex:
         raise ConnectionError(
-            "Cannot connect to Blender at {:s}:{:d}. "
-            "Ensure Blender is running with the MCP addon enabled and the server started.".format(host, port)
+            "Cannot connect to Blender Industrial CG Platform at {:s}:{:d}. "
+            "Ensure Blender Industrial CG Platform is running with the MCP addon enabled, "
+            "online access permitted, and the bridge server started.".format(host, port)
         ) from ex
     except socket.timeout as ex:
         raise ConnectionError(

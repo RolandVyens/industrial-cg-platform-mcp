@@ -15,6 +15,7 @@ base classes --- :class:`bpy_struct`, :class:`Node`
    bpy.types.NodeClosureInput.rst
    bpy.types.NodeClosureOutput.rst
    bpy.types.NodeCombineBundle.rst
+   bpy.types.NodeComment.rst
    bpy.types.NodeEnableOutput.rst
    bpy.types.NodeEvaluateClosure.rst
    bpy.types.NodeFrame.rst
@@ -60,18 +61,18 @@ base classes --- :class:`bpy_struct`, :class:`Node`
       Draw node buttons
 
       :param context: (never None)
-      :type context: :class:`Context` | None
+      :type context: :class:`Context`
       :param layout: Layout, Layout in the UI (never None)
-      :type layout: :class:`UILayout` | None
+      :type layout: :class:`UILayout`
 
    .. method:: draw_buttons_ext(context, layout)
 
       Draw node buttons in the sidebar
 
       :param context: (never None)
-      :type context: :class:`Context` | None
+      :type context: :class:`Context`
       :param layout: Layout, Layout in the UI (never None)
-      :type layout: :class:`UILayout` | None
+      :type layout: :class:`UILayout`
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

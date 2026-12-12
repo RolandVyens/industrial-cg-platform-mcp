@@ -164,12 +164,14 @@ Outliner Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-.. function:: collection_new(*, nested=True)
+.. function:: collection_new(*, nested=True, rename=True)
 
-   Add a new collection inside selected collection
+   Add a new collection as a child of the active collection
 
-   :param nested: Nested, Add as child of selected collection (optional)
+   :param nested: Nested, Add as child of the active collection (optional)
    :type nested: bool
+   :param rename: Rename, Rename collection on creation (optional)
+   :type rename: bool
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
@@ -248,12 +250,15 @@ Outliner Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-.. function:: hide()
+.. function:: hide(*, unselected=False)
 
    Hide selected objects and collections
 
+   :param unselected: Unselected, Hide unselected objects (optional)
+   :type unselected: bool
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+
 .. function:: highlight_update()
 
    Update the item highlight based on the current mouse position
@@ -306,7 +311,9 @@ Outliner Operators
         Rename.
       - ``SELECT_LINKED``
         Select Linked.
-   :type type: Literal['UNLINK', 'LOCAL', 'SINGLE', 'DELETE', 'REMAP', 'COPY', 'PASTE', 'ADD_FAKE', 'CLEAR_FAKE', 'RENAME', 'SELECT_LINKED']
+      - ``PACK``
+        Pack -- Embed data-blocks into the .blend file.
+   :type type: Literal['UNLINK', 'LOCAL', 'SINGLE', 'DELETE', 'REMAP', 'COPY', 'PASTE', 'ADD_FAKE', 'CLEAR_FAKE', 'RENAME', 'SELECT_LINKED', 'PACK']
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
@@ -518,6 +525,12 @@ Outliner Operators
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
+.. function:: pack_data()
+
+   Embed selected data-blocks into the .blend file
+
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 .. function:: parent_clear()
 
    Drag to clear parent in Outliner

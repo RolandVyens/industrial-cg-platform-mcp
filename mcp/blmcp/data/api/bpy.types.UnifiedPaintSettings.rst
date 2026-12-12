@@ -113,7 +113,11 @@ base class --- :class:`bpy_struct`
 
    .. attribute:: use_unified_color
 
-      Instead of per-brush color, the color is shared across brushes (default True)
+      Instead of per-brush color, the color is shared across brushes (default False)
+
+      .. deprecated:: 5.3 removal planned in version 6.0
+
+         Replaced by per-brush unified settings
 
       :type: bool
 
@@ -121,11 +125,19 @@ base class --- :class:`bpy_struct`
 
       Instead of per-brush input samples, the value is shared across brushes (default False)
 
+      .. deprecated:: 5.3 removal planned in version 6.0
+
+         Replaced by per-brush unified settings
+
       :type: bool
 
    .. attribute:: use_unified_size
 
-      Instead of per-brush size, the size is shared across brushes (default True)
+      Instead of per-brush size, the size is shared across brushes (default False)
+
+      .. deprecated:: 5.3 removal planned in version 6.0
+
+         Replaced by per-brush unified settings
 
       :type: bool
 
@@ -133,11 +145,19 @@ base class --- :class:`bpy_struct`
 
       Instead of per-brush strength, the strength is shared across brushes (default False)
 
+      .. deprecated:: 5.3 removal planned in version 6.0
+
+         Replaced by per-brush unified settings
+
       :type: bool
 
    .. attribute:: use_unified_weight
 
       Instead of per-brush weight, the weight is shared across brushes (default False)
+
+      .. deprecated:: 5.3 removal planned in version 6.0
+
+         Replaced by per-brush unified settings
 
       :type: bool
 

@@ -33,12 +33,6 @@ base classes --- :class:`bpy_struct`, :class:`ID`
 
       :type: set[Literal['OFFICIAL', 'COMMUNITY']]
 
-   .. data:: addon_tags
-
-      (default None, readonly)
-
-      :type: :class:`bpy_prop_collection`\ [:class:`BlExtDummyGroup`]
-
    .. data:: asset_path_dummy
 
       Full path to the Blender file containing the active asset (default "", readonly, never None)
@@ -69,24 +63,20 @@ base classes --- :class:`bpy_struct`, :class:`ID`
 
       :type: bool
 
-   .. data:: extension_tags
-
-      (default None, readonly)
-
-      :type: :class:`bpy_prop_collection`\ [:class:`BlExtDummyGroup`]
-
    .. attribute:: extension_type
 
-      Show extensions by type (default ``'ADDON'``)
+      Show extensions by type (default ``'ALL'``)
 
       - ``ALL``
         All -- Show all extension types.
       - ``ADDON``
         Add-ons -- Only show add-ons.
+      - ``ASSET_LIBRARY``
+        Asset Libraries -- Only show asset libraries.
       - ``THEME``
         Themes -- Only show themes.
 
-      :type: Literal['ALL', 'ADDON', 'THEME']
+      :type: Literal['ALL', 'ADDON', 'ASSET_LIBRARY', 'THEME']
 
    .. attribute:: extension_use_filter
 
@@ -145,6 +135,12 @@ base classes --- :class:`bpy_struct`, :class:`ID`
       Collection of reports (default None, readonly)
 
       :type: :class:`bpy_prop_collection`\ [:class:`Report`]
+
+   .. data:: undo_stack
+
+      Read-only access to the undo stack (readonly)
+
+      :type: :class:`UndoStack` | None
 
    .. data:: windows
 
@@ -240,6 +236,7 @@ base classes --- :class:`bpy_struct`, :class:`ID`
       :type time_step: float
       :param window: Window to attach the timer to, or None (optional)
       :type window: :class:`Window` | None
+      :return: (never None)
       :rtype: :class:`Timer`
 
    .. method:: event_timer_remove(timer)
@@ -247,7 +244,7 @@ base classes --- :class:`bpy_struct`, :class:`ID`
       event_timer_remove
 
       :param timer: (never None)
-      :type timer: :class:`Timer` | None
+      :type timer: :class:`Timer`
 
    .. classmethod:: gizmo_group_type_ensure(identifier)
 
@@ -323,7 +320,7 @@ base classes --- :class:`bpy_struct`, :class:`ID`
       :param operator: Operator to call
       :type operator: :class:`Operator` | None
 
-   .. classmethod:: invoke_popup(operator, *, width=300)
+   .. classmethod:: invoke_popup(operator, *, width=300, auto_keymap=False)
 
       Operator popup invoke (only shows operator's properties, without executing it)
 
@@ -331,6 +328,8 @@ base classes --- :class:`bpy_struct`, :class:`ID`
       :type operator: :class:`Operator` | None
       :param width: Width of the popup (in [0, inf], optional)
       :type width: int
+      :param auto_keymap: Auto Keymap, Assign accelerator keys to buttons, shown as underlined characters (optional)
+      :type auto_keymap: bool
       :return: result
       :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
@@ -357,6 +356,25 @@ base classes --- :class:`bpy_struct`, :class:`ID`
       :return: result
       :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
+   .. method:: try_activate_rna_button(region, data, property, state, *, warp_cursor_at_button=True, index=0)
+
+      Attempt to activate an button referencing an RNA property. If any other button in the screen is active, it will be deactivated
+
+      :param region: (never None)
+      :type region: :class:`Region`
+      :param data: (never None)
+      :type data: :class:`AnyType`
+      :param property: Identifier of property in data (never None)
+      :type property: str
+      :param state: State, Activation state for button. Some states are specific to certain button types; when an incompatible state is provided, the button will be activated with the 'HIGHLIGHT' state.
+      :type state: Literal['HIGHLIGHT', 'WAIT_KEY_EVENT', 'NUM_EDITING', 'TEXT_EDITING']
+      :param warp_cursor_at_button: warp_cursor_at_button, (optional)
+      :type warp_cursor_at_button: bool
+      :param index: Index, RNA index of the button when a single member of the referenced RNA property is accessed (in [-inf, inf], optional)
+      :type index: int
+      :return: xy, The center point of the button in window coordinates when successfully activated (array of 2 items, in [-inf, inf])
+      :rtype: :class:`bpy_prop_array`\ [int]
+
    .. classmethod:: popmenu_begin__internal(title, *, icon='NONE')
 
       popmenu_begin__internal
@@ -373,9 +391,9 @@ base classes --- :class:`bpy_struct`, :class:`ID`
       popmenu_end__internal
 
       :param menu: (never None)
-      :type menu: :class:`UIPopupMenu` | None
+      :type menu: :class:`UIPopupMenu`
 
-   .. classmethod:: popover_begin__internal(*, ui_units_x=0, from_active_button=False)
+   .. classmethod:: popover_begin__internal(*, ui_units_x=0, from_active_button=False, auto_keymap=False)
 
       popover_begin__internal
 
@@ -383,6 +401,8 @@ base classes --- :class:`bpy_struct`, :class:`ID`
       :type ui_units_x: int
       :param from_active_button: Use Button, Use the active button for positioning (optional)
       :type from_active_button: bool
+      :param auto_keymap: Auto Keymap, Assign accelerator keys to buttons, shown as underlined characters (optional)
+      :type auto_keymap: bool
       :return: (never None)
       :rtype: :class:`UIPopover`
 
@@ -391,7 +411,7 @@ base classes --- :class:`bpy_struct`, :class:`ID`
       popover_end__internal
 
       :param menu: (never None)
-      :type menu: :class:`UIPopover` | None
+      :type menu: :class:`UIPopover`
       :param keymap: Key Map, Active key map (optional)
       :type keymap: :class:`KeyMap` | None
 
@@ -404,7 +424,7 @@ base classes --- :class:`bpy_struct`, :class:`ID`
       :param icon: icon, (optional)
       :type icon: Literal[:ref:`rna_enum_icon_items`]
       :param event: (optional, never None)
-      :type event: :class:`Event` | None
+      :type event: :class:`Event`
       :return: (never None)
       :rtype: :class:`UIPieMenu`
 
@@ -413,7 +433,7 @@ base classes --- :class:`bpy_struct`, :class:`ID`
       piemenu_end__internal
 
       :param menu: (never None)
-      :type menu: :class:`UIPieMenu` | None
+      :type menu: :class:`UIPieMenu`
 
    .. classmethod:: operator_properties_last(operator)
 
@@ -468,17 +488,19 @@ base classes --- :class:`bpy_struct`, :class:`ID`
 
       Inform the asset system that a new preview is available and ready for display
 
-      :param preview_full_path: URL, The full path (not URL!) pointing to the the asset preview that should be available now (never None)
+      :param preview_full_path: URL, The full path (not URL!) pointing to the asset preview that should be available now (never None)
       :type preview_full_path: str
 
-   .. classmethod:: asset_library_status_ping_asset_file_progress(absolute_file_url, size_written)
+   .. classmethod:: asset_library_status_ping_asset_file_progress(absolute_file_url, size_written_high, size_written_low)
 
       Inform the asset system about the current progress of an asset file.
 
       :param absolute_file_url: URL, The absolute URL this file was downloaded from (never None)
       :type absolute_file_url: str
-      :param size_written: Size Written to Disk, The number of bytes written to disk after uncompressing the download data, if needed (in [0, inf])
-      :type size_written: int
+      :param size_written_high: Size Written to Disk (high bits), The high 31 bits of the number of bytes written to disk (after uncompressing the download data, if needed) (in [0, inf])
+      :type size_written_high: int
+      :param size_written_low: Size Written to Disk (low bits), The low 31 bits of the number of bytes written to disk (after uncompressing the download data, if needed) (in [0, inf])
+      :type size_written_low: int
 
    .. classmethod:: asset_library_status_ping_asset_file_succeeded(library_url, absolute_file_url, local_file_abspath)
 
@@ -528,7 +550,7 @@ base classes --- :class:`bpy_struct`, :class:`ID`
       Trigger manual re-registration of node group operators. Useful in background mode where this doesn't happen automatically.
 
 
-   .. method:: popover(draw_func, *, ui_units_x=0, keymap=None, from_active_button=False)
+   .. method:: popover(draw_func, *, ui_units_x=0, keymap=None, from_active_button=False, auto_keymap=False)
 
       Display a popover populated by *draw_func*.
       
@@ -540,6 +562,9 @@ base classes --- :class:`bpy_struct`, :class:`ID`
       :type keymap: :class:`KeyMap` | None
       :param from_active_button: Anchor the popover to the active button.
       :type from_active_button: bool
+      :param auto_keymap: Assign accelerator keys to buttons,
+         shown as underlined characters.
+      :type auto_keymap: bool
 
    .. method:: popup_menu(draw_func, *, title='', icon='NONE')
 
@@ -632,6 +657,7 @@ Inherited Properties
    - :class:`ID.name_full`
    - :class:`ID.id_type`
    - :class:`ID.session_uid`
+   - :class:`ID.deep_hash`
    - :class:`ID.is_evaluated`
    - :class:`ID.original`
    - :class:`ID.users`

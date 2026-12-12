@@ -69,7 +69,7 @@ base class --- :class:`bpy_struct`
 
    .. attribute:: influence
 
-      Amount of influence constraint will have on the final solution (in [0, 1], default 0.0)
+      Amount of influence constraint will have on the final solution (in [0, 1], default 1.0)
 
       :type: float
 

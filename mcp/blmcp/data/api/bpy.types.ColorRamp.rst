@@ -122,6 +122,7 @@ References
    - :class:`LineStyleColorModifier_Material.color_ramp`
    - :class:`LineStyleColorModifier_Noise.color_ramp`
    - :class:`LineStyleColorModifier_Tangent.color_ramp`
+   - :class:`MaterialGPencilStyle.gradient`
    - :class:`PreferencesView.weight_color_range`
    - :class:`ShaderNodeValToRGB.color_ramp`
    - :class:`Texture.color_ramp`

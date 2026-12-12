@@ -15,7 +15,7 @@ Rigidbody Operators
    :type step: int
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/rigidbody.py\:108 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/rigidbody.py#L108>`__
+   :File: `startup\bl_operators\rigidbody.py\:108 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\rigidbody.py#L108>`__
 
 
 .. function:: connect(*, con_type='FIXED', pivot_type='CENTER', connection_pattern='SELECTED_TO_ACTIVE')
@@ -59,7 +59,7 @@ Rigidbody Operators
    :type connection_pattern: Literal['SELECTED_TO_ACTIVE', 'CHAIN_DISTANCE']
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/rigidbody.py\:277 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/rigidbody.py#L277>`__
+   :File: `startup\bl_operators\rigidbody.py\:277 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\rigidbody.py#L277>`__
 
 
 .. function:: constraint_add(*, type='FIXED')
@@ -109,7 +109,7 @@ Rigidbody Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/rigidbody.py\:45 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/rigidbody.py#L45>`__
+   :File: `startup\bl_operators\rigidbody.py\:45 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\rigidbody.py#L45>`__
 
 .. function:: objects_add(*, type='ACTIVE')
 

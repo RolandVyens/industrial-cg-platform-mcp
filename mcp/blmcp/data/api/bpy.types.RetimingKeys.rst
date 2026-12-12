@@ -17,7 +17,7 @@ base class --- :class:`bpy_prop_collection`
       :param timeline_frame: Timeline Frame, Where to add the retiming key in the timeline (in [-1048574, 1048574], optional)
       :type timeline_frame: int
       :return: New RetimingKey
-      :rtype: :class:`RetimingKey`
+      :rtype: :class:`RetimingKey` | None
 
    .. method:: reset()
 

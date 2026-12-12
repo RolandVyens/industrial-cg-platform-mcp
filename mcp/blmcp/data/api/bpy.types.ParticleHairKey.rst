@@ -39,11 +39,11 @@ base class --- :class:`bpy_struct`
       Obtain hairkey location with particle and modifier data
 
       :param object: Object (never None)
-      :type object: :class:`Object` | None
+      :type object: :class:`Object`
       :param modifier: Particle modifier (never None)
-      :type modifier: :class:`ParticleSystemModifier` | None
+      :type modifier: :class:`ParticleSystemModifier`
       :param particle: hair particle (never None)
-      :type particle: :class:`Particle` | None
+      :type particle: :class:`Particle`
       :return: Co, Exported hairkey location (array of 3 items, in [-inf, inf])
       :rtype: :class:`mathutils.Vector`
 
@@ -52,11 +52,11 @@ base class --- :class:`bpy_struct`
       Set hairkey location with particle and modifier data
 
       :param object: Object (never None)
-      :type object: :class:`Object` | None
+      :type object: :class:`Object`
       :param modifier: Particle modifier (never None)
-      :type modifier: :class:`ParticleSystemModifier` | None
+      :type modifier: :class:`ParticleSystemModifier`
       :param particle: hair particle (never None)
-      :type particle: :class:`Particle` | None
+      :type particle: :class:`Particle`
       :param co: Co, Specified hairkey location (array of 3 items, in [-inf, inf])
       :type co: :class:`mathutils.Vector` | Sequence[float]
 

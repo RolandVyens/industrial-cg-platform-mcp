@@ -2126,6 +2126,33 @@ Custom-Data Layer Types
 
 
 
+.. class:: BMVertSkin
+
+   Skin vertex data for the skin modifier.
+
+   .. attribute:: radius
+
+      Vert skin radii (as a 2D Vector).
+      
+      :type: :class:`mathutils.Vector`
+
+
+   .. attribute:: use_loose
+
+      Use loose vertex.
+      
+      :type: bool
+
+
+   .. attribute:: use_root
+
+      Use as root vertex. Setting this flag does not clear other roots in the same mesh island.
+      
+      :type: bool
+
+
+
+
 .. class:: BMDeformVert
 
 

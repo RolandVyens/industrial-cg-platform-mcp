@@ -53,5 +53,5 @@ Spreadsheet Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/spreadsheet.py\:21 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/spreadsheet.py#L21>`__
+   :File: `startup\bl_operators\spreadsheet.py\:21 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\spreadsheet.py#L21>`__
 

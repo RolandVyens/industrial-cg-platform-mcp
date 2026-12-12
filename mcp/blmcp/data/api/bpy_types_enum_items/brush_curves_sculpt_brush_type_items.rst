@@ -25,6 +25,8 @@ Brush Curves Sculpt Brush Type Items
 
 :GROW_SHRINK: Grow / Shrink.
 
+:CUT: Cut.
+
 :PINCH: Pinch.
 
 :PUFF: Puff.

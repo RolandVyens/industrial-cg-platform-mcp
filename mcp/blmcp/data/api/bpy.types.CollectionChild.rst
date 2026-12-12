@@ -16,6 +16,12 @@ base class --- :class:`bpy_struct`
 
       :type: :class:`CollectionLightLinking`
 
+   .. attribute:: sort_index
+
+      Custom sort index of the collection in the parent collection (in [-inf, inf], default -1)
+
+      :type: int
+
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    
       :param id: The RNA type identifier.

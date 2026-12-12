@@ -18,7 +18,7 @@ base class --- :class:`bpy_prop_collection`
       :type name: str
       :param replace_existing: Replace Existing, Replace any existing binding with the same name
       :type replace_existing: bool
-      :return: Binding, Added action map binding
+      :return: Binding, Added action map binding (never None)
       :rtype: :class:`XrActionMapBinding`
 
    .. method:: new_from_binding(binding)
@@ -26,8 +26,8 @@ base class --- :class:`bpy_prop_collection`
       new_from_binding
 
       :param binding: Binding, Binding to use as a reference (never None)
-      :type binding: :class:`XrActionMapBinding` | None
-      :return: Binding, Added action map binding
+      :type binding: :class:`XrActionMapBinding`
+      :return: Binding, Added action map binding (never None)
       :rtype: :class:`XrActionMapBinding`
 
    .. method:: remove(binding)
@@ -35,7 +35,7 @@ base class --- :class:`bpy_prop_collection`
       remove
 
       :param binding: Binding, (never None)
-      :type binding: :class:`XrActionMapBinding` | None
+      :type binding: :class:`XrActionMapBinding`
 
    .. method:: find(name)
 
@@ -44,7 +44,7 @@ base class --- :class:`bpy_prop_collection`
       :param name: Name, (never None)
       :type name: str
       :return: Binding, The action map binding with the given name
-      :rtype: :class:`XrActionMapBinding`
+      :rtype: :class:`XrActionMapBinding` | None
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

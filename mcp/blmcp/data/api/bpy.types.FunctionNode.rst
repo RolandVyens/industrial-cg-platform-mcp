@@ -23,6 +23,7 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`
    bpy.types.FunctionNodeFindInString.rst
    bpy.types.FunctionNodeFloatToInt.rst
    bpy.types.FunctionNodeFormatString.rst
+   bpy.types.FunctionNodeGetVectorComponent.rst
    bpy.types.FunctionNodeHashValue.rst
    bpy.types.FunctionNodeInputBool.rst
    bpy.types.FunctionNodeInputColor.rst

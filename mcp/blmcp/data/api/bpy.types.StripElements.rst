@@ -16,7 +16,7 @@ base class --- :class:`bpy_prop_collection`
 
       :param filename: Filepath to image (never None)
       :type filename: str
-      :return: New StripElement
+      :return: New StripElement (never None)
       :rtype: :class:`StripElement`
 
    .. method:: pop(index)

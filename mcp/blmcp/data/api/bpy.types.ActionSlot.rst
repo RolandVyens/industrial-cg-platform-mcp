@@ -204,7 +204,7 @@ base class --- :class:`bpy_struct`
 
       Duplicate this slot, including all the animation data associated with it
 
-      :return: Duplicated Slot, The slot created by duplicating this one
+      :return: Duplicated Slot, The slot created by duplicating this one (never None)
       :rtype: :class:`ActionSlot`
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)

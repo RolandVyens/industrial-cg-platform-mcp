@@ -14,13 +14,13 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`, :cla
 
       Space to convert from (default ``'WORLD'``)
 
-      :type: Literal['WORLD', 'OBJECT', 'CAMERA']
+      :type: Literal['WORLD', 'OBJECT', 'CAMERA', 'LIGHT']
 
    .. attribute:: convert_to
 
-      Space to convert to (default ``'WORLD'``)
+      Space to convert to (default ``'OBJECT'``)
 
-      :type: Literal['WORLD', 'OBJECT', 'CAMERA']
+      :type: Literal['WORLD', 'OBJECT', 'CAMERA', 'LIGHT']
 
    .. attribute:: vector_type
 
@@ -49,7 +49,7 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`, :cla
       :param index: Index, (in [0, inf])
       :type index: int
       :return: result
-      :rtype: :class:`NodeInternalSocketTemplate`
+      :rtype: :class:`NodeInternalSocketTemplate` | None
 
    .. classmethod:: output_template(index)
 
@@ -58,7 +58,7 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`, :cla
       :param index: Index, (in [0, inf])
       :type index: int
       :return: result
-      :rtype: :class:`NodeInternalSocketTemplate`
+      :rtype: :class:`NodeInternalSocketTemplate` | None
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

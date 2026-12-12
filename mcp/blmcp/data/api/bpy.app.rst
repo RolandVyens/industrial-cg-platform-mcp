@@ -14,6 +14,13 @@ This module contains application values that remain unchanged during runtime.
    bpy.app.icons.rst
    bpy.app.timers.rst
 
+.. data:: autoexec
+
+   Boolean, True when auto-execution is allowed (read-only).
+   
+   :type: bool
+
+
 .. data:: autoexec_fail
 
    Boolean, True when auto-execution of scripts failed (read-only).
@@ -33,6 +40,13 @@ This module contains application values that remain unchanged during runtime.
    Boolean, True when auto-execution failure should be quiet, set after the warning is shown once for the current blend file (read-only).
    
    :type: bool
+
+
+.. data:: autoexec_override
+
+   The auto-execution set by the command line, None when the preference isn't overridden (read-only).
+   
+   :type: bool | None
 
 
 .. data:: binary_path
@@ -408,31 +422,31 @@ This module contains application values that remain unchanged during runtime.
 
 .. data:: alembic
 
-   Constant value bpy.app.alembic(supported=False, version=(0, 0, 0), version_string='Unknown')
+   Constant value bpy.app.alembic(supported=True, version=(1, 8, 3), version_string=' 1,  8,  3')
 
    :type: alembic
 
 .. data:: build_options
 
-   Constant value bpy.app.build_options(bullet=False, codec_avi=False, codec_ffmpeg=False, codec_sndfile=False, compositor_cpu=True, cycles=False, cycles_osl=False, freestyle=False, image_cineon=False, image_dds=True, image_hdr=True, image_openexr=True, image_openjpeg=False, image_tiff=True, image_webp=False, input_ndof=True, audaspace=False, international=False, openal=False, opensubdiv=True, sdl=False, coreaudio=False, jack=False, pulseaudio=False, wasapi=False, libmv=False, mod_oceansim=False, mod_remesh=False, io_wavefront_obj=True, io_ply=False, io_stl=False, io_fbx=False, io_gpencil=False, opencolorio=True, openmp=False, openvdb=False, alembic=False, usd=False, fluid=False, xr_openxr=False, potrace=False, pugixml=False, haru=False, experimental_features=False)
+   Constant value bpy.app.build_options(bullet=True, codec_avi=False, codec_ffmpeg=True, codec_sndfile=True, compositor_cpu=True, cycles=True, cycles_osl=True, freestyle=True, image_cineon=True, image_dds=True, image_hdr=True, image_openexr=True, image_openjpeg=True, image_tiff=True, image_webp=True, input_ndof=True, audaspace=True, international=True, openal=True, opensubdiv=True, sdl=False, coreaudio=False, jack=False, pulseaudio=False, wasapi=True, libmv=True, mod_oceansim=True, mod_remesh=True, io_wavefront_obj=True, io_ply=True, io_spz=True, io_stl=True, io_fbx=True, io_gpencil=True, opencolorio=True, openmp=False, openvdb=True, alembic=True, usd=True, fluid=True, xr_openxr=True, opentimelineio=True, potrace=True, pugixml=True, haru=True, experimental_features=False)
 
    :type: build_options
 
 .. data:: ffmpeg
 
-   Constant value bpy.app.ffmpeg(supported=False, avcodec_version='Unknown', avcodec_version_string='Unknown', avdevice_version='Unknown', avdevice_version_string='Unknown', avformat_version='Unknown', avformat_version_string='Unknown', avutil_version='Unknown', avutil_version_string='Unknown', swscale_version='Unknown', swscale_version_string='Unknown')
+   Constant value bpy.app.ffmpeg(supported=True, avcodec_version=(62, 28, 100), avcodec_version_string='62, 28, 100', avdevice_version=(62, 3, 100), avdevice_version_string='62,  3, 100', avformat_version=(62, 12, 100), avformat_version_string='62, 12, 100', avutil_version=(60, 26, 100), avutil_version_string='60, 26, 100', swscale_version=(9, 5, 100), swscale_version_string=' 9,  5, 100')
 
    :type: ffmpeg
 
 .. data:: ocio
 
-   Constant value bpy.app.ocio(supported=True, version=(2, 5, 1), version_string=' 2,  5,  1')
+   Constant value bpy.app.ocio(supported=True, version=(2, 5, 0), version_string=' 2,  5,  0')
 
    :type: ocio
 
 .. data:: oiio
 
-   Constant value bpy.app.oiio(supported=True, version=(3, 1, 12), version_string=' 3,  1, 12')
+   Constant value bpy.app.oiio(supported=True, version=(3, 1, 16), version_string=' 3,  1, 16')
 
    :type: oiio
 
@@ -444,7 +458,7 @@ This module contains application values that remain unchanged during runtime.
 
 .. data:: openvdb
 
-   Constant value bpy.app.openvdb(supported=False, version=(0, 0, 0), version_string='Unknown')
+   Constant value bpy.app.openvdb(supported=True, version=(13, 0, 0), version_string='13,  0,  0')
 
    :type: openvdb
 
@@ -456,7 +470,7 @@ This module contains application values that remain unchanged during runtime.
 
 .. data:: usd
 
-   Constant value bpy.app.usd(supported=False, version=(0, 0, 0), version_string='Unknown')
+   Constant value bpy.app.usd(supported=True, version=(0, 26, 8), version_string=' 0, 26,  8')
 
    :type: usd
 

@@ -13,7 +13,7 @@ Script Operators
    :type menu_idname: str
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/presets.py\:285 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/presets.py#L285>`__
+   :File: `startup\bl_operators\presets.py\:285 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\presets.py#L285>`__
 
 
 .. function:: python_file_run(*, filepath="")

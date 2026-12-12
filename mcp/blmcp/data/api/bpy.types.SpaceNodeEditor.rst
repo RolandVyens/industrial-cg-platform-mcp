@@ -113,8 +113,10 @@ base classes --- :class:`bpy_struct`, :class:`Space`
         Object -- Edit shader nodes from Object.
       - ``WORLD``
         World -- Edit shader nodes from World.
+      - ``LINESTYLE``
+        Line Style -- Edit shader nodes from Line Style.
 
-      :type: Literal['OBJECT', 'WORLD']
+      :type: Literal['OBJECT', 'WORLD', 'LINESTYLE']
 
    .. attribute:: show_annotation
 
@@ -172,8 +174,10 @@ base classes --- :class:`bpy_struct`, :class:`Space`
         World -- Edit texture nodes from World.
       - ``BRUSH``
         Brush -- Edit texture nodes from Brush.
+      - ``LINESTYLE``
+        Line Style -- Edit texture nodes from Line Style.
 
-      :type: Literal['WORLD', 'BRUSH']
+      :type: Literal['WORLD', 'BRUSH', 'LINESTYLE']
 
    .. attribute:: tree_type
 

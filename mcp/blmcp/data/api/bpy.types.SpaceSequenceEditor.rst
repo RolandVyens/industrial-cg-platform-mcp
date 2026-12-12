@@ -174,7 +174,7 @@ base classes --- :class:`bpy_struct`, :class:`Space`
 
    .. attribute:: show_transform_preview
 
-      Show a preview of the start or end frame of a strip while transforming its respective handle (default False)
+      While editing in the timeline, show the affected frame instead of the current frame, such as in the blade tool, or when tweaking handles (default False)
 
       :type: bool
 

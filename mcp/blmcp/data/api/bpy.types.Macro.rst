@@ -99,7 +99,7 @@ base class --- :class:`bpy_struct`
       Test if the operator can be called or not
 
       :param context: (never None)
-      :type context: :class:`Context` | None
+      :type context: :class:`Context`
       :rtype: bool
 
    .. method:: draw(context)
@@ -107,7 +107,7 @@ base class --- :class:`bpy_struct`
       Draw function for the operator
 
       :param context: (never None)
-      :type context: :class:`Context` | None
+      :type context: :class:`Context`
 
    .. classmethod:: define(operator)
 

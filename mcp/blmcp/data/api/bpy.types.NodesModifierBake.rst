@@ -47,7 +47,7 @@ base class --- :class:`bpy_struct`
 
    .. attribute:: directory
 
-      Location on disk where the bake data is stored (default "", never None, blend relative ``//`` prefix supported)
+      Location on disk where the bake data is stored (default "", never None, blend relative ``//`` prefix supported, Supports `template expressions <https://docs.blender.org/manual/en/5.3/files/file_paths.html#path-templates>`_)
 
       :type: str
 

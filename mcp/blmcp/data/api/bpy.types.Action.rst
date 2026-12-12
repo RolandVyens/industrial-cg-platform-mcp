@@ -92,14 +92,14 @@ base classes --- :class:`bpy_struct`, :class:`ID`
       Ensure that an F-Curve exists, with the given data path and array index, for the given data-block. This action must already be assigned to the data-block. This function will also create the layer, keyframe strip, and action slot if necessary, and take care of assigning the action slot too
 
       :param datablock: The data-block animated by this action, for which to ensure the F-Curve exists. This action must already be assigned to the data-block (never None)
-      :type datablock: :class:`ID` | None
+      :type datablock: :class:`ID`
       :param data_path: Data Path, F-Curve data path (never None)
       :type data_path: str
       :param index: Index, Array index (in [0, inf], optional)
       :type index: int
       :param group_name: Group Name, Name of the group for this F-Curve, if any. If the F-Curve already exists, this parameter is ignored (optional, never None)
       :type group_name: str
-      :return: The found or created F-Curve
+      :return: The found or created F-Curve (never None)
       :rtype: :class:`FCurve`
 
    .. method:: flip_with_pose(object)
@@ -107,7 +107,7 @@ base classes --- :class:`bpy_struct`, :class:`ID`
       Flip the action around the X axis using a pose
 
       :param object: The reference armature object to use when flipping (never None)
-      :type object: :class:`Object` | None
+      :type object: :class:`Object`
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    
@@ -140,6 +140,7 @@ Inherited Properties
    - :class:`ID.name_full`
    - :class:`ID.id_type`
    - :class:`ID.session_uid`
+   - :class:`ID.deep_hash`
    - :class:`ID.is_evaluated`
    - :class:`ID.original`
    - :class:`ID.users`

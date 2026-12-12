@@ -110,7 +110,7 @@ base classes --- :class:`bpy_struct`, :class:`ID`
       Retrieve metadata of the movie file
 
       :return: Dict-like object containing the metadata
-      :rtype: :class:`IDPropertyWrapPtr`
+      :rtype: :class:`IDPropertyWrapPtr` | None
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    
@@ -143,6 +143,7 @@ Inherited Properties
    - :class:`ID.name_full`
    - :class:`ID.id_type`
    - :class:`ID.session_uid`
+   - :class:`ID.deep_hash`
    - :class:`ID.is_evaluated`
    - :class:`ID.original`
    - :class:`ID.users`

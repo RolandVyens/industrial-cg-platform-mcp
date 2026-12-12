@@ -119,6 +119,29 @@ interface. For this we need to pass the window, area and sometimes a region.
 .. literalinclude:: ./examples/bpy.ops.3.py
    :lines: 6-
 
+
+.. _operator-undo:
+
+Undo
+----
+
+The optional second positional argument is a boolean that controls whether the
+operator call is pushed onto the undo stack.
+
+It defaults to ``False``, so operators run from a script do not add to the undo
+history. Pass ``True`` when you want the call to be undoable, for instance when
+a script performs an edit the user should be able to undo interactively.
+
+If this call happens while nested inside another operator call, the argument
+has no effect: the outer call already suppresses undo for everything nested
+inside it, and that only lifts once the outer call returns.
+
+Like the execution context this argument is optional, but the positional order
+must be kept, so the execution context is given first.
+
+.. literalinclude:: ./examples/bpy.ops.4.py
+   :lines: 22-
+
 .. toctree::
    :caption: Submodules
    :maxdepth: 1

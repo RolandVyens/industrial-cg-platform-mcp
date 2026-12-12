@@ -22,7 +22,7 @@ base class --- :class:`bpy_prop_collection`
 
       :param prev: NLA Track to add the new one after (optional)
       :type prev: :class:`NlaTrack` | None
-      :return: New NLA Track
+      :return: New NLA Track (never None)
       :rtype: :class:`NlaTrack`
 
    .. method:: remove(track)
@@ -30,7 +30,7 @@ base class --- :class:`bpy_prop_collection`
       Remove a NLA Track
 
       :param track: NLA Track to remove (never None)
-      :type track: :class:`NlaTrack` | None
+      :type track: :class:`NlaTrack`
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

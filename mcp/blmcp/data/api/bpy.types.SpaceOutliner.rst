@@ -31,6 +31,12 @@ base classes --- :class:`bpy_struct`, :class:`Space`
 
       :type: Literal['SCENES', 'VIEW_LAYER', 'SEQUENCE', 'LIBRARIES', 'DATA_API', 'LIBRARY_OVERRIDES', 'ORPHAN_DATA']
 
+   .. attribute:: expand_on_focus
+
+      Uncollapse the active item when scrolling it into view (default False)
+
+      :type: bool
+
    .. attribute:: filter_id_type
 
       Data-block type to show (default ``'ACTION'``)
@@ -79,7 +85,7 @@ base classes --- :class:`bpy_struct`, :class:`Space`
 
    .. attribute:: scroll_to_active
 
-      Scroll the active item into view when it changes outside of the Outliner (default False)
+      Scroll the active item into view when it changes outside of the outliner (default False)
 
       :type: bool
 
@@ -131,6 +137,31 @@ base classes --- :class:`bpy_struct`, :class:`Space`
 
       :type: bool
 
+   .. attribute:: show_users_column
+
+      Display a column showing the number of users for each data-block (default False)
+
+      :type: bool
+
+   .. attribute:: sort_method
+
+      Sorting method for Outliner elements (default ``'CUSTOM'``)
+
+      - ``ALPHA``
+        Alphabetical -- Order items alphabetically.
+      - ``CUSTOM``
+        Custom -- Order items manually.
+      - ``NONE``
+        No Sorting -- Order items according to the actual internal data (matches the order in which operators will typically process them when working on collections/objects hierarchies).
+
+      :type: Literal['ALPHA', 'CUSTOM', 'NONE']
+
+   .. attribute:: use_filter_bone_collections
+
+      Show armature bone collections (default True)
+
+      :type: bool
+
    .. attribute:: use_filter_case_sensitive
 
       Only use case sensitive matches of search string (default False)
@@ -155,6 +186,12 @@ base classes --- :class:`bpy_struct`, :class:`Space`
 
       :type: bool
 
+   .. attribute:: use_filter_grease_pencil_effects
+
+      Show grease pencil effects (default True)
+
+      :type: bool
+
    .. attribute:: use_filter_id_type
 
       Show only data-blocks of one type (default False)
@@ -173,6 +210,12 @@ base classes --- :class:`bpy_struct`, :class:`Space`
 
       :type: bool
 
+   .. attribute:: use_filter_object_animation
+
+      Show animation data (default True)
+
+      :type: bool
+
    .. attribute:: use_filter_object_armature
 
       Show armature objects (default True)
@@ -185,9 +228,21 @@ base classes --- :class:`bpy_struct`, :class:`Space`
 
       :type: bool
 
+   .. attribute:: use_filter_object_constraints
+
+      Show object constraints (default True)
+
+      :type: bool
+
    .. attribute:: use_filter_object_content
 
       Show what is inside the objects elements (default True)
+
+      :type: bool
+
+   .. attribute:: use_filter_object_data
+
+      Show object data (default True)
 
       :type: bool
 
@@ -209,9 +264,21 @@ base classes --- :class:`bpy_struct`, :class:`Space`
 
       :type: bool
 
+   .. attribute:: use_filter_object_materials
+
+      Show object materials (default True)
+
+      :type: bool
+
    .. attribute:: use_filter_object_mesh
 
       Show mesh objects (default True)
+
+      :type: bool
+
+   .. attribute:: use_filter_object_modifiers
+
+      Show object modifiers (default True)
 
       :type: bool
 
@@ -221,15 +288,27 @@ base classes --- :class:`bpy_struct`, :class:`Space`
 
       :type: bool
 
-   .. attribute:: use_filter_view_layers
+   .. attribute:: use_filter_object_shape_keys
 
-      Show all the view layers (default True)
+      Show object shape keys (default True)
 
       :type: bool
 
-   .. attribute:: use_sort_alpha
+   .. attribute:: use_filter_object_vertex_groups
 
-      (default True)
+      Show object vertex groups (default True)
+
+      :type: bool
+
+   .. attribute:: use_filter_pose_bones
+
+      Show pose bones of armatures (default True)
+
+      :type: bool
+
+   .. attribute:: use_filter_view_layers
+
+      Show all the view layers (default True)
 
       :type: bool
 

@@ -69,7 +69,7 @@ Poselib Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `addons_core/pose_library/operators.py\:116 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core/pose_library/operators.py#L116>`__
+   :File: `addons_core\pose_library\operators.py\:116 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core\pose_library\operators.py#L116>`__
 
 .. function:: create_pose_asset(*, pose_name="", asset_library_reference='LOCAL', catalog_path="")
 
@@ -90,7 +90,7 @@ Poselib Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `addons_core/pose_library/operators.py\:190 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core/pose_library/operators.py#L190>`__
+   :File: `addons_core\pose_library\operators.py\:190 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core\pose_library\operators.py#L190>`__
 
 .. function:: pose_asset_select_bones(*, select=True, flipped=False)
 
@@ -102,7 +102,7 @@ Poselib Operators
    :type flipped: bool
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `addons_core/pose_library/operators.py\:228 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core/pose_library/operators.py#L228>`__
+   :File: `addons_core\pose_library\operators.py\:228 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core\pose_library\operators.py#L228>`__
 
 
 .. function:: restore_previous_action()
@@ -111,5 +111,5 @@ Poselib Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `addons_core/pose_library/operators.py\:65 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core/pose_library/operators.py#L65>`__
+   :File: `addons_core\pose_library\operators.py\:65 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core\pose_library\operators.py#L65>`__
 

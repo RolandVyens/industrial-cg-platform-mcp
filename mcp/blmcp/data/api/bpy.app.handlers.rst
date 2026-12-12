@@ -3,7 +3,7 @@ Application Handlers (bpy.app.handlers)
 
 .. module:: bpy.app.handlers
 
-This module contains callback lists
+.. include:: include__bpy_app_handlers.rst
 
 
 Basic Handler Example
@@ -136,9 +136,9 @@ Below is an example of a mesh that is altered from a handler:
 
 .. data:: frame_change_pre
 
-   Called when a frame change is triggered for playback and rendering, before any data is evaluated for the new frame. This makes it possible to change data and relations (for example swap an object to another mesh) for the new frame. Note that this handler is **not** to be used as 'before the frame changes' event. The dependency graph is not available in this handler, as data and relations may have been altered and the dependency graph has not yet been updated for that. Accepts one or two arguments: The scene data-block, and optionally the dependency graph being updated
+   Called when a frame change is triggered for playback and rendering, before any data is evaluated for the new frame. This makes it possible to change data and relations (for example swap an object to another mesh) for the new frame. Note that this handler is **not** to be used as 'before the frame changes' event. The dependency graph is not available in this handler, as data and relations may have been altered and the dependency graph has not yet been updated for that. Accepts one argument: the scene data-block
    
-   :type: list[Callable[[bpy.types.Scene, bpy.types.Depsgraph], None] | Callable[[bpy.types.Scene], None]]
+   :type: list[Callable[[bpy.types.Scene], None]]
 
 
 .. data:: load_factory_preferences_post

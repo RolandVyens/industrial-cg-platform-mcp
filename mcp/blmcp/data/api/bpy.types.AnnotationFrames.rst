@@ -18,7 +18,7 @@ base class --- :class:`bpy_prop_collection`
       :type frame_number: int
       :param active: Active, (optional)
       :type active: bool
-      :return: The newly created frame
+      :return: The newly created frame (never None)
       :rtype: :class:`AnnotationFrame`
 
    .. method:: remove(frame)
@@ -26,15 +26,15 @@ base class --- :class:`bpy_prop_collection`
       Remove an annotation frame
 
       :param frame: Frame, The frame to remove (never None)
-      :type frame: :class:`AnnotationFrame` | None
+      :type frame: :class:`AnnotationFrame`
 
    .. method:: copy(source)
 
       Copy an annotation frame
 
       :param source: Source, The source frame (never None)
-      :type source: :class:`AnnotationFrame` | None
-      :return: The newly copied frame
+      :type source: :class:`AnnotationFrame`
+      :return: The newly copied frame (never None)
       :rtype: :class:`AnnotationFrame`
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)

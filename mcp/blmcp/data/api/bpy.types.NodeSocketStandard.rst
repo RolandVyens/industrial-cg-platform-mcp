@@ -108,11 +108,11 @@ base classes --- :class:`bpy_struct`, :class:`NodeSocket`
       Draw socket
 
       :param context: (never None)
-      :type context: :class:`Context` | None
+      :type context: :class:`Context`
       :param layout: Layout, Layout in the UI (never None)
-      :type layout: :class:`UILayout` | None
+      :type layout: :class:`UILayout`
       :param node: Node, Node the socket belongs to (never None)
-      :type node: :class:`Node` | None
+      :type node: :class:`Node`
       :param text: Text, Text label to draw alongside properties (never None)
       :type text: str
 
@@ -121,9 +121,9 @@ base classes --- :class:`bpy_struct`, :class:`NodeSocket`
       Color of the socket icon
 
       :param context: (never None)
-      :type context: :class:`Context` | None
+      :type context: :class:`Context`
       :param node: Node, Node the socket belongs to (never None)
-      :type node: :class:`Node` | None
+      :type node: :class:`Node`
       :return: Color, (array of 4 items, in [0, 1])
       :rtype: :class:`bpy_prop_array`\ [float]
 

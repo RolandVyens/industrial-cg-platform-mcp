@@ -24,7 +24,7 @@ base class --- :class:`bpy_prop_collection`
       :type name: str
       :param parent_group: The parent layer group the new group will be created in (use None for the main stack) (optional)
       :type parent_group: :class:`GreasePencilLayerGroup` | None
-      :return: The newly created layer group
+      :return: The newly created layer group (never None)
       :rtype: :class:`GreasePencilLayerGroup`
 
    .. method:: remove(layer_group, *, keep_children=False)
@@ -32,7 +32,7 @@ base class --- :class:`bpy_prop_collection`
       Remove a new Grease Pencil layer group
 
       :param layer_group: The layer group to remove (never None)
-      :type layer_group: :class:`GreasePencilLayerGroup` | None
+      :type layer_group: :class:`GreasePencilLayerGroup`
       :param keep_children: Keep the children nodes of the group and only delete the group itself (optional)
       :type keep_children: bool
 
@@ -41,7 +41,7 @@ base class --- :class:`bpy_prop_collection`
       Move a layer group in the parent layer group or main stack
 
       :param layer_group: The layer group to move (never None)
-      :type layer_group: :class:`GreasePencilLayerGroup` | None
+      :type layer_group: :class:`GreasePencilLayerGroup`
       :param type: Direction of movement
       :type type: Literal['DOWN', 'UP']
 
@@ -50,21 +50,21 @@ base class --- :class:`bpy_prop_collection`
       Move a layer group to the top of the parent layer group or main stack
 
       :param layer_group: The layer group to move (never None)
-      :type layer_group: :class:`GreasePencilLayerGroup` | None
+      :type layer_group: :class:`GreasePencilLayerGroup`
 
    .. method:: move_bottom(layer_group)
 
       Move a layer group to the bottom of the parent layer group or main stack
 
       :param layer_group: The layer group to move (never None)
-      :type layer_group: :class:`GreasePencilLayerGroup` | None
+      :type layer_group: :class:`GreasePencilLayerGroup`
 
    .. method:: move_to_layer_group(layer_group, parent_group)
 
       Move a layer group into a parent layer group
 
       :param layer_group: The layer group to move (never None)
-      :type layer_group: :class:`GreasePencilLayerGroup` | None
+      :type layer_group: :class:`GreasePencilLayerGroup`
       :param parent_group: The parent layer group the layer group will be moved into (use None for the main stack)
       :type parent_group: :class:`GreasePencilLayerGroup` | None
 

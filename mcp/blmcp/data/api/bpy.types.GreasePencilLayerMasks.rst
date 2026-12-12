@@ -21,8 +21,8 @@ base class --- :class:`bpy_prop_collection`
       Add an existing layer as a mask to this layer
 
       :param layer: Layer to add as a mask (never None)
-      :type layer: :class:`GreasePencilLayer` | None
-      :return: The mask entry referencing the layer
+      :type layer: :class:`GreasePencilLayer`
+      :return: The mask entry referencing the layer (never None)
       :rtype: :class:`GreasePencilLayerMask`
 
    .. method:: remove(mask)
@@ -30,7 +30,7 @@ base class --- :class:`bpy_prop_collection`
       Remove a mask from the layer
 
       :param mask: Mask to remove (never None)
-      :type mask: :class:`GreasePencilLayerMask` | None
+      :type mask: :class:`GreasePencilLayerMask`
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

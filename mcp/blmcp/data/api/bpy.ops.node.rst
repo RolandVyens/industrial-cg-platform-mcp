@@ -9,19 +9,32 @@ Node Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-.. function:: add_closure_zone(*, settings=None, use_transform=False, offset=(150.0, 0.0))
+.. function:: add_closure_zone(*, settings=(), use_transform=False, offset=(150.0, 0.0))
 
    Add a Closure zone
 
    :param settings: Settings, Settings to be applied on the newly created node (optional)
-   :type settings: :class:`bpy_prop_collection`\ [:class:`NodeSetting`] | None
+
+      **Keys**
+
+      ``name``
+         Unique name used in the code and scripting (default "", never None)
+
+         :type: str
+
+      ``value``
+         Python expression to be evaluated as the initial node setting (default "", never None)
+
+         :type: str
+
+   :type settings: Sequence[dict[str, Any]]
    :param use_transform: Use Transform, Start transform operator after inserting the node (optional)
    :type use_transform: bool
    :param offset: Offset, Offset of nodes from the cursor when added (array of 2 items, in [-inf, inf], optional)
    :type offset: Sequence[float]
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/node.py\:857 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/node.py#L857>`__
+   :File: `startup\bl_operators\node.py\:859 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\node.py#L859>`__
 
 
 .. function:: add_collection(*, name="", session_uid=0)
@@ -48,32 +61,58 @@ Node Operators
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
-.. function:: add_empty_group(*, settings=None, use_transform=False)
+.. function:: add_empty_group(*, settings=(), use_transform=False)
 
    Add a group node with an empty group
 
    :param settings: Settings, Settings to be applied on the newly created node (optional)
-   :type settings: :class:`bpy_prop_collection`\ [:class:`NodeSetting`] | None
+
+      **Keys**
+
+      ``name``
+         Unique name used in the code and scripting (default "", never None)
+
+         :type: str
+
+      ``value``
+         Python expression to be evaluated as the initial node setting (default "", never None)
+
+         :type: str
+
+   :type settings: Sequence[dict[str, Any]]
    :param use_transform: Use Transform, Start transform operator after inserting the node (optional)
    :type use_transform: bool
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/node.py\:730 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/node.py#L730>`__
+   :File: `startup\bl_operators\node.py\:732 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\node.py#L732>`__
 
 
-.. function:: add_foreach_geometry_element_zone(*, settings=None, use_transform=False, offset=(150.0, 0.0))
+.. function:: add_foreach_geometry_element_zone(*, settings=(), use_transform=False, offset=(150.0, 0.0))
 
    Add a For Each Geometry Element zone that allows executing nodes e.g. for each vertex separately
 
    :param settings: Settings, Settings to be applied on the newly created node (optional)
-   :type settings: :class:`bpy_prop_collection`\ [:class:`NodeSetting`] | None
+
+      **Keys**
+
+      ``name``
+         Unique name used in the code and scripting (default "", never None)
+
+         :type: str
+
+      ``value``
+         Python expression to be evaluated as the initial node setting (default "", never None)
+
+         :type: str
+
+   :type settings: Sequence[dict[str, Any]]
    :param use_transform: Use Transform, Start transform operator after inserting the node (optional)
    :type use_transform: bool
    :param offset: Offset, Offset of nodes from the cursor when added (array of 2 items, in [-inf, inf], optional)
    :type offset: Sequence[float]
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/node.py\:857 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/node.py#L857>`__
+   :File: `startup\bl_operators\node.py\:859 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\node.py#L859>`__
 
 
 .. function:: add_group(*, name="", session_uid=0, show_datablock_in_node=True)
@@ -113,7 +152,7 @@ Node Operators
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
-.. function:: add_image(*, filepath="", directory="", files=None, hide_props_region=True, check_existing=False, filter_blender=False, filter_backup=False, filter_image=True, filter_movie=True, filter_python=False, filter_font=False, filter_sound=False, filter_text=False, filter_archive=False, filter_btx=False, filter_alembic=False, filter_usd=False, filter_obj=False, filter_volume=False, filter_folder=True, filter_blenlib=False, filemode=9, relative_path=True, show_multiview=False, use_multiview=False, display_type='DEFAULT', sort_method='', name="", session_uid=0)
+.. function:: add_image(*, filepath="", directory="", files=(), hide_props_region=True, check_existing=False, filter_blender=False, filter_backup=False, filter_image=True, filter_movie=True, filter_python=False, filter_font=False, filter_sound=False, filter_text=False, filter_archive=False, filter_btx=False, filter_alembic=False, filter_usd=False, filter_obj=False, filter_volume=False, filter_folder=True, filter_blenlib=False, filemode=9, relative_path=True, show_multiview=False, use_multiview=False, display_type='DEFAULT', sort_method='', name="", session_uid=0)
 
    Add a image/movie file as node to the current node editor
 
@@ -121,8 +160,8 @@ Node Operators
    :type filepath: str
    :param directory: Directory, Directory of the file (optional, never None)
    :type directory: str
-   :param files: Files, (optional)
-   :type files: :class:`bpy_prop_collection`\ [:class:`OperatorFileListElement`] | None
+   :param files: Files, (optional, :class:`bpy.types.OperatorFileListElement` properties)
+   :type files: Sequence[dict[str, Any]]
    :param hide_props_region: Hide Operator Properties, Collapse the region displaying the operator settings (optional)
    :type hide_props_region: bool
    :param check_existing: Check Existing, Check and warn on overwriting existing files (optional)
@@ -200,14 +239,14 @@ Node Operators
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
-.. function:: add_import_node(*, directory="", files=None)
+.. function:: add_import_node(*, directory="", files=())
 
    Add an import node to the node tree
 
    :param directory: Directory, Directory of the file (optional, never None)
    :type directory: str
-   :param files: Files, (optional)
-   :type files: :class:`bpy_prop_collection`\ [:class:`OperatorFileListElement`] | None
+   :param files: Files, (optional, :class:`bpy.types.OperatorFileListElement` properties)
+   :type files: Sequence[dict[str, Any]]
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
@@ -233,12 +272,25 @@ Node Operators
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
-.. function:: add_node(*, settings=None, use_transform=False, type="", visible_output="")
+.. function:: add_node(*, settings=(), use_transform=False, type="", visible_output="")
 
    Add a node to the active tree
 
    :param settings: Settings, Settings to be applied on the newly created node (optional)
-   :type settings: :class:`bpy_prop_collection`\ [:class:`NodeSetting`] | None
+
+      **Keys**
+
+      ``name``
+         Unique name used in the code and scripting (default "", never None)
+
+         :type: str
+
+      ``value``
+         Python expression to be evaluated as the initial node setting (default "", never None)
+
+         :type: str
+
+   :type settings: Sequence[dict[str, Any]]
    :param use_transform: Use Transform, Start transform operator after inserting the node (optional)
    :type use_transform: bool
    :param type: Node Type, Node type (optional, never None)
@@ -247,7 +299,7 @@ Node Operators
    :type visible_output: str
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/node.py\:566 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/node.py#L566>`__
+   :File: `startup\bl_operators\node.py\:568 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\node.py#L568>`__
 
 
 .. function:: add_object(*, name="", session_uid=0)
@@ -261,66 +313,118 @@ Node Operators
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
-.. function:: add_repeat_zone(*, settings=None, use_transform=False, offset=(150.0, 0.0))
+.. function:: add_repeat_zone(*, settings=(), use_transform=False, offset=(150.0, 0.0))
 
    Add a repeat zone that allows executing nodes a dynamic number of times
 
    :param settings: Settings, Settings to be applied on the newly created node (optional)
-   :type settings: :class:`bpy_prop_collection`\ [:class:`NodeSetting`] | None
+
+      **Keys**
+
+      ``name``
+         Unique name used in the code and scripting (default "", never None)
+
+         :type: str
+
+      ``value``
+         Python expression to be evaluated as the initial node setting (default "", never None)
+
+         :type: str
+
+   :type settings: Sequence[dict[str, Any]]
    :param use_transform: Use Transform, Start transform operator after inserting the node (optional)
    :type use_transform: bool
    :param offset: Offset, Offset of nodes from the cursor when added (array of 2 items, in [-inf, inf], optional)
    :type offset: Sequence[float]
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/node.py\:857 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/node.py#L857>`__
+   :File: `startup\bl_operators\node.py\:859 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\node.py#L859>`__
 
 
-.. function:: add_reroute(*, path=None, cursor=11)
+.. function:: add_reroute(*, path=(), cursor=11)
 
    Add a reroute node
 
-   :param path: Path, (optional)
-   :type path: :class:`bpy_prop_collection`\ [:class:`OperatorMousePath`] | None
+   :param path: Path, (optional, :class:`bpy.types.OperatorMousePath` properties)
+   :type path: Sequence[dict[str, Any]]
    :param cursor: Cursor, (in [0, inf], optional)
    :type cursor: int
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
-.. function:: add_simulation_zone(*, settings=None, use_transform=False, offset=(150.0, 0.0))
+.. function:: add_simulation_zone(*, settings=(), use_transform=False, offset=(150.0, 0.0))
 
    Add simulation zone input and output nodes to the active tree
 
    :param settings: Settings, Settings to be applied on the newly created node (optional)
-   :type settings: :class:`bpy_prop_collection`\ [:class:`NodeSetting`] | None
+
+      **Keys**
+
+      ``name``
+         Unique name used in the code and scripting (default "", never None)
+
+         :type: str
+
+      ``value``
+         Python expression to be evaluated as the initial node setting (default "", never None)
+
+         :type: str
+
+   :type settings: Sequence[dict[str, Any]]
    :param use_transform: Use Transform, Start transform operator after inserting the node (optional)
    :type use_transform: bool
    :param offset: Offset, Offset of nodes from the cursor when added (array of 2 items, in [-inf, inf], optional)
    :type offset: Sequence[float]
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/node.py\:857 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/node.py#L857>`__
+   :File: `startup\bl_operators\node.py\:859 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\node.py#L859>`__
 
 
-.. function:: add_typed_bundle(*, settings=None, use_transform=False)
+.. function:: add_typed_bundle(*, settings=(), use_transform=False)
 
    Add a Combine Bundle node with a type input
 
    :param settings: Settings, Settings to be applied on the newly created node (optional)
-   :type settings: :class:`bpy_prop_collection`\ [:class:`NodeSetting`] | None
+
+      **Keys**
+
+      ``name``
+         Unique name used in the code and scripting (default "", never None)
+
+         :type: str
+
+      ``value``
+         Python expression to be evaluated as the initial node setting (default "", never None)
+
+         :type: str
+
+   :type settings: Sequence[dict[str, Any]]
    :param use_transform: Use Transform, Start transform operator after inserting the node (optional)
    :type use_transform: bool
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/node.py\:798 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/node.py#L798>`__
+   :File: `startup\bl_operators\node.py\:800 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\node.py#L800>`__
 
 
-.. function:: add_zone(*, settings=None, use_transform=False, offset=(150.0, 0.0), input_node_type="", output_node_type="", add_default_geometry_link=False)
+.. function:: add_zone(*, settings=(), use_transform=False, offset=(150.0, 0.0), input_node_type="", output_node_type="", add_default_geometry_link=False)
 
    Undocumented, consider `contributing <https://developer.blender.org/>`__.
 
    :param settings: Settings, Settings to be applied on the newly created node (optional)
-   :type settings: :class:`bpy_prop_collection`\ [:class:`NodeSetting`] | None
+
+      **Keys**
+
+      ``name``
+         Unique name used in the code and scripting (default "", never None)
+
+         :type: str
+
+      ``value``
+         Python expression to be evaluated as the initial node setting (default "", never None)
+
+         :type: str
+
+   :type settings: Sequence[dict[str, Any]]
    :param use_transform: Use Transform, Start transform operator after inserting the node (optional)
    :type use_transform: bool
    :param offset: Offset, Offset of nodes from the cursor when added (array of 2 items, in [-inf, inf], optional)
@@ -333,7 +437,7 @@ Node Operators
    :type add_default_geometry_link: bool
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/node.py\:857 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/node.py#L857>`__
+   :File: `startup\bl_operators\node.py\:859 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\node.py#L859>`__
 
 
 .. function:: attach()
@@ -583,7 +687,7 @@ Node Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/node.py\:1123 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/node.py#L1123>`__
+   :File: `startup\bl_operators\node.py\:1125 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\node.py#L1125>`__
 
 .. function:: combine_bundle_item_add(*, node_identifier=0, show_dialog=False, init_from_active=True, socket_type='FLOAT', item_name="")
 
@@ -622,6 +726,48 @@ Node Operators
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
+.. function:: combine_list_item_add(*, node_identifier=0, show_dialog=False, init_from_active=True)
+
+   Add item below active item
+
+   :param node_identifier: Node Identifier, Optional identifier of the node to operate on (in [0, inf], optional)
+   :type node_identifier: int
+   :param show_dialog: Show Dialog, Show a dialog to edit the initial properties (optional)
+   :type show_dialog: bool
+   :param init_from_active: Init from Active, Instead of using the provided name or type, copy the state of the active item (optional)
+   :type init_from_active: bool
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+
+.. function:: combine_list_item_move(*, direction='UP', node_identifier=0)
+
+   Move active item
+
+   :param direction: Direction, Move direction (optional)
+   :type direction: Literal['UP', 'DOWN']
+   :param node_identifier: Node Identifier, Optional identifier of the node to operate on (in [0, inf], optional)
+   :type node_identifier: int
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+
+.. function:: combine_list_item_remove(*, index=0)
+
+   Remove active item
+
+   :param index: Index, Index to remove (in [0, inf], optional)
+   :type index: int
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+
+.. function:: comment_edit(*, use_active=False)
+
+   Enter edit mode for the comment node under the cursor
+
+   :param use_active: Use Active, Edit the active comment node, rather than the one under the cursor (optional)
+   :type use_active: bool
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+
 .. function:: connect_to_output(*, run_in_geometry_nodes=True)
 
    Connect active node to the active output node of the node tree
@@ -630,7 +776,7 @@ Node Operators
    :type run_in_geometry_nodes: bool
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/connect_to_output.py\:251 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/connect_to_output.py#L251>`__
+   :File: `startup\bl_operators\connect_to_output.py\:259 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\connect_to_output.py#L259>`__
 
 
 .. function:: cryptomatte_layer_add()
@@ -716,12 +862,15 @@ Node Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-.. function:: duplicate_compositing_node_group()
+.. function:: duplicate_compositing_node_group(*, SCENE_OT_duplicate_compositor_effect_node_group={})
 
    Duplicate the currently assigned compositing node group.
 
+   :param SCENE_OT_duplicate_compositor_effect_node_group: Duplicate Scene Effect Node Group, Duplicate the scene effect node group and assign the new node group to the effect (optional, :func:`bpy.ops.scene.duplicate_compositor_effect_node_group` keyword arguments)
+   :type SCENE_OT_duplicate_compositor_effect_node_group: dict[str, Any]
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+
 .. function:: duplicate_move(*, NODE_OT_duplicate={}, NODE_OT_translate_attach={})
 
    Duplicate selected nodes and move them
@@ -1172,7 +1321,7 @@ Node Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `addons_core/io_scene_gltf2/blender/com/gltf2_blender_ui.py\:34 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core/io_scene_gltf2/blender/com/gltf2_blender_ui.py#L34>`__
+   :File: `addons_core\io_scene_gltf2\blender\com\gltf2_blender_ui.py\:34 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core\io_scene_gltf2\blender\com\gltf2_blender_ui.py#L34>`__
 
 .. function:: group_edit(*, exit=False)
 
@@ -1278,7 +1427,7 @@ Node Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/node.py\:1312 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/node.py#L1312>`__
+   :File: `startup\bl_operators\node.py\:1329 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\node.py#L1329>`__
 
 .. function:: interface_item_make_panel_toggle()
 
@@ -1286,7 +1435,7 @@ Node Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/node.py\:1391 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/node.py#L1391>`__
+   :File: `startup\bl_operators\node.py\:1409 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\node.py#L1409>`__
 
 .. function:: interface_item_new(*, item_type='INPUT')
 
@@ -1296,7 +1445,7 @@ Node Operators
    :type item_type: Literal['INPUT', 'OUTPUT', 'PANEL']
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/node.py\:1215 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/node.py#L1215>`__
+   :File: `startup\bl_operators\node.py\:1229 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\node.py#L1229>`__
 
 
 .. function:: interface_item_new_panel_toggle()
@@ -1305,7 +1454,7 @@ Node Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/node.py\:1280 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/node.py#L1280>`__
+   :File: `startup\bl_operators\node.py\:1296 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\node.py#L1296>`__
 
 .. function:: interface_item_remove()
 
@@ -1313,7 +1462,7 @@ Node Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/node.py\:1331 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/node.py#L1331>`__
+   :File: `startup\bl_operators\node.py\:1349 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\node.py#L1349>`__
 
 .. function:: interface_item_unlink_panel_toggle()
 
@@ -1321,7 +1470,7 @@ Node Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/node.py\:1437 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/node.py#L1437>`__
+   :File: `startup\bl_operators\node.py\:1456 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\node.py#L1456>`__
 
 .. function:: join()
 
@@ -1395,12 +1544,12 @@ Node Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-.. function:: links_cut(*, path=None, cursor=15)
+.. function:: links_cut(*, path=(), cursor=15)
 
    Use the mouse to cut (remove) some links
 
-   :param path: Path, (optional)
-   :type path: :class:`bpy_prop_collection`\ [:class:`OperatorMousePath`] | None
+   :param path: Path, (optional, :class:`bpy.types.OperatorMousePath` properties)
+   :type path: Sequence[dict[str, Any]]
    :param cursor: Cursor, (in [0, inf], optional)
    :type cursor: int
    :return: Result of the operator call.
@@ -1412,12 +1561,12 @@ Node Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-.. function:: links_mute(*, path=None, cursor=39)
+.. function:: links_mute(*, path=(), cursor=39)
 
    Use the mouse to mute links
 
-   :param path: Path, (optional)
-   :type path: :class:`bpy_prop_collection`\ [:class:`OperatorMousePath`] | None
+   :param path: Path, (optional, :class:`bpy.types.OperatorMousePath` properties)
+   :type path: Sequence[dict[str, Any]]
    :param cursor: Cursor, (in [0, inf], optional)
    :type cursor: int
    :return: Result of the operator call.
@@ -1453,7 +1602,7 @@ Node Operators
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 .. function:: new_compositing_node_group(*, name="")
 
-   Create a new compositing node group and initialize it with default nodes
+   Create a new compositing node group and initialize it with default nodes. Deprecated and will be removed in 6.0
 
    :param name: Name, (optional, never None)
    :type name: str
@@ -1475,7 +1624,7 @@ Node Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/geometry_nodes.py\:325 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/geometry_nodes.py#L325>`__
+   :File: `startup\bl_operators\geometry_nodes.py\:325 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\geometry_nodes.py#L325>`__
 
 .. function:: new_geometry_node_group_tool()
 
@@ -1483,7 +1632,7 @@ Node Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/geometry_nodes.py\:351 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/geometry_nodes.py#L351>`__
+   :File: `startup\bl_operators\geometry_nodes.py\:351 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\geometry_nodes.py#L351>`__
 
 .. function:: new_geometry_nodes_modifier()
 
@@ -1491,7 +1640,7 @@ Node Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/geometry_nodes.py\:299 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/geometry_nodes.py#L299>`__
+   :File: `startup\bl_operators\geometry_nodes.py\:299 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\geometry_nodes.py#L299>`__
 
 .. function:: new_node_tree(*, type='', name="NodeTree")
 
@@ -1516,7 +1665,7 @@ Node Operators
    :type remove_active: bool
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/presets.py\:119 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/presets.py#L119>`__
+   :File: `startup\bl_operators\presets.py\:119 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\presets.py#L119>`__
 
 
 .. function:: node_copy_color()
@@ -1543,6 +1692,41 @@ Node Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+.. function:: rasterize_points_item_add(*, node_identifier=0, show_dialog=False, init_from_active=True, item_name="")
+
+   Add item below active item
+
+   :param node_identifier: Node Identifier, Optional identifier of the node to operate on (in [0, inf], optional)
+   :type node_identifier: int
+   :param show_dialog: Show Dialog, Show a dialog to edit the initial properties (optional)
+   :type show_dialog: bool
+   :param init_from_active: Init from Active, Instead of using the provided name or type, copy the state of the active item (optional)
+   :type init_from_active: bool
+   :param item_name: Item Name, Name of the new socket item (optional, never None)
+   :type item_name: str
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+
+.. function:: rasterize_points_item_move(*, direction='UP', node_identifier=0)
+
+   Move active item
+
+   :param direction: Direction, Move direction (optional)
+   :type direction: Literal['UP', 'DOWN']
+   :param node_identifier: Node Identifier, Optional identifier of the node to operate on (in [0, inf], optional)
+   :type node_identifier: int
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+
+.. function:: rasterize_points_item_remove(*, node_identifier=0)
+
+   Remove active item
+
+   :param node_identifier: Node Identifier, Optional identifier of the node to operate on (in [0, inf], optional)
+   :type node_identifier: int
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+
 .. function:: read_viewlayers()
 
    Read all render layers of all used scenes
@@ -1739,14 +1923,14 @@ Node Operators
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
-.. function:: select_lasso(*, tweak=False, path=None, use_smooth_stroke=False, smooth_stroke_factor=0.75, smooth_stroke_radius=35, mode='SET')
+.. function:: select_lasso(*, tweak=False, path=(), use_smooth_stroke=False, smooth_stroke_factor=0.75, smooth_stroke_radius=35, mode='SET')
 
    Select nodes using lasso selection
 
    :param tweak: Tweak, Only activate when mouse is not over a node (useful for tweak gesture) (optional)
    :type tweak: bool
-   :param path: Path, (optional)
-   :type path: :class:`bpy_prop_collection`\ [:class:`OperatorMousePath`] | None
+   :param path: Path, (optional, :class:`bpy.types.OperatorMousePath` properties)
+   :type path: Sequence[dict[str, Any]]
    :param use_smooth_stroke: Stabilize Stroke, Selection lags behind mouse and follows a smoother path (optional)
    :type use_smooth_stroke: bool
    :param smooth_stroke_factor: Smooth Stroke Factor, Higher values give a smoother stroke (in [0.5, 0.99], optional)
@@ -1886,15 +2070,28 @@ Node Operators
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
-.. function:: swap_empty_group(*, settings=None)
+.. function:: swap_empty_group(*, settings=())
 
    Replace active node with an empty group
 
    :param settings: Settings, Settings to be applied on the newly created node (optional)
-   :type settings: :class:`bpy_prop_collection`\ [:class:`NodeSetting`] | None
+
+      **Keys**
+
+      ``name``
+         Unique name used in the code and scripting (default "", never None)
+
+         :type: str
+
+      ``value``
+         Python expression to be evaluated as the initial node setting (default "", never None)
+
+         :type: str
+
+   :type settings: Sequence[dict[str, Any]]
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/node.py\:766 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/node.py#L766>`__
+   :File: `startup\bl_operators\node.py\:768 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\node.py#L768>`__
 
 
 .. function:: swap_group_asset(*, asset_library_type='LOCAL', asset_library_identifier="", relative_asset_identifier="")
@@ -1910,38 +2107,77 @@ Node Operators
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
-.. function:: swap_node(*, settings=None, type="", visible_output="")
+.. function:: swap_node(*, settings=(), type="", visible_output="")
 
    Replace the selected nodes with the specified type
 
    :param settings: Settings, Settings to be applied on the newly created node (optional)
-   :type settings: :class:`bpy_prop_collection`\ [:class:`NodeSetting`] | None
+
+      **Keys**
+
+      ``name``
+         Unique name used in the code and scripting (default "", never None)
+
+         :type: str
+
+      ``value``
+         Python expression to be evaluated as the initial node setting (default "", never None)
+
+         :type: str
+
+   :type settings: Sequence[dict[str, Any]]
    :param type: Node Type, Node type (optional, never None)
    :type type: str
    :param visible_output: Output Name, If provided, all outputs that are named differently will be hidden (optional, never None)
    :type visible_output: str
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/node.py\:645 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/node.py#L645>`__
+   :File: `startup\bl_operators\node.py\:647 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\node.py#L647>`__
 
 
-.. function:: swap_typed_bundle(*, settings=None)
+.. function:: swap_typed_bundle(*, settings=())
 
    Swap existing node with a Combine Bundle node with a type input
 
    :param settings: Settings, Settings to be applied on the newly created node (optional)
-   :type settings: :class:`bpy_prop_collection`\ [:class:`NodeSetting`] | None
+
+      **Keys**
+
+      ``name``
+         Unique name used in the code and scripting (default "", never None)
+
+         :type: str
+
+      ``value``
+         Python expression to be evaluated as the initial node setting (default "", never None)
+
+         :type: str
+
+   :type settings: Sequence[dict[str, Any]]
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/node.py\:811 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/node.py#L811>`__
+   :File: `startup\bl_operators\node.py\:813 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\node.py#L813>`__
 
 
-.. function:: swap_zone(*, settings=None, offset=(150.0, 0.0), input_node_type="", output_node_type="", add_default_geometry_link=False)
+.. function:: swap_zone(*, settings=(), offset=(150.0, 0.0), input_node_type="", output_node_type="", add_default_geometry_link=False)
 
    Undocumented, consider `contributing <https://developer.blender.org/>`__.
 
    :param settings: Settings, Settings to be applied on the newly created node (optional)
-   :type settings: :class:`bpy_prop_collection`\ [:class:`NodeSetting`] | None
+
+      **Keys**
+
+      ``name``
+         Unique name used in the code and scripting (default "", never None)
+
+         :type: str
+
+      ``value``
+         Python expression to be evaluated as the initial node setting (default "", never None)
+
+         :type: str
+
+   :type settings: Sequence[dict[str, Any]]
    :param offset: Offset, Offset of nodes from the cursor when added (array of 2 items, in [-inf, inf], optional)
    :type offset: Sequence[float]
    :param input_node_type: Input Node, Specifies the input node used by the created zone (optional, never None)
@@ -1952,7 +2188,7 @@ Node Operators
    :type add_default_geometry_link: bool
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/node.py\:975 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/node.py#L975>`__
+   :File: `startup\bl_operators\node.py\:977 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\node.py#L977>`__
 
 
 .. function:: test_inlining_shader_nodes()
@@ -1997,7 +2233,7 @@ Node Operators
    :type parent_tree_index: int
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/node.py\:1159 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/node.py#L1159>`__
+   :File: `startup\bl_operators\node.py\:1161 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\node.py#L1161>`__
 
 
 .. function:: view_all()
@@ -2037,7 +2273,7 @@ Node Operators
    :type viewer_index: int
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/node.py\:1551 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/node.py#L1551>`__
+   :File: `startup\bl_operators\node.py\:1571 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\node.py#L1571>`__
 
 
 .. function:: viewer_shortcut_set(*, viewer_index=0)
@@ -2048,6 +2284,6 @@ Node Operators
    :type viewer_index: int
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/node.py\:1491 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/node.py#L1491>`__
+   :File: `startup\bl_operators\node.py\:1511 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\node.py#L1511>`__
 
 

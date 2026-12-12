@@ -16,7 +16,7 @@ base class --- :class:`bpy_prop_collection`
 
       :param name: Name, Name of newly created lightgroup (optional, never None)
       :type name: str
-      :return: Newly created Lightgroup
+      :return: Newly created Lightgroup (never None)
       :rtype: :class:`Lightgroup`
 
    .. method:: remove(lightgroup)
@@ -24,7 +24,7 @@ base class --- :class:`bpy_prop_collection`
       Remove given light group
 
       :param lightgroup: Lightgroup to remove (never None)
-      :type lightgroup: :class:`Lightgroup` | None
+      :type lightgroup: :class:`Lightgroup`
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

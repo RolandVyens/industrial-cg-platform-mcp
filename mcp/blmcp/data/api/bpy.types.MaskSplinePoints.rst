@@ -22,7 +22,7 @@ base class --- :class:`bpy_prop_collection`
       Remove a point from a spline
 
       :param point: The point to remove (never None)
-      :type point: :class:`MaskSplinePoint` | None
+      :type point: :class:`MaskSplinePoint`
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

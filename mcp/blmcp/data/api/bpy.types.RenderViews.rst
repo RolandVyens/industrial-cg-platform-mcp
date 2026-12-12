@@ -26,9 +26,9 @@ base class --- :class:`bpy_prop_collection`
 
       Add a render view to scene
 
-      :param name: New name for the marker (not unique) (never None)
+      :param name: New name for the render view (not unique) (never None)
       :type name: str
-      :return: Newly created render view
+      :return: Newly created render view (never None)
       :rtype: :class:`SceneRenderView`
 
    .. method:: remove(view)
@@ -36,7 +36,7 @@ base class --- :class:`bpy_prop_collection`
       Remove a render view
 
       :param view: Render view to remove (never None)
-      :type view: :class:`SceneRenderView` | None
+      :type view: :class:`SceneRenderView`
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

@@ -17,7 +17,7 @@ base class --- :class:`bpy_prop_collection`
       :param scrub: Scrubbing, Check if time in the window is being scrubbed (optional)
       :type scrub: bool
       :return: Window, Window that is currently playing
-      :rtype: :class:`Window`
+      :rtype: :class:`Window` | None
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

@@ -12,7 +12,7 @@ base classes --- :class:`bpy_struct`, :class:`Constraint`
 
    .. attribute:: floor_location
 
-      Location of target that object will not pass through (default ``'FLOOR_X'``)
+      Location of target that object will not pass through (default ``'FLOOR_Z'``)
 
       :type: Literal['FLOOR_X', 'FLOOR_Y', 'FLOOR_Z', 'FLOOR_NEGATIVE_X', 'FLOOR_NEGATIVE_Y', 'FLOOR_NEGATIVE_Z']
 

@@ -28,7 +28,7 @@ base class --- :class:`bpy_prop_collection`
 
       :param name: New name for the line set (not unique) (never None)
       :type name: str
-      :return: Newly created line set
+      :return: Newly created line set (never None)
       :rtype: :class:`FreestyleLineSet`
 
    .. method:: remove(lineset)
@@ -36,7 +36,7 @@ base class --- :class:`bpy_prop_collection`
       Remove a line set from scene render layer Freestyle settings
 
       :param lineset: Line set to remove (never None)
-      :type lineset: :class:`FreestyleLineSet` | None
+      :type lineset: :class:`FreestyleLineSet`
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

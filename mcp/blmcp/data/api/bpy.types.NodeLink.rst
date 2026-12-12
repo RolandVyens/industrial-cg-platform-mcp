@@ -63,7 +63,7 @@ base class --- :class:`bpy_struct`
       Swap the order of two links connected to the same multi-input socket
 
       :param other: Other, The other link. Must link to the same multi-input socket. (never None)
-      :type other: :class:`NodeLink` | None
+      :type other: :class:`NodeLink`
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    
@@ -131,7 +131,6 @@ References
    :columns: 2
 
    - :class:`Node.insert_link`
-   - :class:`Node.internal_links`
    - :class:`NodeLink.swap_multi_input_sort_id`
    - :class:`NodeLinks.new`
    - :class:`NodeLinks.remove`

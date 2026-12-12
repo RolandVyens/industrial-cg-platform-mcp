@@ -30,7 +30,7 @@ base classes --- :class:`bpy_struct`, :class:`Constraint`
 
    .. attribute:: use_add
 
-      Use addition instead of multiplication to combine scale (2.7 compatibility) (default True)
+      Use addition instead of multiplication to combine scale (2.7 compatibility) (default False)
 
       :type: bool
 
@@ -48,19 +48,19 @@ base classes --- :class:`bpy_struct`, :class:`Constraint`
 
    .. attribute:: use_x
 
-      Copy the target's X scale (default False)
+      Copy the target's X scale (default True)
 
       :type: bool
 
    .. attribute:: use_y
 
-      Copy the target's Y scale (default False)
+      Copy the target's Y scale (default True)
 
       :type: bool
 
    .. attribute:: use_z
 
-      Copy the target's Z scale (default False)
+      Copy the target's Z scale (default True)
 
       :type: bool
 

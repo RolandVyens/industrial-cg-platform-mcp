@@ -11,7 +11,7 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`, :cla
 
    .. attribute:: offset
 
-      Determines the brick offset of the various rows (in [0, 1], default 0.0)
+      Determines the brick offset of the various rows (in [0, 1], default 0.5)
 
       :type: float
 
@@ -23,7 +23,7 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`, :cla
 
    .. attribute:: squash
 
-      Factor to adjust the brick's width for particular rows determined by the Offset Frequency (in [0, 99], default 0.0)
+      Factor to adjust the brick's width for particular rows determined by the Offset Frequency (in [0, 99], default 1.0)
 
       :type: float
 
@@ -47,7 +47,7 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`, :cla
       :param index: Index, (in [0, inf])
       :type index: int
       :return: result
-      :rtype: :class:`NodeInternalSocketTemplate`
+      :rtype: :class:`NodeInternalSocketTemplate` | None
 
    .. classmethod:: output_template(index)
 
@@ -56,7 +56,7 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`, :cla
       :param index: Index, (in [0, inf])
       :type index: int
       :return: result
-      :rtype: :class:`NodeInternalSocketTemplate`
+      :rtype: :class:`NodeInternalSocketTemplate` | None
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

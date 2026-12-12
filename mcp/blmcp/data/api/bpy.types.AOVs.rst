@@ -14,7 +14,7 @@ base class --- :class:`bpy_prop_collection`
 
       add
 
-      :return: Newly created AOV
+      :return: Newly created AOV (never None)
       :rtype: :class:`AOV`
 
    .. method:: remove(aov)
@@ -22,7 +22,7 @@ base class --- :class:`bpy_prop_collection`
       Remove an AOV
 
       :param aov: AOV to remove (never None)
-      :type aov: :class:`AOV` | None
+      :type aov: :class:`AOV`
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

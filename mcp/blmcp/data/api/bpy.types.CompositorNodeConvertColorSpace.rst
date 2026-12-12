@@ -16,11 +16,23 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`, :cla
 
       :type: Literal[:ref:`rna_enum_color_space_convert_default_items`]
 
+   .. attribute:: from_interop_id
+
+      Interop ID of the input color space (default ``'NONE'``)
+
+      :type: Literal[:ref:`rna_enum_color_space_interop_id_default_items`]
+
    .. attribute:: to_color_space
 
       Color space of the output image (default ``'NONE'``)
 
       :type: Literal[:ref:`rna_enum_color_space_convert_default_items`]
+
+   .. attribute:: to_interop_id
+
+      Interop ID of the output color space (default ``'NONE'``)
+
+      :type: Literal[:ref:`rna_enum_color_space_interop_id_default_items`]
 
    .. classmethod:: is_registered_node_type()
 
@@ -36,7 +48,7 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`, :cla
       :param index: Index, (in [0, inf])
       :type index: int
       :return: result
-      :rtype: :class:`NodeInternalSocketTemplate`
+      :rtype: :class:`NodeInternalSocketTemplate` | None
 
    .. classmethod:: output_template(index)
 
@@ -45,7 +57,7 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`, :cla
       :param index: Index, (in [0, inf])
       :type index: int
       :return: result
-      :rtype: :class:`NodeInternalSocketTemplate`
+      :rtype: :class:`NodeInternalSocketTemplate` | None
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

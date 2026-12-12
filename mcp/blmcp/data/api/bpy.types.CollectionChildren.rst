@@ -15,7 +15,7 @@ base class --- :class:`bpy_prop_collection`
       Add this collection as child of this collection
 
       :param child: Collection to add (never None)
-      :type child: :class:`Collection` | None
+      :type child: :class:`Collection`
 
    .. method:: unlink(child)
 

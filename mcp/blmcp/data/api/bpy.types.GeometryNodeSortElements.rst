@@ -15,15 +15,15 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`, :cla
       (default ``'POINT'``)
 
       - ``POINT``
-        Point -- Attribute on point.
+        Point -- Vertex or point.
       - ``EDGE``
-        Edge -- Attribute on mesh edge.
+        Edge -- Mesh edge.
       - ``FACE``
-        Face -- Attribute on mesh faces.
+        Face -- Mesh face.
       - ``CURVE``
-        Spline -- Attribute on spline.
+        Spline.
       - ``INSTANCE``
-        Instance -- Attribute on instance.
+        Instance.
 
       :type: Literal['POINT', 'EDGE', 'FACE', 'CURVE', 'INSTANCE']
 
@@ -41,7 +41,7 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`, :cla
       :param index: Index, (in [0, inf])
       :type index: int
       :return: result
-      :rtype: :class:`NodeInternalSocketTemplate`
+      :rtype: :class:`NodeInternalSocketTemplate` | None
 
    .. classmethod:: output_template(index)
 
@@ -50,7 +50,7 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`, :cla
       :param index: Index, (in [0, inf])
       :type index: int
       :return: result
-      :rtype: :class:`NodeInternalSocketTemplate`
+      :rtype: :class:`NodeInternalSocketTemplate` | None
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

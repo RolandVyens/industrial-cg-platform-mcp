@@ -55,8 +55,6 @@ Transform Mode Type Items
 
 :TIME_EXTEND: Time Extend.
 
-:BAKE_TIME: Bake Time.
-
 :BWEIGHT: Bevel Weight.
 
 :ALIGN: Align.

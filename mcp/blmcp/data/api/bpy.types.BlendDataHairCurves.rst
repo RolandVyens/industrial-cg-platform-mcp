@@ -16,7 +16,7 @@ base class --- :class:`bpy_prop_collection`
 
       :param name: New name for the data-block (never None)
       :type name: str
-      :return: New curves data-block
+      :return: New curves data-block (never None)
       :rtype: :class:`Curves`
 
    .. method:: remove(curves, *, do_unlink=True, do_id_user=True, do_ui_user=True)
@@ -24,7 +24,7 @@ base class --- :class:`bpy_prop_collection`
       Remove a curves data-block from the current blendfile
 
       :param curves: Curves data-block to remove (never None)
-      :type curves: :class:`Curves` | None
+      :type curves: :class:`Curves`
       :param do_unlink: Unlink all usages of this curves before deleting it (WARNING: will also delete objects instancing that curves data) (optional)
       :type do_unlink: bool
       :param do_id_user: Decrement user counter of all data-blocks used by this curves data (optional)

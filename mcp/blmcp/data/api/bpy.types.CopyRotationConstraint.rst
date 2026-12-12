@@ -86,19 +86,19 @@ base classes --- :class:`bpy_struct`, :class:`Constraint`
 
    .. attribute:: use_x
 
-      Copy the target's X rotation (default False)
+      Copy the target's X rotation (default True)
 
       :type: bool
 
    .. attribute:: use_y
 
-      Copy the target's Y rotation (default False)
+      Copy the target's Y rotation (default True)
 
       :type: bool
 
    .. attribute:: use_z
 
-      Copy the target's Z rotation (default False)
+      Copy the target's Z rotation (default True)
 
       :type: bool
 

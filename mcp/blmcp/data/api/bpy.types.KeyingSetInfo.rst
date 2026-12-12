@@ -60,7 +60,7 @@ base class --- :class:`bpy_struct`
       :param ks: Keying set to add paths to
       :type ks: :class:`KeyingSet` | None
       :param data: Data to add paths from (never None)
-      :type data: :class:`AnyType` | None
+      :type data: :class:`AnyType`
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

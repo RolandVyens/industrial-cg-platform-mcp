@@ -14,7 +14,7 @@ base class --- :class:`bpy_prop_collection`
 
       Add an item at the end
 
-      :return: Item, New item
+      :return: Item, New item (never None)
       :rtype: :class:`IndexSwitchItem`
 
    .. method:: remove(item)
@@ -22,7 +22,7 @@ base class --- :class:`bpy_prop_collection`
       Remove an item
 
       :param item: Item, The item to remove (never None)
-      :type item: :class:`IndexSwitchItem` | None
+      :type item: :class:`IndexSwitchItem`
 
    .. method:: clear()
 

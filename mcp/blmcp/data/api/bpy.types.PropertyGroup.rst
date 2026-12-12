@@ -47,9 +47,9 @@ base class --- :class:`bpy_struct`
 
    Group of ID properties
 
-   .. attribute:: name
+   .. data:: name
 
-      Unique name used in the code and scripting, can be re-defined in Python sub-classes if needed (default "", never None)
+      Unique name used in the code and scripting, can be re-defined in Python sub-classes if needed (default "", readonly, never None)
 
       :type: str
 
@@ -60,7 +60,7 @@ base class --- :class:`bpy_struct`
       :param do_create: Ensure that system properties are created if they do not exist yet (optional)
       :type do_create: bool
       :return: The system properties root container, or None if there are no system properties stored in this data yet, and its creation was not requested
-      :rtype: :class:`PropertyGroup`
+      :rtype: :class:`PropertyGroup` | None
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    
@@ -149,6 +149,10 @@ References
    - :class:`PropertyGroupItem.collection`
    - :class:`PropertyGroupItem.group`
    - :class:`PropertyGroupItem.idp_array`
+   - :class:`SceneCompositorEffectProperties.bl_system_properties_get`
+   - :class:`SceneCompositorEffectPropertiesEmpty.bl_system_properties_get`
+   - :class:`SequencerCompositorEffectProperties.bl_system_properties_get`
+   - :class:`SequencerCompositorEffectPropertiesEmpty.bl_system_properties_get`
    - :class:`SequencerCompositorModifierProperties.bl_system_properties_get`
    - :class:`SequencerCompositorModifierPropertiesEmpty.bl_system_properties_get`
    - :class:`Strip.bl_system_properties_get`

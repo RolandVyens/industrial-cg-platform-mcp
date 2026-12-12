@@ -57,18 +57,24 @@ base class --- :class:`bpy_struct`
 
       :type: bool
 
+   .. attribute:: show_thumbnails
+
+      Display strip thumbnails (default False)
+
+      :type: bool
+
    .. attribute:: thumbnail_display_style
 
-      How thumbnails are displayed (default ``'NO_THUMBNAILS'``)
+      How thumbnails are displayed (default ``'MIDDLE'``)
 
-      - ``NO_THUMBNAILS``
-        None -- Do not show strip thumbnails.
+      - ``MIDDLE``
+        Middle -- Show single thumbnail in the middle of each strip.
       - ``STRIP_ENDS``
         Strip Ends -- Show thumbnails only at the beginning and end of the strip.
       - ``CONTINUOUS``
         Continuous -- Display thumbnails as a filmstrip.
 
-      :type: Literal['NO_THUMBNAILS', 'STRIP_ENDS', 'CONTINUOUS']
+      :type: Literal['MIDDLE', 'STRIP_ENDS', 'CONTINUOUS']
 
    .. attribute:: waveform_display_style
 

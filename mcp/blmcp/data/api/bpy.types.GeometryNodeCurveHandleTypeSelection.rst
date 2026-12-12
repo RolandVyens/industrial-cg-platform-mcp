@@ -12,7 +12,7 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`, :cla
 
    .. attribute:: handle_type
 
-      (default ``'FREE'``)
+      (default ``'AUTO'``)
 
       - ``FREE``
         Free -- The handle can be moved anywhere, and does not influence the point's other handle.
@@ -27,7 +27,7 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`, :cla
 
    .. attribute:: mode
 
-      Whether to check the type of left and right handles (default set())
+      Whether to check the type of left and right handles (default {``'LEFT'``, ``'RIGHT'``})
 
       :type: set[Literal[:ref:`rna_enum_node_geometry_curve_handle_side_items`]]
 
@@ -45,7 +45,7 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`, :cla
       :param index: Index, (in [0, inf])
       :type index: int
       :return: result
-      :rtype: :class:`NodeInternalSocketTemplate`
+      :rtype: :class:`NodeInternalSocketTemplate` | None
 
    .. classmethod:: output_template(index)
 
@@ -54,7 +54,7 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`, :cla
       :param index: Index, (in [0, inf])
       :type index: int
       :return: result
-      :rtype: :class:`NodeInternalSocketTemplate`
+      :rtype: :class:`NodeInternalSocketTemplate` | None
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

@@ -11,6 +11,7 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`
 
    bpy.types.ShaderNodeAddShader.rst
    bpy.types.ShaderNodeAmbientOcclusion.rst
+   bpy.types.ShaderNodeAtmosphereVolume.rst
    bpy.types.ShaderNodeAttribute.rst
    bpy.types.ShaderNodeBackground.rst
    bpy.types.ShaderNodeBevel.rst
@@ -47,7 +48,12 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`
    bpy.types.ShaderNodeHueSaturation.rst
    bpy.types.ShaderNodeInvert.rst
    bpy.types.ShaderNodeLayerWeight.rst
+   bpy.types.ShaderNodeLightAccumulation.rst
+   bpy.types.ShaderNodeLightEvaluation.rst
    bpy.types.ShaderNodeLightFalloff.rst
+   bpy.types.ShaderNodeLightInfo.rst
+   bpy.types.ShaderNodeLightIterInternalInput.rst
+   bpy.types.ShaderNodeLightIterInternalOutput.rst
    bpy.types.ShaderNodeLightPath.rst
    bpy.types.ShaderNodeMapRange.rst
    bpy.types.ShaderNodeMapping.rst
@@ -75,6 +81,7 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`
    bpy.types.ShaderNodeSeparateColor.rst
    bpy.types.ShaderNodeSeparateXYZ.rst
    bpy.types.ShaderNodeShaderToRGB.rst
+   bpy.types.ShaderNodeShadowRaycast.rst
    bpy.types.ShaderNodeSqueeze.rst
    bpy.types.ShaderNodeSubsurfaceScattering.rst
    bpy.types.ShaderNodeTangent.rst

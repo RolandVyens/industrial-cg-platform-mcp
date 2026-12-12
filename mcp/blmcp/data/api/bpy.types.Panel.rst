@@ -180,7 +180,7 @@ base class --- :class:`bpy_struct`
       If this method returns a non-null output, then the panel can be drawn
 
       :param context: (never None)
-      :type context: :class:`Context` | None
+      :type context: :class:`Context`
       :rtype: bool
 
    .. method:: draw(context)
@@ -188,26 +188,29 @@ base class --- :class:`bpy_struct`
       Draw UI elements into the panel UI layout
 
       :param context: (never None)
-      :type context: :class:`Context` | None
+      :type context: :class:`Context`
 
    .. method:: draw_header(context)
 
       Draw UI elements into the panel's header UI layout
 
       :param context: (never None)
-      :type context: :class:`Context` | None
+      :type context: :class:`Context`
 
    .. method:: draw_header_preset(context)
 
       Draw UI elements for presets in the panel's header
 
       :param context: (never None)
-      :type context: :class:`Context` | None
+      :type context: :class:`Context`
 
    .. classmethod:: append(draw_func)
 
-      Append a draw function to this menu,
-      takes the same arguments as the menus draw function
+      Append a draw function to this UI element.
+      
+      The function is called after the :meth:`draw` of the element.
+      It must have two arguments: the element instance
+      and the current context.
       
       :param draw_func: Draw function to append.
       :type draw_func: Callable[[Self, :class:`Context`], None]
@@ -221,15 +224,18 @@ base class --- :class:`bpy_struct`
 
    .. classmethod:: prepend(draw_func)
 
-      Prepend a draw function to this menu, takes the same arguments as
-      the menus draw function
+      Prepend a draw function to this UI element.
+      
+      The function is called before the :meth:`draw` of the element.
+      It must have two arguments: the element instance
+      and the current context.
       
       :param draw_func: Draw function to prepend.
       :type draw_func: Callable[[Self, :class:`Context`], None]
 
    .. classmethod:: remove(draw_func)
 
-      Remove a draw function that has been added to this menu.
+      Remove a draw function that has been added to this UI element.
       
       :param draw_func: Draw function previously registered via :meth:`append` or :meth:`prepend`.
       :type draw_func: Callable[[Self, :class:`Context`], None]

@@ -19,8 +19,8 @@ base class --- :class:`bpy_prop_collection`
       :param start: Start Frame, Start frame for this strip (in [-inf, inf])
       :type start: int
       :param action: Action to assign to this strip (never None)
-      :type action: :class:`Action` | None
-      :return: New NLA Strip
+      :type action: :class:`Action`
+      :return: New NLA Strip (never None)
       :rtype: :class:`NlaStrip`
 
    .. method:: remove(strip)
@@ -28,7 +28,7 @@ base class --- :class:`bpy_prop_collection`
       Remove a NLA Strip
 
       :param strip: NLA Strip to remove (never None)
-      :type strip: :class:`NlaStrip` | None
+      :type strip: :class:`NlaStrip`
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

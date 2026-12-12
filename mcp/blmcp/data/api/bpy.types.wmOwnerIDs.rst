@@ -15,6 +15,7 @@ base class --- :class:`bpy_prop_collection`
 
       :param name: New name for the tag (never None)
       :type name: str
+      :return: (never None)
       :rtype: :class:`wmOwnerID`
 
    .. method:: remove(owner_id)
@@ -22,7 +23,7 @@ base class --- :class:`bpy_prop_collection`
       Remove ui tag
 
       :param owner_id: Tag to remove (never None)
-      :type owner_id: :class:`wmOwnerID` | None
+      :type owner_id: :class:`wmOwnerID`
 
    .. method:: clear()
 

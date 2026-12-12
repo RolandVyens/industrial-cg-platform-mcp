@@ -206,6 +206,9 @@ Inherited Properties
    - :class:`Paint.show_strength_curve`
    - :class:`Paint.show_size_curve`
    - :class:`Paint.show_jitter_curve`
+   - :class:`Paint.show_hardness_curve`
+   - :class:`Paint.show_auto_smooth_curve`
+   - :class:`Paint.show_spacing_curve`
    - :class:`Paint.unified_paint_settings`
    - :class:`Paint.mesh_automasking_settings`
 

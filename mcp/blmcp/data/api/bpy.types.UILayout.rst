@@ -18,7 +18,7 @@ base class --- :class:`bpy_struct`
 
    .. attribute:: active
 
-      (default False)
+      When false, all items within this layout are grayed out. Values can still be changed and interactions are allowed (default False)
 
       :type: bool
 
@@ -65,7 +65,7 @@ base class --- :class:`bpy_struct`
 
    .. attribute:: enabled
 
-      When false, this (sub)layout is grayed out (default False)
+      When false, all items within this layout are grayed out. Values cannot be changed and interactions are disabled (default False)
 
       :type: bool
 
@@ -74,6 +74,12 @@ base class --- :class:`bpy_struct`
       Typically set to 'INVOKE_REGION_WIN', except some cases in :class:`bpy.types.Menu` when it's set to 'EXEC_REGION_WIN'. (default ``'INVOKE_DEFAULT'``)
 
       :type: Literal[:ref:`rna_enum_operator_context_items`]
+
+   .. data:: property_split_factor
+
+      Factor used by the layout system when property split is enabled (in [-inf, inf], default 0.4, readonly)
+
+      :type: float
 
    .. attribute:: scale_x
 
@@ -123,7 +129,7 @@ base class --- :class:`bpy_struct`
       :type heading_ctxt: str
       :param translate: Translate the given heading, when UI translation is enabled (optional)
       :type translate: bool
-      :return: Sub-layout to put items in
+      :return: Sub-layout to put items in (never None)
       :rtype: :class:`UILayout`
 
    .. method:: column(*, align=False, heading="", heading_ctxt="", translate=True)
@@ -138,7 +144,7 @@ base class --- :class:`bpy_struct`
       :type heading_ctxt: str
       :param translate: Translate the given heading, when UI translation is enabled (optional)
       :type translate: bool
-      :return: Sub-layout to put items in
+      :return: Sub-layout to put items in (never None)
       :rtype: :class:`UILayout`
 
    .. method:: panel(idname, *, default_closed=False)
@@ -152,24 +158,24 @@ base class --- :class:`bpy_struct`
       :return:
          ``layout_header``, Sub-layout to put items in, :class:`UILayout`
 
-         ``layout_body``, Sub-layout to put items in. Will be none if the panel is collapsed., :class:`UILayout`
+         ``layout_body``, Sub-layout to put items in. Will be none if the panel is collapsed., :class:`UILayout` | None
 
-      :rtype: tuple[:class:`UILayout`, :class:`UILayout`]
+      :rtype: tuple[:class:`UILayout`, :class:`UILayout` | None]
 
    .. method:: panel_prop(data, property)
 
       Similar to ``.panel(...)`` but instead of storing whether it is open or closed in the region, it is stored in the provided boolean property. This should be used when multiple instances of the same panel can exist. For example one for every item in a collection property or list. This can only be used when the panel has the full width of the panel region available to it. So it can't be used in e.g. in a box or columns.
 
       :param data: Data from which to take the open-state property (never None)
-      :type data: :class:`AnyType` | None
+      :type data: :class:`AnyType`
       :param property: Identifier of the boolean property that determines whether the panel is open or closed (never None)
       :type property: str
       :return:
-         ``layout_header``, Sub-layout to put items in, :class:`UILayout`
+         ``layout_header``, Sub-layout to put items in. Will be none if the property does not exists., :class:`UILayout` | None
 
-         ``layout_body``, Sub-layout to put items in. Will be none if the panel is collapsed., :class:`UILayout`
+         ``layout_body``, Sub-layout to put items in. Will be none if the panel is collapsed., :class:`UILayout` | None
 
-      :rtype: tuple[:class:`UILayout`, :class:`UILayout`]
+      :rtype: tuple[:class:`UILayout` | None, :class:`UILayout` | None]
 
    .. method:: column_flow(*, columns=0, align=False)
 
@@ -179,7 +185,7 @@ base class --- :class:`bpy_struct`
       :type columns: int
       :param align: Align buttons to each other (optional)
       :type align: bool
-      :return: Sub-layout to put items in
+      :return: Sub-layout to put items in (never None)
       :rtype: :class:`UILayout`
 
    .. method:: grid_flow(*, row_major=False, columns=0, even_columns=False, even_rows=False, align=False)
@@ -196,14 +202,14 @@ base class --- :class:`bpy_struct`
       :type even_rows: bool
       :param align: Align buttons to each other (optional)
       :type align: bool
-      :return: Sub-layout to put items in
+      :return: Sub-layout to put items in (never None)
       :rtype: :class:`UILayout`
 
    .. method:: box()
 
       Sublayout (items placed in this sublayout are placed under each other in a column and are surrounded by a box)
 
-      :return: Sub-layout to put items in
+      :return: Sub-layout to put items in (never None)
       :rtype: :class:`UILayout`
 
    .. method:: split(*, factor=0.0, align=False)
@@ -214,14 +220,14 @@ base class --- :class:`bpy_struct`
       :type factor: float
       :param align: Align buttons to each other (optional)
       :type align: bool
-      :return: Sub-layout to put items in
+      :return: Sub-layout to put items in (never None)
       :rtype: :class:`UILayout`
 
    .. method:: menu_pie()
 
       Sublayout. Items placed in this sublayout are placed in a radial fashion around the menu center).
 
-      :return: Sub-layout to put items in
+      :return: Sub-layout to put items in (never None)
       :rtype: :class:`UILayout`
 
    .. classmethod:: icon(data)
@@ -229,7 +235,7 @@ base class --- :class:`bpy_struct`
       Return the custom icon for this data, use it e.g. to get materials or texture icons.
 
       :param data: Data from which to take the icon (never None)
-      :type data: :class:`AnyType` | None
+      :type data: :class:`AnyType`
       :return: Icon identifier (in [0, inf])
       :rtype: int
 
@@ -238,7 +244,7 @@ base class --- :class:`bpy_struct`
       Return the UI name for this enum item
 
       :param data: Data from which to take property (never None)
-      :type data: :class:`AnyType` | None
+      :type data: :class:`AnyType`
       :param property: Identifier of property in data (never None)
       :type property: str
       :param identifier: Identifier of the enum item (never None)
@@ -251,7 +257,7 @@ base class --- :class:`bpy_struct`
       Return the UI description for this enum item
 
       :param data: Data from which to take property (never None)
-      :type data: :class:`AnyType` | None
+      :type data: :class:`AnyType`
       :param property: Identifier of property in data (never None)
       :type property: str
       :param identifier: Identifier of the enum item (never None)
@@ -264,7 +270,7 @@ base class --- :class:`bpy_struct`
       Return the icon for this enum item
 
       :param data: Data from which to take property (never None)
-      :type data: :class:`AnyType` | None
+      :type data: :class:`AnyType`
       :param property: Identifier of property in data (never None)
       :type property: str
       :param identifier: Identifier of the enum item (never None)
@@ -272,46 +278,50 @@ base class --- :class:`bpy_struct`
       :return: Icon identifier (in [0, inf])
       :rtype: int
 
-   .. method:: textbox(data, property, *, initial_visible_lines=3, placeholder="", text_ctxt="", translate=True)
+   .. method:: textbox(data, property, *, text="", text_ctxt="", translate=True, initial_visible_lines=3, placeholder="")
 
       Exposes an RNA string property in the layout using a text-box widget with multi-line support. Text-box state will be stored in the current context region.
 
       :param data: Data from which to take property (never None)
-      :type data: :class:`AnyType` | None
+      :type data: :class:`AnyType`
       :param property: Identifier of property in data (never None)
       :type property: str
+      :param text: Override automatic text of the item (optional)
+      :type text: str
+      :param text_ctxt: Override automatic translation context of the given text (optional)
+      :type text_ctxt: str
+      :param translate: Translate the given text, when UI translation is enabled (optional)
+      :type translate: bool
       :param initial_visible_lines: Initial Visible Lines, (in [1, inf], optional)
       :type initial_visible_lines: int
       :param placeholder: Hint describing the expected value when empty (optional)
       :type placeholder: str
-      :param text_ctxt: Override automatic translation context of the given text (optional)
-      :type text_ctxt: str
-      :param translate: Translate the given text, when UI translation is enabled (optional)
-      :type translate: bool
 
-   .. method:: textbox_with_state(data, property, textbox_state, *, placeholder="", text_ctxt="", translate=True)
+   .. method:: textbox_with_state(data, property, *, text="", text_ctxt="", translate=True, textbox_state, placeholder="")
 
       Exposes an RNA string property in the layout using a text-box widget with multi-line support
 
       :param data: Data from which to take property (never None)
-      :type data: :class:`AnyType` | None
+      :type data: :class:`AnyType`
       :param property: Identifier of property in data (never None)
       :type property: str
-      :param textbox_state: Pointer to a pre-allocated text-box state storage (builtin) (never None)
-      :type textbox_state: :class:`TextboxState` | None
-      :param placeholder: Hint describing the expected value when empty (optional)
-      :type placeholder: str
+      :param text: Override automatic text of the item (optional)
+      :type text: str
       :param text_ctxt: Override automatic translation context of the given text (optional)
       :type text_ctxt: str
       :param translate: Translate the given text, when UI translation is enabled (optional)
       :type translate: bool
+      :param textbox_state: Pointer to a pre-allocated text-box state storage (builtin) (never None)
+      :type textbox_state: :class:`TextboxState`
+      :param placeholder: Hint describing the expected value when empty (optional)
+      :type placeholder: str
 
    .. method:: prop(data, property, *, text="", text_ctxt="", translate=True, icon='NONE', placeholder="", expand=False, slider=False, toggle=-1, icon_only=False, event=False, full_event=False, emboss=True, index=-1, icon_value=0, invert_checkbox=False, text_align='LEFT')
 
       Item. Exposes an RNA item and places it into the layout.
 
       :param data: Data from which to take property (never None)
-      :type data: :class:`AnyType` | None
+      :type data: :class:`AnyType`
       :param property: Identifier of property in data (never None)
       :type property: str
       :param text: Override automatic text of the item (optional)
@@ -352,7 +362,7 @@ base class --- :class:`bpy_struct`
       props_enum
 
       :param data: Data from which to take property (never None)
-      :type data: :class:`AnyType` | None
+      :type data: :class:`AnyType`
       :param property: Identifier of property in data (never None)
       :type property: str
 
@@ -361,7 +371,7 @@ base class --- :class:`bpy_struct`
       prop_menu_enum
 
       :param data: Data from which to take property (never None)
-      :type data: :class:`AnyType` | None
+      :type data: :class:`AnyType`
       :param property: Identifier of property in data (never None)
       :type property: str
       :param text: Override automatic text of the item (optional)
@@ -378,7 +388,7 @@ base class --- :class:`bpy_struct`
       prop_with_popover
 
       :param data: Data from which to take property (never None)
-      :type data: :class:`AnyType` | None
+      :type data: :class:`AnyType`
       :param property: Identifier of property in data (never None)
       :type property: str
       :param text: Override automatic text of the item (optional)
@@ -399,7 +409,7 @@ base class --- :class:`bpy_struct`
       prop_with_menu
 
       :param data: Data from which to take property (never None)
-      :type data: :class:`AnyType` | None
+      :type data: :class:`AnyType`
       :param property: Identifier of property in data (never None)
       :type property: str
       :param text: Override automatic text of the item (optional)
@@ -420,11 +430,11 @@ base class --- :class:`bpy_struct`
       prop_tabs_enum
 
       :param data: Data from which to take property (never None)
-      :type data: :class:`AnyType` | None
+      :type data: :class:`AnyType`
       :param property: Identifier of property in data (never None)
       :type property: str
       :param data_highlight: Data from which to take highlight property (optional, never None)
-      :type data_highlight: :class:`AnyType` | None
+      :type data_highlight: :class:`AnyType`
       :param property_highlight: Identifier of highlight property in data (optional, never None)
       :type property_highlight: str
       :param icon_only: Draw only icons in tabs, no text (optional)
@@ -437,7 +447,7 @@ base class --- :class:`bpy_struct`
       prop_enum
 
       :param data: Data from which to take property (never None)
-      :type data: :class:`AnyType` | None
+      :type data: :class:`AnyType`
       :param property: Identifier of property in data (never None)
       :type property: str
       :param value: Enum property value (never None)
@@ -456,11 +466,11 @@ base class --- :class:`bpy_struct`
       prop_search
 
       :param data: Data from which to take property (never None)
-      :type data: :class:`AnyType` | None
+      :type data: :class:`AnyType`
       :param property: Identifier of property in data (never None)
       :type property: str
       :param search_data: Data from which to take collection to search in (never None)
-      :type search_data: :class:`AnyType` | None
+      :type search_data: :class:`AnyType`
       :param search_property: Identifier of search collection property (never None)
       :type search_property: str
       :param text: Override automatic text of the item (optional)
@@ -481,7 +491,7 @@ base class --- :class:`bpy_struct`
       prop_decorator
 
       :param data: Data from which to take property (never None)
-      :type data: :class:`AnyType` | None
+      :type data: :class:`AnyType`
       :param property: Identifier of property in data (never None)
       :type property: str
       :param index: The index of this button, when set a single member of an array can be accessed, when set to -1 all array members are used (in [-2, inf], optional)
@@ -507,10 +517,10 @@ base class --- :class:`bpy_struct`
       :type depress: bool
       :param icon_value: Icon Value, Override automatic icon of the item (in [0, inf], optional)
       :type icon_value: int
-      :param search_weight: Search Weight, Influences the sorting when using menu-seach (in [-inf, inf], optional)
+      :param search_weight: Search Weight, Influences the sorting when using menu-search (in [-inf, inf], optional)
       :type search_weight: float
       :return: Operator properties to fill in
-      :rtype: :class:`OperatorProperties`
+      :rtype: :class:`OperatorProperties` | None
 
    .. method:: operator_menu_hold(operator, *, text="", text_ctxt="", translate=True, icon='NONE', emboss=True, depress=False, icon_value=0, menu)
 
@@ -535,7 +545,7 @@ base class --- :class:`bpy_struct`
       :param menu: Identifier of the menu (never None)
       :type menu: str
       :return: Operator properties to fill in
-      :rtype: :class:`OperatorProperties`
+      :rtype: :class:`OperatorProperties` | None
 
    .. method:: operator_enum(operator, property, *, icon_only=False)
 
@@ -565,7 +575,7 @@ base class --- :class:`bpy_struct`
       :param icon: Icon, Override automatic icon of the item (optional)
       :type icon: Literal[:ref:`rna_enum_icon_items`]
       :return: Operator properties to fill in
-      :rtype: :class:`OperatorProperties`
+      :rtype: :class:`OperatorProperties` | None
 
    .. method:: label(*, text="", text_ctxt="", translate=True, icon='NONE', icon_value=0)
 
@@ -581,6 +591,36 @@ base class --- :class:`bpy_struct`
       :type icon: Literal[:ref:`rna_enum_icon_items`]
       :param icon_value: Icon Value, Override automatic icon of the item (in [0, inf], optional)
       :type icon_value: int
+
+   .. method:: label_multiline(*, text="", text_ctxt="", translate=True, icon='NONE', icon_value=0, alignment='LEFT', max_lines=0)
+
+      Displays multiline text in the layout.
+
+      :param text: Override automatic text of the item (optional)
+      :type text: str
+      :param text_ctxt: Override automatic translation context of the given text (optional)
+      :type text_ctxt: str
+      :param translate: Translate the given text, when UI translation is enabled (optional)
+      :type translate: bool
+      :param icon: Icon, Override automatic icon of the item (optional)
+      :type icon: Literal[:ref:`rna_enum_icon_items`]
+      :param icon_value: Icon Value, Override automatic icon of the item (in [0, inf], optional)
+      :type icon_value: int
+      :param alignment: (optional)
+      :type alignment: Literal['LEFT', 'RIGHT', 'CENTER']
+      :param max_lines: Maximum number of lines to display, 0 means all (in [0, inf], optional)
+      :type max_lines: int
+
+   .. method:: label_markdown(*, text="", text_ctxt="", translate=True)
+
+      Displays markdown-formatted text in the layout. Only a subset of markdown is supported including headers, lists, bold/italic/code text, links, quotes, horizontal rules.
+
+      :param text: Override automatic text of the item (optional)
+      :type text: str
+      :param text_ctxt: Override automatic translation context of the given text (optional)
+      :type text_ctxt: str
+      :param translate: Translate the given text, when UI translation is enabled (optional)
+      :type translate: bool
 
    .. method:: link(*, url="", text="", text_ctxt="", translate=True, icon='NONE', icon_value=0)
 
@@ -724,7 +764,7 @@ base class --- :class:`bpy_struct`
       template_ID
 
       :param data: Data from which to take property (never None)
-      :type data: :class:`AnyType` | None
+      :type data: :class:`AnyType`
       :param property: Identifier of property in data (never None)
       :type property: str
       :param new: Operator identifier to create a new ID block (optional, never None)
@@ -749,7 +789,7 @@ base class --- :class:`bpy_struct`
       Template ID search menu button for session_uid Int properties
 
       :param data: Data from which to take property (never None)
-      :type data: :class:`AnyType` | None
+      :type data: :class:`AnyType`
       :param property: Identifier of property in data (never None)
       :type property: str
       :param id_type: Type of ID to display in the search list
@@ -760,7 +800,7 @@ base class --- :class:`bpy_struct`
       template_ID_preview
 
       :param data: Data from which to take property (never None)
-      :type data: :class:`AnyType` | None
+      :type data: :class:`AnyType`
       :param property: Identifier of property in data (never None)
       :type property: str
       :param new: Operator identifier to create a new ID block (optional, never None)
@@ -783,7 +823,7 @@ base class --- :class:`bpy_struct`
       Insert a readonly Matrix UI. The UI displays the matrix components - translation, rotation and scale. The **property** argument must be the identifier of an existing 4x4 float vector property of subtype 'MATRIX'.
 
       :param data: Data from which to take property (never None)
-      :type data: :class:`AnyType` | None
+      :type data: :class:`AnyType`
       :param property: Identifier of property in data (never None)
       :type property: str
 
@@ -792,7 +832,7 @@ base class --- :class:`bpy_struct`
       template_any_ID
 
       :param data: Data from which to take property (never None)
-      :type data: :class:`AnyType` | None
+      :type data: :class:`AnyType`
       :param property: Identifier of property in data (never None)
       :type property: str
       :param type_property: Identifier of property in data giving the type of the ID-blocks to use (never None)
@@ -809,7 +849,7 @@ base class --- :class:`bpy_struct`
       template_ID_tabs
 
       :param data: Data from which to take property (never None)
-      :type data: :class:`AnyType` | None
+      :type data: :class:`AnyType`
       :param property: Identifier of property in data (never None)
       :type property: str
       :param new: Operator identifier to create a new ID block (optional, never None)
@@ -824,7 +864,7 @@ base class --- :class:`bpy_struct`
       template_action
 
       :param id: The data-block for which to select an Action (never None)
-      :type id: :class:`ID` | None
+      :type id: :class:`ID`
       :param new: Operator identifier to create a new ID block (optional, never None)
       :type new: str
       :param unlink: Operator identifier to unlink the ID block (optional, never None)
@@ -841,11 +881,11 @@ base class --- :class:`bpy_struct`
       template_search
 
       :param data: Data from which to take property (never None)
-      :type data: :class:`AnyType` | None
+      :type data: :class:`AnyType`
       :param property: Identifier of property in data (never None)
       :type property: str
       :param search_data: Data from which to take collection to search in (never None)
-      :type search_data: :class:`AnyType` | None
+      :type search_data: :class:`AnyType`
       :param search_property: Identifier of search collection property (never None)
       :type search_property: str
       :param new: Operator identifier to create a new item for the collection (optional, never None)
@@ -864,11 +904,11 @@ base class --- :class:`bpy_struct`
       template_search_preview
 
       :param data: Data from which to take property (never None)
-      :type data: :class:`AnyType` | None
+      :type data: :class:`AnyType`
       :param property: Identifier of property in data (never None)
       :type property: str
       :param search_data: Data from which to take collection to search in (never None)
-      :type search_data: :class:`AnyType` | None
+      :type search_data: :class:`AnyType`
       :param search_property: Identifier of search collection property (never None)
       :type search_property: str
       :param new: Operator identifier to create a new item for the collection (optional, never None)
@@ -886,12 +926,35 @@ base class --- :class:`bpy_struct`
       :param cols: Number of thumbnail preview columns to display, (in [0, inf], optional)
       :type cols: int
 
+   .. method:: template_filepath(data, property, *, open="", filter_glob="", text="", text_ctxt="", translate=True, placeholder="", split_name=False)
+
+      Define a file or directory path text widget, with a button to its right to open a filebrowser. Only for String properties with a Filepath or Dirpath subtype.
+
+      :param data: Data from which to take property (never None)
+      :type data: :class:`AnyType`
+      :param property: Identifier of property in data (never None)
+      :type property: str
+      :param open: Operator identifier to select a filepath (if unset, the relevant generic path selection operator is used) (optional)
+      :type open: str
+      :param filter_glob: If set, controls which file extensions are shown in the filebrowser, for Filepath properties only (e.g. '*.glb;*.gltf') (optional)
+      :type filter_glob: str
+      :param text: Override automatic text of the item (optional)
+      :type text: str
+      :param text_ctxt: Override automatic translation context of the given text (optional)
+      :type text_ctxt: str
+      :param translate: Translate the given text, when UI translation is enabled (optional)
+      :type translate: bool
+      :param placeholder: Placeholder text to display in the text widget when no path is set (optional)
+      :type placeholder: str
+      :param split_name: Edit the parent directory and the file or directory name in separate text widgets (optional)
+      :type split_name: bool
+
    .. method:: template_path_builder(data, property, root, *, text="", text_ctxt="", translate=True)
 
       template_path_builder
 
       :param data: Data from which to take property (never None)
-      :type data: :class:`AnyType` | None
+      :type data: :class:`AnyType`
       :param property: Identifier of property in data (never None)
       :type property: str
       :param root: ID-block from which path is evaluated from
@@ -911,6 +974,11 @@ base class --- :class:`bpy_struct`
    .. method:: template_strip_modifiers()
 
       Generates the UI layout for the strip modifier stack
+
+
+   .. method:: template_scene_compositor_effects()
+
+      Generates the UI layout for the scene compositor effects stack
 
 
    .. method:: template_collection_importer()
@@ -940,7 +1008,7 @@ base class --- :class:`bpy_struct`
       template_greasepencil_color
 
       :param data: Data from which to take property (never None)
-      :type data: :class:`AnyType` | None
+      :type data: :class:`AnyType`
       :param property: Identifier of property in data (never None)
       :type property: str
       :param rows: Number of thumbnail preview rows to display, (in [0, inf], optional)
@@ -957,7 +1025,7 @@ base class --- :class:`bpy_struct`
       Generates the header for constraint panels
 
       :param data: Constraint data (never None)
-      :type data: :class:`Constraint` | None
+      :type data: :class:`Constraint`
 
    .. method:: template_preview(id, *, show_buttons=True, parent=None, slot=None, preview_id="")
 
@@ -979,7 +1047,7 @@ base class --- :class:`bpy_struct`
       Item. A curve mapping widget used for e.g falloff curves for lights.
 
       :param data: Data from which to take property (never None)
-      :type data: :class:`AnyType` | None
+      :type data: :class:`AnyType`
       :param property: Identifier of property in data (never None)
       :type property: str
       :param type: Type, Type of curves to display (optional)
@@ -1000,7 +1068,7 @@ base class --- :class:`bpy_struct`
       A profile path editor used for custom profiles
 
       :param data: Data from which to take property (never None)
-      :type data: :class:`AnyType` | None
+      :type data: :class:`AnyType`
       :param property: Identifier of property in data (never None)
       :type property: str
 
@@ -1009,7 +1077,7 @@ base class --- :class:`bpy_struct`
       Item. A color ramp widget.
 
       :param data: Data from which to take property (never None)
-      :type data: :class:`AnyType` | None
+      :type data: :class:`AnyType`
       :param property: Identifier of property in data (never None)
       :type property: str
       :param expand: Expand button to show more detail (optional)
@@ -1029,7 +1097,7 @@ base class --- :class:`bpy_struct`
       Enum. Large widget showing Icon previews.
 
       :param data: Data from which to take property (never None)
-      :type data: :class:`AnyType` | None
+      :type data: :class:`AnyType`
       :param property: Identifier of property in data (never None)
       :type property: str
       :param show_labels: Show enum label in preview buttons (optional)
@@ -1041,28 +1109,28 @@ base class --- :class:`bpy_struct`
 
    .. method:: template_histogram(data, property)
 
-      Item. A histogramm widget to analyze imaga data.
+      Item. A histogram widget to analyze image data.
 
       :param data: Data from which to take property (never None)
-      :type data: :class:`AnyType` | None
+      :type data: :class:`AnyType`
       :param property: Identifier of property in data (never None)
       :type property: str
 
    .. method:: template_waveform(data, property)
 
-      Item. A waveform widget to analyze imaga data.
+      Item. A waveform widget to analyze image data.
 
       :param data: Data from which to take property (never None)
-      :type data: :class:`AnyType` | None
+      :type data: :class:`AnyType`
       :param property: Identifier of property in data (never None)
       :type property: str
 
    .. method:: template_vectorscope(data, property)
 
-      Item. A vectorscope widget to analyze imaga data.
+      Item. A vectorscope widget to analyze image data.
 
       :param data: Data from which to take property (never None)
-      :type data: :class:`AnyType` | None
+      :type data: :class:`AnyType`
       :param property: Identifier of property in data (never None)
       :type property: str
 
@@ -1071,7 +1139,7 @@ base class --- :class:`bpy_struct`
       template_layers
 
       :param data: Data from which to take property (never None)
-      :type data: :class:`AnyType` | None
+      :type data: :class:`AnyType`
       :param property: Identifier of property in data (never None)
       :type property: str
       :param used_layers_data: Data from which to take property
@@ -1086,7 +1154,7 @@ base class --- :class:`bpy_struct`
       Item. A color wheel widget to pick colors.
 
       :param data: Data from which to take property (never None)
-      :type data: :class:`AnyType` | None
+      :type data: :class:`AnyType`
       :param property: Identifier of property in data (never None)
       :type property: str
       :param value_slider: Display the value slider to the right of the color wheel (optional)
@@ -1103,7 +1171,7 @@ base class --- :class:`bpy_struct`
       Item. A palette used to pick colors.
 
       :param data: Data from which to take property (never None)
-      :type data: :class:`AnyType` | None
+      :type data: :class:`AnyType`
       :param property: Identifier of property in data (never None)
       :type property: str
 
@@ -1121,11 +1189,11 @@ base class --- :class:`bpy_struct`
       Item(s). User interface for selecting images and their source paths.
 
       :param data: Data from which to take property (never None)
-      :type data: :class:`AnyType` | None
+      :type data: :class:`AnyType`
       :param property: Identifier of property in data (never None)
       :type property: str
       :param image_user: (never None)
-      :type image_user: :class:`ImageUser` | None
+      :type image_user: :class:`ImageUser`
       :param compact: Use more compact layout (optional)
       :type compact: bool
       :param multiview: Expose Multi-View options (optional)
@@ -1136,7 +1204,7 @@ base class --- :class:`bpy_struct`
       User interface for setting image format options
 
       :param image_settings: (never None)
-      :type image_settings: :class:`ImageFormatSettings` | None
+      :type image_settings: :class:`ImageFormatSettings`
       :param color_management: Show color management settings (optional)
       :type color_management: bool
 
@@ -1145,21 +1213,21 @@ base class --- :class:`bpy_struct`
       User interface for setting image stereo 3d options
 
       :param stereo_3d_format: (never None)
-      :type stereo_3d_format: :class:`Stereo3dFormat` | None
+      :type stereo_3d_format: :class:`Stereo3dFormat`
 
    .. method:: template_image_views(image_settings)
 
       User interface for setting image views output options
 
       :param image_settings: (never None)
-      :type image_settings: :class:`ImageFormatSettings` | None
+      :type image_settings: :class:`ImageFormatSettings`
 
    .. method:: template_movieclip(data, property, *, compact=False)
 
       Item(s). User interface for selecting movie clips and their source paths.
 
       :param data: Data from which to take property (never None)
-      :type data: :class:`AnyType` | None
+      :type data: :class:`AnyType`
       :param property: Identifier of property in data (never None)
       :type property: str
       :param compact: Use more compact layout (optional)
@@ -1170,7 +1238,7 @@ base class --- :class:`bpy_struct`
       Item. A movie-track widget to preview tracking image.
 
       :param data: Data from which to take property (never None)
-      :type data: :class:`AnyType` | None
+      :type data: :class:`AnyType`
       :param property: Identifier of property in data (never None)
       :type property: str
 
@@ -1179,13 +1247,13 @@ base class --- :class:`bpy_struct`
       Item. A widget to control single marker settings.
 
       :param data: Data from which to take property (never None)
-      :type data: :class:`AnyType` | None
+      :type data: :class:`AnyType`
       :param property: Identifier of property in data (never None)
       :type property: str
       :param clip_user: (never None)
-      :type clip_user: :class:`MovieClipUser` | None
+      :type clip_user: :class:`MovieClipUser`
       :param track: (never None)
-      :type track: :class:`MovieTrackingTrack` | None
+      :type track: :class:`MovieTrackingTrack`
       :param compact: Use more compact layout (optional)
       :type compact: bool
 
@@ -1194,11 +1262,11 @@ base class --- :class:`bpy_struct`
       Item. Movie clip information data.
 
       :param data: Data from which to take property (never None)
-      :type data: :class:`AnyType` | None
+      :type data: :class:`AnyType`
       :param property: Identifier of property in data (never None)
       :type property: str
       :param clip_user: (never None)
-      :type clip_user: :class:`MovieClipUser` | None
+      :type clip_user: :class:`MovieClipUser`
 
    .. method:: template_list(listtype_name, list_id, dataptr, propname, active_dataptr, active_propname, *, item_dyntip_propname="", rows=5, maxrows=5, type='DEFAULT', columns=9, sort_reverse=False, sort_lock=False)
 
@@ -1213,7 +1281,7 @@ base class --- :class:`bpy_struct`
       :param propname: Identifier of the Collection property in data (never None)
       :type propname: str
       :param active_dataptr: Data from which to take the integer property, index of the active item (never None)
-      :type active_dataptr: :class:`AnyType` | None
+      :type active_dataptr: :class:`AnyType`
       :param active_propname: Identifier of the integer property in active_data, index of the active item (never None)
       :type active_propname: str
       :param item_dyntip_propname: Identifier of a string property in items, to use as tooltip content (optional, never None)
@@ -1345,7 +1413,7 @@ base class --- :class:`bpy_struct`
       template_keymap_item_properties
 
       :param item: (never None)
-      :type item: :class:`KeyMapItem` | None
+      :type item: :class:`KeyMapItem`
 
    .. method:: template_component_menu(data, property, *, name="")
 
@@ -1363,7 +1431,7 @@ base class --- :class:`bpy_struct`
       Item. A widget to control input color space settings.
 
       :param data: Data from which to take property (never None)
-      :type data: :class:`AnyType` | None
+      :type data: :class:`AnyType`
       :param property: Identifier of property in data (never None)
       :type property: str
 
@@ -1372,7 +1440,7 @@ base class --- :class:`bpy_struct`
       Item. A widget to control color managed view settings.
 
       :param data: Data from which to take property (never None)
-      :type data: :class:`AnyType` | None
+      :type data: :class:`AnyType`
       :param property: Identifier of property in data (never None)
       :type property: str
 
@@ -1388,7 +1456,7 @@ base class --- :class:`bpy_struct`
       Item(s). User interface for selecting cache files and their source paths
 
       :param data: Data from which to take property (never None)
-      :type data: :class:`AnyType` | None
+      :type data: :class:`AnyType`
       :param property: Identifier of property in data (never None)
       :type property: str
 
@@ -1397,7 +1465,7 @@ base class --- :class:`bpy_struct`
       Show cache files velocity properties
 
       :param data: Data from which to take property (never None)
-      :type data: :class:`AnyType` | None
+      :type data: :class:`AnyType`
       :param property: Identifier of property in data (never None)
       :type property: str
 
@@ -1406,7 +1474,7 @@ base class --- :class:`bpy_struct`
       Show cache files time settings
 
       :param data: Data from which to take property (never None)
-      :type data: :class:`AnyType` | None
+      :type data: :class:`AnyType`
       :param property: Identifier of property in data (never None)
       :type property: str
 
@@ -1415,18 +1483,43 @@ base class --- :class:`bpy_struct`
       Show cache files override layers properties
 
       :param data: Data from which to take property (never None)
-      :type data: :class:`AnyType` | None
+      :type data: :class:`AnyType`
       :param property: Identifier of property in data (never None)
       :type property: str
 
-   .. method:: template_recent_files(*, rows=6)
+   .. method:: template_recent_files(*, rows=6, filter='ALL', project_ratio=0.5)
 
-      Show list of recently saved .blend files
+      Show list of recently saved .blend files, with active project files first
+
+      :param rows: Maximum number of items to show (in [1, inf], optional)
+      :type rows: int
+      :param filter: Files to show, with rows distributed as if showing all files (optional)
+
+         - ``ALL``
+           All -- All recent files.
+         - ``PROJECT``
+           Project -- Recent files in the active project.
+         - ``OTHER``
+           Other -- Recent files not in the active project.
+      :type filter: Literal['ALL', 'PROJECT', 'OTHER']
+      :param project_ratio: Ratio of rows reserved for project files, relative to other recent files (in [0, 1], optional)
+      :type project_ratio: float
+      :return: Number of items drawn (in [0, inf])
+      :rtype: int
+
+   .. method:: template_recent_projects(*, rows=6)
+
+      Show list of recently opened projects
 
       :param rows: Maximum number of items to show (in [1, inf], optional)
       :type rows: int
       :return: Number of items drawn (in [0, inf])
       :rtype: int
+
+   .. method:: template_project_splash()
+
+      Show the splash artwork of the active project, with buttons to set and clear it
+
 
    .. method:: template_file_select_path(params)
 
@@ -1440,7 +1533,7 @@ base class --- :class:`bpy_struct`
       Display keymap item as icons/text
 
       :param item: Item, (never None)
-      :type item: :class:`KeyMapItem` | None
+      :type item: :class:`KeyMapItem`
       :param text: Override automatic text of the item (optional)
       :type text: str
       :param text_ctxt: Override automatic translation context of the given text (optional)
@@ -1453,15 +1546,20 @@ base class --- :class:`bpy_struct`
       Visualization of a content of a light linking collection
 
       :param context_layout: Layout to set active list element as context properties (never None)
-      :type context_layout: :class:`UILayout` | None
+      :type context_layout: :class:`UILayout`
       :param data: Data from which to take property (never None)
-      :type data: :class:`AnyType` | None
+      :type data: :class:`AnyType`
       :param property: Identifier of property in data (never None)
       :type property: str
 
    .. method:: template_bone_collection_tree()
 
       Show bone collections tree
+
+
+   .. method:: template_project_asset_libraries_tree()
+
+      Show current project's asset library tree
 
 
    .. method:: template_grease_pencil_layer_tree()
@@ -1474,14 +1572,21 @@ base class --- :class:`bpy_struct`
       Show a node tree interface
 
       :param interface: Node Tree Interface, Interface of a node tree to display (never None)
-      :type interface: :class:`NodeTreeInterface` | None
+      :type interface: :class:`NodeTreeInterface`
 
    .. method:: template_node_inputs(node)
 
       Show a node settings and input socket values
 
       :param node: Node, Display inputs of this node (never None)
-      :type node: :class:`Node` | None
+      :type node: :class:`Node`
+
+   .. method:: template_compositor_strip_inputs(strip)
+
+      Show the compositor node group input values for a compositor effect strip
+
+      :param strip: Strip, Compositor effect strip (never None)
+      :type strip: :class:`Strip`
 
    .. method:: template_asset_shelf_popover(asset_shelf, *, name="", icon='NONE', icon_value=0)
 
@@ -1515,7 +1620,7 @@ base class --- :class:`bpy_struct`
       :param cancel_default: Cancel button by default (optional)
       :type cancel_default: bool
       :return: Operator properties to fill in
-      :rtype: :class:`OperatorProperties`
+      :rtype: :class:`OperatorProperties` | None
 
    .. method:: template_shape_key_tree()
 

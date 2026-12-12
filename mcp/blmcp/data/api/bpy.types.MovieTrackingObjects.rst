@@ -22,7 +22,7 @@ base class --- :class:`bpy_prop_collection`
 
       :param name: Name of new object (never None)
       :type name: str
-      :return: New motion tracking object
+      :return: New motion tracking object (never None)
       :rtype: :class:`MovieTrackingObject`
 
    .. method:: remove(object)
@@ -30,7 +30,7 @@ base class --- :class:`bpy_prop_collection`
       Remove tracking object from this movie clip
 
       :param object: Motion tracking object to be removed (never None)
-      :type object: :class:`MovieTrackingObject` | None
+      :type object: :class:`MovieTrackingObject`
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

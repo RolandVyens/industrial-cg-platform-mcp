@@ -16,7 +16,7 @@ base class --- :class:`bpy_prop_collection`
 
       :param name: New name for the data-block (never None)
       :type name: str
-      :return: New armature data-block
+      :return: New armature data-block (never None)
       :rtype: :class:`Armature`
 
    .. method:: remove(armature, *, do_unlink=True, do_id_user=True, do_ui_user=True)
@@ -24,7 +24,7 @@ base class --- :class:`bpy_prop_collection`
       Remove an armature from the current blendfile
 
       :param armature: Armature to remove (never None)
-      :type armature: :class:`Armature` | None
+      :type armature: :class:`Armature`
       :param do_unlink: Unlink all usages of this armature before deleting it (WARNING: will also delete objects instancing that armature data) (optional)
       :type do_unlink: bool
       :param do_id_user: Decrement user counter of all data-blocks used by this armature data (optional)

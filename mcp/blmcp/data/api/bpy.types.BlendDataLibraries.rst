@@ -22,7 +22,7 @@ base class --- :class:`bpy_prop_collection`
       Remove a library from the current blendfile
 
       :param library: Library to remove (never None)
-      :type library: :class:`Library` | None
+      :type library: :class:`Library`
       :param do_unlink: Unlink all usages of this library before deleting it (optional)
       :type do_unlink: bool
       :param do_id_user: Decrement user counter of all data-blocks used by this library (optional)

@@ -16,15 +16,15 @@ base class --- :class:`bpy_prop_collection`
 
       :param name: Name, Name of the layer, will be made unique within the Action (never None)
       :type name: str
-      :return: Newly created animation layer
+      :return: Newly created animation layer (never None)
       :rtype: :class:`ActionLayer`
 
    .. method:: remove(anim_layer)
 
       Remove the layer from the animation
 
-      :param anim_layer: Animation Layer, The layer to remove
-      :type anim_layer: :class:`ActionLayer` | None
+      :param anim_layer: Animation Layer, The layer to remove (never None)
+      :type anim_layer: :class:`ActionLayer`
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

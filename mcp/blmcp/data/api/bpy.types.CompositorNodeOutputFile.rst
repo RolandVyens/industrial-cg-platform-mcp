@@ -18,13 +18,13 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`, :cla
 
    .. attribute:: directory
 
-      The directory where the image will be written (default "", never None, blend relative ``//`` prefix supported, Supports `template expressions <https://docs.blender.org/manual/en/5.2/files/file_paths.html#path-templates>`_)
+      The directory where the image will be written (default "", never None, blend relative ``//`` prefix supported, Supports `template expressions <https://docs.blender.org/manual/en/5.3/files/file_paths.html#path-templates>`_)
 
       :type: str
 
    .. attribute:: file_name
 
-      The base name of the file. Other information might be included in the final file name depending on the node options (default "", never None, Supports `template expressions <https://docs.blender.org/manual/en/5.2/files/file_paths.html#path-templates>`_)
+      The base name of the file. Other information might be included in the final file name depending on the node options (default "", never None, Supports `template expressions <https://docs.blender.org/manual/en/5.3/files/file_paths.html#path-templates>`_)
 
       :type: str
 
@@ -42,13 +42,13 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`, :cla
 
    .. attribute:: save_as_render
 
-      Apply render part of display transform when saving byte image (default False)
+      Apply render part of display transform when saving byte image (default True)
 
       :type: bool
 
    .. attribute:: use_file_extension
 
-      Add the file format extensions to the saved file name (eg: filename + .jpg) (default False)
+      Add the file format extensions to the saved file name (eg: filename + .jpg) (default True)
 
       :type: bool
 
@@ -66,7 +66,7 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`, :cla
       :param index: Index, (in [0, inf])
       :type index: int
       :return: result
-      :rtype: :class:`NodeInternalSocketTemplate`
+      :rtype: :class:`NodeInternalSocketTemplate` | None
 
    .. classmethod:: output_template(index)
 
@@ -75,7 +75,7 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`, :cla
       :param index: Index, (in [0, inf])
       :type index: int
       :return: result
-      :rtype: :class:`NodeInternalSocketTemplate`
+      :rtype: :class:`NodeInternalSocketTemplate` | None
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

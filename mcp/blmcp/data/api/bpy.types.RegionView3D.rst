@@ -34,6 +34,12 @@ base class --- :class:`bpy_struct`
 
       :type: bool
 
+   .. attribute:: pause_render
+
+      Pause the rendered viewport (default False)
+
+      :type: bool
+
    .. data:: perspective_matrix
 
       Current perspective matrix (``window_matrix * view_matrix``) (multi-dimensional array of 4 * 4 items, in [-inf, inf], default ((0.0, 0.0, 0.0, 0.0), (0.0, 0.0, 0.0, 0.0), (0.0, 0.0, 0.0, 0.0), (0.0, 0.0, 0.0, 0.0)), readonly)
@@ -43,6 +49,12 @@ base class --- :class:`bpy_struct`
    .. attribute:: show_sync_view
 
       Sync view position between side views (default False)
+
+      :type: bool
+
+   .. data:: support_pause_render
+
+      The render engine currently rendering this viewport can be paused and resumed (default False, readonly)
 
       :type: bool
 
@@ -58,11 +70,23 @@ base class --- :class:`bpy_struct`
 
       :type: bool
 
+   .. attribute:: use_view_flip_x
+
+      Flip view horizontally (default False)
+
+      :type: bool
+
    .. attribute:: view_camera_offset
 
       View shift in camera view (array of 2 items, in [-inf, inf], default (0.0, 0.0))
 
       :type: :class:`bpy_prop_array`\ [float]
+
+   .. attribute:: view_camera_roll
+
+      Roll angle in camera view (in [-3.14159, 3.14159], default 0.0)
+
+      :type: float
 
    .. attribute:: view_camera_zoom
 

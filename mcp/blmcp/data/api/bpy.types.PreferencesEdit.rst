@@ -16,6 +16,12 @@ base class --- :class:`bpy_struct`
 
       :type: Literal['ADD_REPLACE_KEYS', 'REPLACE_KEYS']
 
+   .. attribute:: clamp_strips_by_default
+
+      When slipping or adjusting handles, clamp movement to the underlying content bounds by default to avoid producing extra hold frames or silence (default False)
+
+      :type: bool
+
    .. attribute:: collection_instance_empty_size
 
       Display size of the empty when new collection instances are created (in [0.001, inf], default 1.0)
@@ -27,6 +33,12 @@ base class --- :class:`bpy_struct`
       Connect newly added movie strips by default if they have multiple channels (default True)
 
       :type: bool
+
+   .. attribute:: default_strip_length
+
+      Duration of newly added strips that have no inherent length, such as color, text and image strips (in [0, 36000], default 1.0)
+
+      :type: float
 
    .. attribute:: fcurve_new_auto_smoothing
 
@@ -72,7 +84,7 @@ base class --- :class:`bpy_struct`
 
    .. attribute:: keyframe_new_handle_type
 
-      Handle type for handles of new keyframes (default ``'FREE'``)
+      Handle type for handles of new keyframes (default ``'AUTO_CLAMPED'``)
 
       :type: Literal[:ref:`rna_enum_keyframe_handle_type_items`]
 

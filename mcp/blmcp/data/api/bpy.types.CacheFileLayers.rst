@@ -22,7 +22,7 @@ base class --- :class:`bpy_prop_collection`
 
       :param filepath: File path to the archive used as a layer (never None)
       :type filepath: str
-      :return: Newly created layer
+      :return: Newly created layer (never None)
       :rtype: :class:`CacheFileLayer`
 
    .. method:: remove(layer)
@@ -30,7 +30,7 @@ base class --- :class:`bpy_prop_collection`
       Remove an existing layer from the cache file
 
       :param layer: Layer to remove (never None)
-      :type layer: :class:`CacheFileLayer` | None
+      :type layer: :class:`CacheFileLayer`
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

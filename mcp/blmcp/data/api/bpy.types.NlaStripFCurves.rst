@@ -19,7 +19,7 @@ base class --- :class:`bpy_prop_collection`
       :param index: Index, Array index (in [0, inf], optional)
       :type index: int
       :return: The found F-Curve, or None if it doesn't exist
-      :rtype: :class:`FCurve`
+      :rtype: :class:`FCurve` | None
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

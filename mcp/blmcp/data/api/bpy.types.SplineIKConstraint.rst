@@ -12,7 +12,7 @@ base classes --- :class:`bpy_struct`, :class:`Constraint`
 
    .. attribute:: bulge
 
-      Factor between volume variation and stretching (in [0, 100], default 0.0)
+      Factor between volume variation and stretching (in [0, 100], default 1.0)
 
       :type: float
 
@@ -24,7 +24,7 @@ base classes --- :class:`bpy_struct`, :class:`Constraint`
 
    .. attribute:: bulge_min
 
-      Minimum volume stretching factor (in [0, 1], default 0.0)
+      Minimum volume stretching factor (in [0, 1], default 1.0)
 
       :type: float
 
@@ -84,7 +84,7 @@ base classes --- :class:`bpy_struct`, :class:`Constraint`
 
    .. attribute:: use_original_scale
 
-      Apply volume preservation over the original scaling (default False)
+      Apply volume preservation over the original scaling (default True)
 
       :type: bool
 
@@ -105,7 +105,7 @@ base classes --- :class:`bpy_struct`, :class:`Constraint`
 
    .. attribute:: y_scale_mode
 
-      Method used for determining the scaling of the Y axis of the bones, on top of the shape and scaling of the curve itself (default ``'NONE'``)
+      Method used for determining the scaling of the Y axis of the bones, on top of the shape and scaling of the curve itself (default ``'FIT_CURVE'``)
 
       - ``NONE``
         None -- Don't scale in the Y axis.

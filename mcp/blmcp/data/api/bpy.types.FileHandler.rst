@@ -59,6 +59,7 @@ base class --- :class:`bpy_struct`
    bpy.types.SEQUENCER_FH_image_strip.rst
    bpy.types.SEQUENCER_FH_movie_strip.rst
    bpy.types.SEQUENCER_FH_sound_strip.rst
+   bpy.types.SEQUENCER_FH_text_strip.rst
    bpy.types.VIEW3D_FH_camera_background_image.rst
    bpy.types.VIEW3D_FH_empty_image.rst
    bpy.types.VIEW3D_FH_vdb_volume.rst
@@ -107,6 +108,15 @@ base class --- :class:`bpy_struct`
       :param context: The context
       :type context: :class:`Context` | None
       :rtype: bool
+
+   .. classmethod:: label_with_extensions(idname)
+
+      Return the label of the file handler with the given ID, with its file extensions
+
+      :param idname: (never None)
+      :type idname: str
+      :return: result, (never None)
+      :rtype: str
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

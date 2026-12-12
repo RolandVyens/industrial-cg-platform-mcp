@@ -1,14 +1,32 @@
-NodesModifierPanels(bpy_prop_collection)
-========================================
+UndoStep(bpy_struct)
+====================
 
 .. currentmodule:: bpy.types
 
-base class --- :class:`bpy_prop_collection`
+base class --- :class:`bpy_struct`
 
 
-.. class:: NodesModifierPanels(bpy_prop_collection)
+.. class:: UndoStep(bpy_struct)
 
-   State of all panels defined by the node group
+   A single step in the undo history
+
+   .. data:: is_substep
+
+      If true, this is a sub-step and should not be shown to the user for undo/redo selection as it is not accessible on its own (default False, readonly)
+
+      :type: bool
+
+   .. data:: name
+
+      Label of the undo step (default "", readonly, never None)
+
+      :type: str
+
+   .. data:: type
+
+      Type of the undo step (default ``'DEFAULT'``, readonly)
+
+      :type: Literal['DEFAULT']
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    
@@ -75,5 +93,6 @@ References
 .. hlist::
    :columns: 2
 
-   - :class:`NodesModifier.panels`
+   - :class:`UndoStack.active`
+   - :class:`UndoStack.steps`
 

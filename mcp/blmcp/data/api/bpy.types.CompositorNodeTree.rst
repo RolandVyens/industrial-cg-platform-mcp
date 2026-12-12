@@ -10,6 +10,12 @@ base classes --- :class:`bpy_struct`, :class:`ID`, :class:`NodeTree`
 
    Node tree consisting of linked nodes used for compositing
 
+   .. attribute:: allow_usage_in_scene_compositor_effect
+
+      The node group can be used as a scene compositor effect (default False)
+
+      :type: bool
+
    .. attribute:: is_strip_modifier
 
       The node group is used as a sequencer strip modifier (default False)
@@ -53,6 +59,7 @@ Inherited Properties
    - :class:`ID.name_full`
    - :class:`ID.id_type`
    - :class:`ID.session_uid`
+   - :class:`ID.deep_hash`
    - :class:`ID.is_evaluated`
    - :class:`ID.original`
    - :class:`ID.users`

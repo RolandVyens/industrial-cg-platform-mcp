@@ -36,7 +36,7 @@ base class --- :class:`bpy_struct`
 
    .. attribute:: mute
 
-      Toggle this shape key (default False)
+      Toggle the effect of the shape key (default False)
 
       :type: bool
 
@@ -66,13 +66,13 @@ base class --- :class:`bpy_struct`
 
    .. attribute:: slider_max
 
-      Maximum for slider (in [-10, 10], default 1.0)
+      Highest value allowed by the shape key slider (in [-10, 10], default 1.0)
 
       :type: float
 
    .. attribute:: slider_min
 
-      Minimum for slider (in [-10, 10], default 0.0)
+      Lowest value allowed by the shape key slider (in [-10, 10], default 0.0)
 
       :type: float
 

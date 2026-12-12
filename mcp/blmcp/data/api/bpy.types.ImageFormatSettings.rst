@@ -52,6 +52,18 @@ base class --- :class:`bpy_struct`
 
       :type: int
 
+   .. attribute:: deep_alpha_merge_tolerance
+
+      Merge compatible surface or volume samples within this local alpha difference and the projected depth neighborhood, independently of depth tolerance. Zero disables alpha-based compression (in [0, 1], default 0.01)
+
+      :type: float
+
+   .. attribute:: deep_merge_tolerance
+
+      Merge compatible surface or volume samples within this depth distance independently of alpha difference. Zero disables depth-based compression (in [0, 1], default 0.01)
+
+      :type: float
+
    .. data:: display_settings
 
       Settings of device saved image would be displayed on (readonly)
@@ -75,6 +87,12 @@ base class --- :class:`bpy_struct`
       File format expects linear color space (default False, readonly)
 
       :type: bool
+
+   .. attribute:: jpeg2k_codec
+
+      Codec settings for JPEG 2000 (default ``'JP2'``)
+
+      :type: Literal['JP2', 'J2K']
 
    .. data:: linear_colorspace_settings
 
@@ -115,6 +133,24 @@ base class --- :class:`bpy_struct`
    .. attribute:: use_exr_interleave
 
       Use legacy interleaved storage of views, layers and passes for compatibility with applications that do not support more efficient multi-part OpenEXR files. (default False)
+
+      :type: bool
+
+   .. attribute:: use_jpeg2k_cinema_48
+
+      Use OpenJPEG Cinema Preset (48fps) (default False)
+
+      :type: bool
+
+   .. attribute:: use_jpeg2k_cinema_preset
+
+      Use OpenJPEG Cinema Preset (default False)
+
+      :type: bool
+
+   .. attribute:: use_jpeg2k_ycc
+
+      Save luminance-chrominance-chrominance channels instead of RGB colors (default False)
 
       :type: bool
 

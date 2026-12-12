@@ -18,7 +18,7 @@ base class --- :class:`bpy_prop_collection`
       :type position: float
       :param value: Value, Value of point (in [-inf, inf])
       :type value: float
-      :return: New point
+      :return: New point (never None)
       :rtype: :class:`CurveMapPoint`
 
    .. method:: remove(point)
@@ -26,7 +26,7 @@ base class --- :class:`bpy_prop_collection`
       Delete point from CurveMap
 
       :param point: PointElement to remove (never None)
-      :type point: :class:`CurveMapPoint` | None
+      :type point: :class:`CurveMapPoint`
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

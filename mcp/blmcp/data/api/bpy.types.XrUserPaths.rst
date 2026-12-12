@@ -16,7 +16,7 @@ base class --- :class:`bpy_prop_collection`
 
       :param path: Path, OpenXR user path (never None)
       :type path: str
-      :return: User Path, Added user path
+      :return: User Path, Added user path (never None)
       :rtype: :class:`XrUserPath`
 
    .. method:: remove(user_path)
@@ -24,7 +24,7 @@ base class --- :class:`bpy_prop_collection`
       remove
 
       :param user_path: User Path, (never None)
-      :type user_path: :class:`XrUserPath` | None
+      :type user_path: :class:`XrUserPath`
 
    .. method:: find(path)
 
@@ -33,7 +33,7 @@ base class --- :class:`bpy_prop_collection`
       :param path: Path, OpenXR user path (never None)
       :type path: str
       :return: User Path, The user path with the given path
-      :rtype: :class:`XrUserPath`
+      :rtype: :class:`XrUserPath` | None
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

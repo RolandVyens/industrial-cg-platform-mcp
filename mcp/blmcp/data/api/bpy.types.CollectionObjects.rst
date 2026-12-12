@@ -15,7 +15,7 @@ base class --- :class:`bpy_prop_collection`
       Add this object to a collection
 
       :param object: Object to add (never None)
-      :type object: :class:`Object` | None
+      :type object: :class:`Object`
 
    .. method:: unlink(object)
 

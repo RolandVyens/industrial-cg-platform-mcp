@@ -89,7 +89,7 @@ Nla Operators
    :type channel_types: set[Literal['LOCATION', 'ROTATION', 'SCALE', 'BBONE', 'PROPS']]
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/anim.py\:274 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/anim.py#L274>`__
+   :File: `startup\bl_operators\anim.py\:274 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\anim.py#L274>`__
 
 
 .. function:: channels_click(*, extend=False)

@@ -2,11 +2,11 @@ schema_version = "1.0.0"
 
 id = "mcp"
 version = "1.0.0"
-name = "MCP"
-tagline = "MCP server add-on for LLM interaction"
-maintainer = "Blender Lab"
+name = "MCP (Industrial CG Platform)"
+tagline = "MCP server add-on for LLM interaction with Blender Industrial CG Platform"
+maintainer = "Industrial CG Platform (derived from Blender Lab)"
 type = "add-on"
-website = "https://www.blender.org/lab/mcp-server/"
+website = "https://github.com/RolandVyens/industrial-cg-platform-mcp"
 blender_version_min = "5.1.0"
 
 license = [

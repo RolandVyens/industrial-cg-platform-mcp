@@ -16,7 +16,7 @@ base class --- :class:`bpy_prop_collection`
 
       :param name: New name for the data-block (never None)
       :type name: str
-      :return: New metaball data-block
+      :return: New metaball data-block (never None)
       :rtype: :class:`MetaBall`
 
    .. method:: remove(metaball, *, do_unlink=True, do_id_user=True, do_ui_user=True)
@@ -24,7 +24,7 @@ base class --- :class:`bpy_prop_collection`
       Remove a metaball from the current blendfile
 
       :param metaball: Metaball to remove (never None)
-      :type metaball: :class:`MetaBall` | None
+      :type metaball: :class:`MetaBall`
       :param do_unlink: Unlink all usages of this metaball before deleting it (WARNING: will also delete objects instancing that metaball data) (optional)
       :type do_unlink: bool
       :param do_id_user: Decrement user counter of all data-blocks used by this metaball data (optional)

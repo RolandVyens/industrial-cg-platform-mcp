@@ -132,9 +132,9 @@ base class --- :class:`bpy_struct`
 
    .. attribute:: playhead
 
-      (array of 3 items, in [0, 1], default (0.0, 0.0, 0.0))
+      (array of 4 items, in [0, 1], default (0.0, 0.0, 0.0, 0.0))
 
-      :type: :class:`mathutils.Color`
+      :type: :class:`bpy_prop_array`\ [float]
 
    .. attribute:: preview_range
 

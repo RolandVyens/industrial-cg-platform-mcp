@@ -182,12 +182,12 @@ Paint Operators
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
-.. function:: hide_show_lasso_gesture(*, path=None, use_smooth_stroke=False, smooth_stroke_factor=0.75, smooth_stroke_radius=35, action='HIDE', area='Inside', use_front_faces_only=False)
+.. function:: hide_show_lasso_gesture(*, path=(), use_smooth_stroke=False, smooth_stroke_factor=0.75, smooth_stroke_radius=35, action='HIDE', area='Inside', use_front_faces_only=False)
 
    Hide/show some vertices
 
-   :param path: Path, (optional)
-   :type path: :class:`bpy_prop_collection`\ [:class:`OperatorMousePath`] | None
+   :param path: Path, (optional, :class:`bpy.types.OperatorMousePath` properties)
+   :type path: Sequence[dict[str, Any]]
    :param use_smooth_stroke: Stabilize Stroke, Selection lags behind mouse and follows a smoother path (optional)
    :type use_smooth_stroke: bool
    :param smooth_stroke_factor: Smooth Stroke Factor, Higher values give a smoother stroke (in [0.5, 0.99], optional)
@@ -264,12 +264,12 @@ Paint Operators
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
-.. function:: hide_show_polyline_gesture(*, path=None, action='HIDE', area='Inside', use_front_faces_only=False)
+.. function:: hide_show_polyline_gesture(*, path=(), action='HIDE', area='Inside', use_front_faces_only=False)
 
    Hide/show some vertices
 
-   :param path: Path, (optional)
-   :type path: :class:`bpy_prop_collection`\ [:class:`OperatorMousePath`] | None
+   :param path: Path, (optional, :class:`bpy.types.OperatorMousePath` properties)
+   :type path: Sequence[dict[str, Any]]
    :param action: Visibility Action, Whether to hide or show vertices (optional)
 
       - ``HIDE``
@@ -298,12 +298,12 @@ Paint Operators
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
-.. function:: image_paint(*, stroke=None, mode='NORMAL', brush_toggle='None', pen_flip=False)
+.. function:: image_paint(*, stroke=(), mode='NORMAL', brush_toggle='None', pen_flip=False, override_location=False)
 
    Paint a stroke into the image
 
-   :param stroke: Stroke, (optional)
-   :type stroke: :class:`bpy_prop_collection`\ [:class:`OperatorStrokeElement`] | None
+   :param stroke: Stroke, (optional, :class:`bpy.types.OperatorStrokeElement` properties)
+   :type stroke: Sequence[dict[str, Any]]
    :param mode: Stroke Mode, Action taken when a paint stroke is made (optional)
 
       - ``NORMAL``
@@ -324,6 +324,8 @@ Paint Operators
    :type brush_toggle: Literal['None', 'SMOOTH', 'ERASE', 'MASK']
    :param pen_flip: Pen Flip, Whether a tablet's eraser mode is being used (optional)
    :type pen_flip: bool
+   :param override_location: Override Location, Override the given "location" array by recalculating object space positions from the provided "mouse_event" positions (optional)
+   :type override_location: bool
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
@@ -375,12 +377,12 @@ Paint Operators
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
-.. function:: mask_lasso_gesture(*, path=None, use_smooth_stroke=False, smooth_stroke_factor=0.75, smooth_stroke_radius=35, use_front_faces_only=False, mode='VALUE', value=1.0)
+.. function:: mask_lasso_gesture(*, path=(), use_smooth_stroke=False, smooth_stroke_factor=0.75, smooth_stroke_radius=35, use_front_faces_only=False, mode='VALUE', value=1.0)
 
    Mask within a shape defined by the cursor
 
-   :param path: Path, (optional)
-   :type path: :class:`bpy_prop_collection`\ [:class:`OperatorMousePath`] | None
+   :param path: Path, (optional, :class:`bpy.types.OperatorMousePath` properties)
+   :type path: Sequence[dict[str, Any]]
    :param use_smooth_stroke: Stabilize Stroke, Selection lags behind mouse and follows a smoother path (optional)
    :type use_smooth_stroke: bool
    :param smooth_stroke_factor: Smooth Stroke Factor, Higher values give a smoother stroke (in [0.5, 0.99], optional)
@@ -437,12 +439,12 @@ Paint Operators
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
-.. function:: mask_polyline_gesture(*, path=None, use_front_faces_only=False, mode='VALUE', value=1.0)
+.. function:: mask_polyline_gesture(*, path=(), use_front_faces_only=False, mode='VALUE', value=1.0)
 
    Mask within a shape defined by the cursor
 
-   :param path: Path, (optional)
-   :type path: :class:`bpy_prop_collection`\ [:class:`OperatorMousePath`] | None
+   :param path: Path, (optional, :class:`bpy.types.OperatorMousePath` properties)
+   :type path: Sequence[dict[str, Any]]
    :param use_front_faces_only: Front Faces Only, Affect only faces facing towards the view (optional)
    :type use_front_faces_only: bool
    :param mode: Mode, (optional)
@@ -596,7 +598,7 @@ Paint Operators
    :type normalize: bool
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/vertexpaint_dirt.py\:182 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/vertexpaint_dirt.py#L182>`__
+   :File: `startup\bl_operators\vertexpaint_dirt.py\:182 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\vertexpaint_dirt.py#L182>`__
 
 
 .. function:: vertex_color_from_weight()
@@ -650,12 +652,12 @@ Paint Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-.. function:: vertex_paint(*, stroke=None, mode='NORMAL', brush_toggle='None', pen_flip=False, override_location=False)
+.. function:: vertex_paint(*, stroke=(), mode='NORMAL', brush_toggle='None', pen_flip=False, override_location=False)
 
    Paint a stroke in the active color attribute layer
 
-   :param stroke: Stroke, (optional)
-   :type stroke: :class:`bpy_prop_collection`\ [:class:`OperatorStrokeElement`] | None
+   :param stroke: Stroke, (optional, :class:`bpy.types.OperatorStrokeElement` properties)
+   :type stroke: Sequence[dict[str, Any]]
    :param mode: Stroke Mode, Action taken when a paint stroke is made (optional)
 
       - ``NORMAL``
@@ -746,12 +748,12 @@ Paint Operators
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
-.. function:: weight_paint(*, stroke=None, mode='NORMAL', brush_toggle='None', pen_flip=False, override_location=False)
+.. function:: weight_paint(*, stroke=(), mode='NORMAL', brush_toggle='None', pen_flip=False, override_location=False)
 
    Paint a stroke in the current vertex group's weights
 
-   :param stroke: Stroke, (optional)
-   :type stroke: :class:`bpy_prop_collection`\ [:class:`OperatorStrokeElement`] | None
+   :param stroke: Stroke, (optional, :class:`bpy.types.OperatorStrokeElement` properties)
+   :type stroke: Sequence[dict[str, Any]]
    :param mode: Stroke Mode, Action taken when a paint stroke is made (optional)
 
       - ``NORMAL``

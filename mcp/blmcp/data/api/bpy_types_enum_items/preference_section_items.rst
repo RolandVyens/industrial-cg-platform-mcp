@@ -27,15 +27,12 @@ Preference Section Items
 :ADDONS: Add-ons.
 
    Manage add-ons installed via Extensions.
+:ASSETS: Asset Libraries.
+
+   Manage remote, local, and extension asset libraries.
 :THEMES: Themes.
 
    Edit and save themes installed via Extensions.
-
-
-----
-
-:ASSETS: Asset Libraries.
-
 
 
 ----

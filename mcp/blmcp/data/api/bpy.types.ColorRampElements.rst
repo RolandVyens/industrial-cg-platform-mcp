@@ -16,7 +16,7 @@ base class --- :class:`bpy_prop_collection`
 
       :param position: Position, Position to add element (in [0, 1])
       :type position: float
-      :return: New element
+      :return: New element (never None)
       :rtype: :class:`ColorRampElement`
 
    .. method:: remove(element)
@@ -24,7 +24,7 @@ base class --- :class:`bpy_prop_collection`
       Delete element from Color Ramp
 
       :param element: Element to remove (never None)
-      :type element: :class:`ColorRampElement` | None
+      :type element: :class:`ColorRampElement`
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

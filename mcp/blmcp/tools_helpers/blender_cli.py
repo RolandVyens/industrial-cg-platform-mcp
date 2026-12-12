@@ -68,6 +68,7 @@ def run_blender_cli(
     try:
         proc = subprocess.run(
             [blender, "--background", blend_file, "--python-expr", wrapper],
+            stdin=subprocess.DEVNULL,
             capture_output=True,
             text=True,
             timeout=timeout,
@@ -78,7 +79,9 @@ def run_blender_cli(
     except FileNotFoundError as ex:
         raise RuntimeError(
             "Blender executable not found at '{:s}'. "
-            "Set the BLENDER_PATH environment variable to the correct path.".format(blender)
+            "Set the BLENDER_PATH environment variable to your Blender Industrial CG Platform executable.".format(
+                blender,
+            )
         ) from ex
 
     for line in proc.stdout.splitlines():

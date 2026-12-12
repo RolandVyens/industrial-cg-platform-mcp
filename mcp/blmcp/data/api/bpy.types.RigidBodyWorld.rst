@@ -69,7 +69,7 @@ base class --- :class:`bpy_struct`
       Sweep test convex rigidbody against the current rigidbody world
 
       :param object: Rigidbody object with a convex collision shape (never None)
-      :type object: :class:`Object` | None
+      :type object: :class:`Object`
       :param start: (array of 3 items, in [-inf, inf])
       :type start: :class:`mathutils.Vector` | Sequence[float]
       :param end: (array of 3 items, in [-inf, inf])

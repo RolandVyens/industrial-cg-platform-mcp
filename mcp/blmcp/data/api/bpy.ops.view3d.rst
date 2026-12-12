@@ -135,7 +135,7 @@ View3D Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/view3d.py\:30 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/view3d.py#L30>`__
+   :File: `startup\bl_operators\view3d.py\:30 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\view3d.py#L30>`__
 
 .. function:: edit_mesh_extrude_manifold_normal()
 
@@ -143,7 +143,7 @@ View3D Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/view3d.py\:198 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/view3d.py#L198>`__
+   :File: `startup\bl_operators\view3d.py\:198 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\view3d.py#L198>`__
 
 .. function:: edit_mesh_extrude_move_normal(*, dissolve_and_intersect=False)
 
@@ -153,7 +153,7 @@ View3D Operators
    :type dissolve_and_intersect: bool
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/view3d.py\:166 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/view3d.py#L166>`__
+   :File: `startup\bl_operators\view3d.py\:166 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\view3d.py#L166>`__
 
 
 .. function:: edit_mesh_extrude_move_shrink_fatten()
@@ -162,7 +162,7 @@ View3D Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/view3d.py\:182 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/view3d.py#L182>`__
+   :File: `startup\bl_operators\view3d.py\:182 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\view3d.py#L182>`__
 
 .. function:: fly()
 
@@ -175,7 +175,7 @@ View3D Operators
    Interactively add an object
 
    :param primitive_type: Primitive, (optional)
-   :type primitive_type: Literal['CUBE', 'CYLINDER', 'CONE', 'SPHERE_UV', 'SPHERE_ICO']
+   :type primitive_type: Literal['CUBE', 'CYLINDER', 'CONE', 'SPHERE_UV', 'SPHERE_ICO', 'SPHERE_QUAD']
    :param plane_origin_base: Origin, The initial position for placement (optional)
 
       - ``EDGE``
@@ -403,12 +403,12 @@ View3D Operators
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
-.. function:: select_lasso(*, path=None, use_smooth_stroke=False, smooth_stroke_factor=0.75, smooth_stroke_radius=35, mode='SET')
+.. function:: select_lasso(*, path=(), use_smooth_stroke=False, smooth_stroke_factor=0.75, smooth_stroke_radius=35, mode='SET')
 
    Select items using lasso selection
 
-   :param path: Path, (optional)
-   :type path: :class:`bpy_prop_collection`\ [:class:`OperatorMousePath`] | None
+   :param path: Path, (optional, :class:`bpy.types.OperatorMousePath` properties)
+   :type path: Sequence[dict[str, Any]]
    :param use_smooth_stroke: Stabilize Stroke, Selection lags behind mouse and follows a smoother path (optional)
    :type use_smooth_stroke: bool
    :param smooth_stroke_factor: Smooth Stroke Factor, Higher values give a smoother stroke (in [0.5, 0.99], optional)
@@ -539,7 +539,7 @@ View3D Operators
    :type type: set[Literal['TRANSLATE', 'ROTATE', 'SCALE']]
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/view3d.py\:245 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/view3d.py#L245>`__
+   :File: `startup\bl_operators\view3d.py\:245 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\view3d.py#L245>`__
 
 
 .. function:: view_all(*, use_all_regions=False, center=False)
@@ -609,6 +609,15 @@ View3D Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+.. function:: view_flip(*, direction='HORIZONTAL')
+
+   Flip the camera view along the given direction
+
+   :param direction: Flip Direction, (optional)
+   :type direction: Literal['HORIZONTAL', 'VERTICAL']
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+
 .. function:: view_lock_clear()
 
    Clear all view locking
@@ -683,6 +692,15 @@ View3D Operators
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
+.. function:: view_roll_set(*, angle=0.0)
+
+   Set the view roll angle
+
+   :param angle: Roll, (in [-inf, inf], optional)
+   :type angle: float
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+
 .. function:: view_selected(*, use_all_regions=False)
 
    Move the view to the selection center
@@ -692,6 +710,12 @@ View3D Operators
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
+.. function:: vr_location_scouting_capture_review()
+
+   Interactively review Location Scouting VR Captures
+
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 .. function:: walk()
 
    Interactively walk around the scene

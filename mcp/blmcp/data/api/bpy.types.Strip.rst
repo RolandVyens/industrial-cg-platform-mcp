@@ -86,7 +86,7 @@ base class --- :class:`bpy_struct`
 
       The length of the contents of this strip before the handles are applied (in [1, 1048574], default 0, readonly)
 
-      .. deprecated:: 5.10 removal planned in version 6.0
+      .. deprecated:: 5.1 removal planned in version 6.0
 
          Replaced by '.content_duration'.
 
@@ -96,7 +96,7 @@ base class --- :class:`bpy_struct`
 
       The length of the contents of this strip after the handles are applied (in [-inf, inf], default 0)
 
-      .. deprecated:: 5.10 removal planned in version 6.0
+      .. deprecated:: 5.1 removal planned in version 6.0
 
          Replaced by '.duration'.
 
@@ -106,7 +106,7 @@ base class --- :class:`bpy_struct`
 
       End frame displayed in the sequence editor after offsets are applied (in [-inf, inf], default 0)
 
-      .. deprecated:: 5.10 removal planned in version 6.0
+      .. deprecated:: 5.1 removal planned in version 6.0
 
          Replaced by '.right_handle'.
 
@@ -116,7 +116,7 @@ base class --- :class:`bpy_struct`
 
       Start frame displayed in the sequence editor after offsets are applied, setting this is equivalent to moving the handle, not the actual start frame (in [-inf, inf], default 0)
 
-      .. deprecated:: 5.10 removal planned in version 6.0
+      .. deprecated:: 5.1 removal planned in version 6.0
 
          Replaced by '.left_handle'.
 
@@ -126,7 +126,7 @@ base class --- :class:`bpy_struct`
 
       Offset from the end of the strip in frames (in [-inf, inf], default 0.0)
 
-      .. deprecated:: 5.10 removal planned in version 6.0
+      .. deprecated:: 5.1 removal planned in version 6.0
 
          Replaced by '.right_handle_offset'.
 
@@ -136,7 +136,7 @@ base class --- :class:`bpy_struct`
 
       Offset from the start of the strip in frames (in [-inf, inf], default 0.0)
 
-      .. deprecated:: 5.10 removal planned in version 6.0
+      .. deprecated:: 5.1 removal planned in version 6.0
 
          Replaced by '.left_handle_offset'.
 
@@ -146,7 +146,7 @@ base class --- :class:`bpy_struct`
 
       X position where the strip begins (in [-inf, inf], default 0.0)
 
-      .. deprecated:: 5.10 removal planned in version 6.0
+      .. deprecated:: 5.1 removal planned in version 6.0
 
          Replaced by '.content_start'.
 
@@ -243,7 +243,7 @@ base class --- :class:`bpy_struct`
       :param do_create: Ensure that system properties are created if they do not exist yet (optional)
       :type do_create: bool
       :return: The system properties root container, or None if there are no system properties stored in this data yet, and its creation was not requested
-      :rtype: :class:`PropertyGroup`
+      :rtype: :class:`PropertyGroup` | None
 
    .. method:: strip_elem_from_frame(frame)
 
@@ -252,28 +252,28 @@ base class --- :class:`bpy_struct`
       :param frame: Frame, The frame to get the strip element from (in [-1048574, 1048574])
       :type frame: int
       :return: strip element of the current frame
-      :rtype: :class:`StripElement`
+      :rtype: :class:`StripElement` | None
 
    .. method:: swap(other)
 
       Swap the position of this strip with another
 
       :param other: Other, Other strip to swap with (never None)
-      :type other: :class:`Strip` | None
+      :type other: :class:`Strip`
 
    .. method:: move_to_meta(meta_sequence)
 
       Move this strip into a meta Strip
 
       :param meta_sequence: Destination Meta Strip, Meta to move the strip into (never None)
-      :type meta_sequence: :class:`Strip` | None
+      :type meta_sequence: :class:`Strip`
 
    .. method:: parent_meta()
 
       Returns parent meta Strip
 
       :return: Parent meta strip
-      :rtype: :class:`Strip`
+      :rtype: :class:`Strip` | None
 
    .. method:: invalidate_cache(type)
 
@@ -293,7 +293,7 @@ base class --- :class:`bpy_struct`
       :param ignore_connections: Don't propagate split to connected strips (optional)
       :type ignore_connections: bool
       :return: Right side Strip
-      :rtype: :class:`Strip`
+      :rtype: :class:`Strip` | None
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    
@@ -420,6 +420,7 @@ References
    - :class:`StripsTopLevel.remove`
    - :class:`SubtractStrip.input_1`
    - :class:`SubtractStrip.input_2`
+   - :class:`UILayout.template_compositor_strip_inputs`
    - :class:`WipeStrip.input_1`
    - :class:`WipeStrip.input_2`
 

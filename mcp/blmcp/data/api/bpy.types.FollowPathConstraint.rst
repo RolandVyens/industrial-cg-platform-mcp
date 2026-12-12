@@ -12,7 +12,7 @@ base classes --- :class:`bpy_struct`, :class:`Constraint`
 
    .. attribute:: forward_axis
 
-      Axis that points forward along the path (default ``'FORWARD_X'``)
+      Axis that points forward along the path (default ``'FORWARD_Y'``)
 
       :type: Literal['FORWARD_X', 'FORWARD_Y', 'FORWARD_Z', 'TRACK_NEGATIVE_X', 'TRACK_NEGATIVE_Y', 'TRACK_NEGATIVE_Z']
 
@@ -36,7 +36,7 @@ base classes --- :class:`bpy_struct`, :class:`Constraint`
 
    .. attribute:: up_axis
 
-      Axis that points upward (default ``'UP_X'``)
+      Axis that points upward (default ``'UP_Z'``)
 
       :type: Literal['UP_X', 'UP_Y', 'UP_Z']
 

@@ -60,19 +60,19 @@ base classes --- :class:`bpy_struct`, :class:`Constraint`
 
    .. attribute:: use_x
 
-      Copy the target's X location (default False)
+      Copy the target's X location (default True)
 
       :type: bool
 
    .. attribute:: use_y
 
-      Copy the target's Y location (default False)
+      Copy the target's Y location (default True)
 
       :type: bool
 
    .. attribute:: use_z
 
-      Copy the target's Z location (default False)
+      Copy the target's Z location (default True)
 
       :type: bool
 

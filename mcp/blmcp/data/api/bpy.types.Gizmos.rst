@@ -16,7 +16,7 @@ base class --- :class:`bpy_prop_collection`
 
       :param type: Gizmo identifier (never None)
       :type type: str
-      :return: New gizmo
+      :return: New gizmo (never None)
       :rtype: :class:`Gizmo`
 
    .. method:: remove(gizmo)
@@ -24,7 +24,7 @@ base class --- :class:`bpy_prop_collection`
       Delete gizmo
 
       :param gizmo: New gizmo (never None)
-      :type gizmo: :class:`Gizmo` | None
+      :type gizmo: :class:`Gizmo`
 
    .. method:: clear()
 

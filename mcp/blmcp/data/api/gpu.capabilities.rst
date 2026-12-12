@@ -162,6 +162,14 @@ This module provides access to the GPU capabilities.
    :rtype: int
 
 
+.. function:: ray_query_support_get()
+
+   Return whether GPU and the current backend supports Ray Queries (Hardware Raytracing).
+
+   :return: ray_query support available.
+   :rtype: bool
+
+
 .. function:: shader_image_load_store_support_get()
 
    Is image load/store supported.

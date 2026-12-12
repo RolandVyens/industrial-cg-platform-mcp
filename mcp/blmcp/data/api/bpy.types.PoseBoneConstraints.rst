@@ -16,13 +16,15 @@ base class --- :class:`bpy_prop_collection`
 
       :type: :class:`Constraint` | None
 
-   .. method:: new(type)
+   .. method:: new(type, *, name="")
 
       Add a constraint to this object
 
       :param type: Constraint type to add
       :type type: Literal[:ref:`rna_enum_constraint_type_items`]
-      :return: New constraint
+      :param name: Name of the new constraint. If empty, the name of the constraint type is used (optional, never None)
+      :type name: str
+      :return: New constraint (never None)
       :rtype: :class:`Constraint`
 
    .. method:: remove(constraint)
@@ -30,7 +32,7 @@ base class --- :class:`bpy_prop_collection`
       Remove a constraint from this object
 
       :param constraint: Removed constraint (never None)
-      :type constraint: :class:`Constraint` | None
+      :type constraint: :class:`Constraint`
 
    .. method:: move(from_index, to_index)
 
@@ -46,8 +48,8 @@ base class --- :class:`bpy_prop_collection`
       Add a new constraint that is a copy of the given one
 
       :param constraint: Constraint to copy - may belong to a different object (never None)
-      :type constraint: :class:`Constraint` | None
-      :return: New constraint
+      :type constraint: :class:`Constraint`
+      :return: New constraint (never None)
       :rtype: :class:`Constraint`
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)

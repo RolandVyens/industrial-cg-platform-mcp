@@ -29,7 +29,7 @@ base class --- :class:`bpy_prop_collection`
          - ``SYSTEM``
            System -- Read-only repository provided by the system.
       :type source: Literal['USER', 'SYSTEM']
-      :return: Newly added repository
+      :return: Newly added repository (never None)
       :rtype: :class:`UserExtensionRepo`
 
    .. classmethod:: remove(repo)
@@ -37,7 +37,7 @@ base class --- :class:`bpy_prop_collection`
       Remove repos
 
       :param repo: Repository to remove (never None)
-      :type repo: :class:`UserExtensionRepo` | None
+      :type repo: :class:`UserExtensionRepo`
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

@@ -104,6 +104,7 @@ bpy_struct
    bpy.types.BlendImportContextItems.rst
    bpy.types.BlendImportContextLibraries.rst
    bpy.types.BlendImportContextLibrary.rst
+   bpy.types.BlenderProject.rst
    bpy.types.BlenderRNA.rst
    bpy.types.BoidRule.rst
    bpy.types.BoidSettings.rst
@@ -153,6 +154,7 @@ bpy_struct
    bpy.types.ColorRamp.rst
    bpy.types.ColorRampElement.rst
    bpy.types.ColorRampElements.rst
+   bpy.types.CombineListItem.rst
    bpy.types.ConsoleLine.rst
    bpy.types.Constraint.rst
    bpy.types.ConstraintTarget.rst
@@ -364,6 +366,7 @@ bpy_struct
    bpy.types.NodeClosureOutputItems.rst
    bpy.types.NodeCombineBundleItem.rst
    bpy.types.NodeCombineBundleItems.rst
+   bpy.types.NodeCombineListItems.rst
    bpy.types.NodeCompositorFileOutputItem.rst
    bpy.types.NodeCompositorFileOutputItems.rst
    bpy.types.NodeEnumItem.rst
@@ -380,12 +383,15 @@ bpy_struct
    bpy.types.NodeGeometryForeachGeometryElementGenerationItems.rst
    bpy.types.NodeGeometryForeachGeometryElementInputItems.rst
    bpy.types.NodeGeometryForeachGeometryElementMainItems.rst
+   bpy.types.NodeGeometryRasterizePointsItem.rst
+   bpy.types.NodeGeometryRasterizePointsItems.rst
    bpy.types.NodeGeometryRepeatOutputItems.rst
    bpy.types.NodeGeometrySimulationOutputItems.rst
    bpy.types.NodeGeometryViewerItem.rst
    bpy.types.NodeGeometryViewerItems.rst
    bpy.types.NodeIndexSwitchItems.rst
    bpy.types.NodeInputs.rst
+   bpy.types.NodeInternalLink.rst
    bpy.types.NodeInternalSocketTemplate.rst
    bpy.types.NodeLink.rst
    bpy.types.NodeLinks.rst
@@ -405,8 +411,6 @@ bpy_struct
    bpy.types.NodesModifierBakeDataBlocks.rst
    bpy.types.NodesModifierBakes.rst
    bpy.types.NodesModifierDataBlock.rst
-   bpy.types.NodesModifierPanel.rst
-   bpy.types.NodesModifierPanels.rst
    bpy.types.NodesModifierProperties.rst
    bpy.types.NodesModifierPropertiesEmpty.rst
    bpy.types.NodesModifierWarning.rst
@@ -461,6 +465,9 @@ bpy_struct
    bpy.types.PrimitiveFloat.rst
    bpy.types.PrimitiveInt.rst
    bpy.types.PrimitiveString.rst
+   bpy.types.ProjectAssetLibraryCollection.rst
+   bpy.types.ProjectVariable.rst
+   bpy.types.ProjectVariables.rst
    bpy.types.Property.rst
    bpy.types.PropertyGroup.rst
    bpy.types.PropertyGroupItem.rst
@@ -487,6 +494,10 @@ bpy_struct
    bpy.types.RigidBodyObject.rst
    bpy.types.RigidBodyWorld.rst
    bpy.types.SPHFluidSettings.rst
+   bpy.types.SceneCompositorEffect.rst
+   bpy.types.SceneCompositorEffectProperties.rst
+   bpy.types.SceneCompositorEffectPropertiesEmpty.rst
+   bpy.types.SceneCompositorEffects.rst
    bpy.types.SceneDisplay.rst
    bpy.types.SceneEEVEE.rst
    bpy.types.SceneGpencil.rst
@@ -499,6 +510,8 @@ bpy_struct
    bpy.types.SequenceEditor.rst
    bpy.types.SequenceTimelineChannel.rst
    bpy.types.SequencerCacheOverlay.rst
+   bpy.types.SequencerCompositorEffectProperties.rst
+   bpy.types.SequencerCompositorEffectPropertiesEmpty.rst
    bpy.types.SequencerCompositorModifierProperties.rst
    bpy.types.SequencerCompositorModifierPropertiesEmpty.rst
    bpy.types.SequencerPreviewOverlay.rst
@@ -604,8 +617,11 @@ bpy_struct
    bpy.types.UIPieMenu.rst
    bpy.types.UIPopover.rst
    bpy.types.UIPopupMenu.rst
+   bpy.types.USDHook.rst
    bpy.types.UVLoopLayers.rst
    bpy.types.UVProjector.rst
+   bpy.types.UndoStack.rst
+   bpy.types.UndoStep.rst
    bpy.types.UnifiedPaintSettings.rst
    bpy.types.UnitSettings.rst
    bpy.types.UnknownType.rst
@@ -728,7 +744,7 @@ bpy_struct
       :param key: String name of the property.
       :type key: str
       :return: An object used to manage an IDProperty's UI data.
-      :rtype: :class:`bpy.types.IDPropertyUIManager`
+      :rtype: :class:`idprop.types.IDPropertyUIManager` | None
 
 
    .. method:: is_property_hidden(property, /)

@@ -16,7 +16,7 @@ base class --- :class:`bpy_prop_collection`
 
       :param name: New name for the data-block (never None)
       :type name: str
-      :return: New scene data-block
+      :return: New scene data-block (never None)
       :rtype: :class:`Scene`
 
    .. method:: remove(scene, *, do_unlink=True)
@@ -24,7 +24,7 @@ base class --- :class:`bpy_prop_collection`
       Remove a scene from the current blendfile
 
       :param scene: Scene to remove (never None)
-      :type scene: :class:`Scene` | None
+      :type scene: :class:`Scene`
       :param do_unlink: Unlink all usages of this scene before deleting it (optional)
       :type do_unlink: bool
 

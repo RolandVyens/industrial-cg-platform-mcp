@@ -9,7 +9,7 @@ Constraint Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/constraint.py\:26 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/constraint.py#L26>`__
+   :File: `startup\bl_operators\constraint.py\:26 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\constraint.py#L26>`__
 
 .. function:: apply(*, constraint="", owner='OBJECT', report=False)
 
@@ -119,7 +119,7 @@ Constraint Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/constraint.py\:86 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/constraint.py#L86>`__
+   :File: `startup\bl_operators\constraint.py\:86 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\constraint.py#L86>`__
 
 .. function:: followpath_path_animate(*, constraint="", owner='OBJECT', frame_start=1, length=100)
 
@@ -213,7 +213,7 @@ Constraint Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/constraint.py\:61 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/constraint.py#L61>`__
+   :File: `startup\bl_operators\constraint.py\:61 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\constraint.py#L61>`__
 
 .. function:: objectsolver_clear_inverse(*, constraint="", owner='OBJECT')
 
@@ -255,7 +255,7 @@ Constraint Operators
    :type index: int
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/constraint.py\:44 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/constraint.py#L44>`__
+   :File: `startup\bl_operators\constraint.py\:44 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\constraint.py#L44>`__
 
 
 .. function:: stretchto_reset(*, constraint="", owner='OBJECT')

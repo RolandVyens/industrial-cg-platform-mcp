@@ -18,7 +18,7 @@ base class --- :class:`bpy_prop_collection`
       :type name: str
       :param type: Type, The type of light probe to add
       :type type: Literal[:ref:`rna_enum_lightprobes_type_items`]
-      :return: New light probe data-block
+      :return: New light probe data-block (never None)
       :rtype: :class:`LightProbe`
 
    .. method:: remove(lightprobe, *, do_unlink=True, do_id_user=True, do_ui_user=True)
@@ -26,7 +26,7 @@ base class --- :class:`bpy_prop_collection`
       Remove a light probe from the current blendfile
 
       :param lightprobe: Light probe to remove (never None)
-      :type lightprobe: :class:`LightProbe` | None
+      :type lightprobe: :class:`LightProbe`
       :param do_unlink: Unlink all usages of this light probe before deleting it (WARNING: will also delete objects instancing that light probe data) (optional)
       :type do_unlink: bool
       :param do_id_user: Decrement user counter of all data-blocks used by this light probe (optional)

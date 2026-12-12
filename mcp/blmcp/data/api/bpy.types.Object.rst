@@ -518,12 +518,6 @@ base classes --- :class:`bpy_struct`, :class:`ID`
 
       :type: :class:`mathutils.Vector`
 
-   .. data:: selection_sets
-
-      List of groups of bones for easy selection (default None, readonly)
-
-      :type: :class:`bpy_prop_collection`\ [:class:`SelectionSet`]
-
    .. data:: shader_effects
 
       Effects affecting display of object (default None, readonly)
@@ -640,7 +634,7 @@ base classes --- :class:`bpy_struct`, :class:`ID`
 
    .. attribute:: track_axis
 
-      Axis that points in the 'forward' direction (applies to Instance Vertices when Align to Vertex Normal is enabled) (default ``'POS_X'``)
+      Axis that points in the 'forward' direction (applies to Instance Vertices when Align to Vertex Normal is enabled) (default ``'POS_Y'``)
 
       :type: Literal[:ref:`rna_enum_object_axis_items`]
 
@@ -652,7 +646,7 @@ base classes --- :class:`bpy_struct`, :class:`ID`
 
    .. attribute:: up_axis
 
-      Axis that points in the upward direction (applies to Instance Vertices when Align to Vertex Normal is enabled) (default ``'Y'``)
+      Axis that points in the upward direction (applies to Instance Vertices when Align to Vertex Normal is enabled) (default ``'Z'``)
 
       :type: Literal['X', 'Y', 'Z']
 
@@ -754,7 +748,7 @@ base classes --- :class:`bpy_struct`, :class:`ID`
 
    .. attribute:: visible_raycast
 
-      Object visibility to raycast rays. Implicitly false for Blended materials. (default True)
+      Object visibility to raycast rays. Implicitly false for Blended materials in EEVEE. (default True)
 
       :type: bool
 
@@ -815,6 +809,15 @@ base classes --- :class:`bpy_struct`, :class:`ID`
       .. note:: Takes ``O(len(bpy.data.scenes) * len(bpy.data.objects))`` time.
 
       (readonly)
+
+   .. method:: convert_rotation_mode(rotation_mode, *, bake=False)
+
+      Changes the rotation mode and converts all animation to match that new mode
+
+      :param rotation_mode: Rotation Mode, The rotation mode to change to
+      :type rotation_mode: Literal[:ref:`rna_enum_object_rotation_mode_items`]
+      :param bake: Bake, Insert a key on every frame to ensure interpolation is preserved (optional)
+      :type bake: bool
 
    .. method:: select_get(*, view_layer=None)
 
@@ -886,7 +889,7 @@ base classes --- :class:`bpy_struct`, :class:`ID`
       Get the local view state for this object
 
       :param viewport: Viewport in local view (never None)
-      :type viewport: :class:`SpaceView3D` | None
+      :type viewport: :class:`SpaceView3D`
       :return: Object local view state
       :rtype: bool
 
@@ -895,7 +898,7 @@ base classes --- :class:`bpy_struct`, :class:`ID`
       Set the local view state for this object
 
       :param viewport: Viewport in local view (never None)
-      :type viewport: :class:`SpaceView3D` | None
+      :type viewport: :class:`SpaceView3D`
       :param state: Local view state to define
       :type state: bool
 
@@ -904,7 +907,7 @@ base classes --- :class:`bpy_struct`, :class:`ID`
       Check for local view and local collections for this viewport and object
 
       :param viewport: Viewport in local collections (never None)
-      :type viewport: :class:`SpaceView3D` | None
+      :type viewport: :class:`SpaceView3D`
       :return: Object viewport visibility
       :rtype: bool
 
@@ -1018,7 +1021,7 @@ base classes --- :class:`bpy_struct`, :class:`ID`
       :param depsgraph: Dependency Graph, Evaluated dependency graph which is required when preserve_all_data_layers is true (optional)
       :type depsgraph: :class:`Depsgraph` | None
       :return: Mesh created from object
-      :rtype: :class:`Mesh`
+      :rtype: :class:`Mesh` | None
 
    .. method:: to_mesh_clear()
 
@@ -1033,7 +1036,7 @@ base classes --- :class:`bpy_struct`, :class:`ID`
       :type depsgraph: :class:`Depsgraph` | None
       :param apply_modifiers: Apply the deform modifiers on the control points of the curve. This is only supported for curve objects. (optional)
       :type apply_modifiers: bool
-      :return: Curve created from object
+      :return: Curve created from object (never None)
       :rtype: :class:`Curve`
 
    .. method:: to_curve_clear()
@@ -1045,8 +1048,8 @@ base classes --- :class:`bpy_struct`, :class:`ID`
 
       Find armature influencing this object as a parent or via a modifier
 
-      :return: Armature object influencing this object or nullptr
-      :rtype: :class:`Object`
+      :return: Armature object influencing this object or None
+      :rtype: :class:`Object` | None
 
    .. method:: shape_key_add(*, name="Key", from_mix=True)
 
@@ -1056,7 +1059,7 @@ base classes --- :class:`bpy_struct`, :class:`ID`
       :type name: str
       :param from_mix: Create new shape from existing mix of shapes (optional)
       :type from_mix: bool
-      :return: New shape key-block
+      :return: New shape key-block (never None)
       :rtype: :class:`ShapeKey`
 
    .. method:: shape_key_remove(key)
@@ -1064,7 +1067,7 @@ base classes --- :class:`bpy_struct`, :class:`ID`
       Remove a Shape Key from this object
 
       :param key: Key-block to be removed (never None)
-      :type key: :class:`ShapeKey` | None
+      :type key: :class:`ShapeKey`
 
    .. method:: shape_key_clear()
 
@@ -1127,7 +1130,7 @@ base classes --- :class:`bpy_struct`, :class:`ID`
       Determine if this object is modified from the base mesh data
 
       :param scene: Scene in which to check the object (never None)
-      :type scene: :class:`Scene` | None
+      :type scene: :class:`Scene`
       :param settings: Modifier settings to apply
 
          - ``PREVIEW``
@@ -1143,7 +1146,7 @@ base classes --- :class:`bpy_struct`, :class:`ID`
       Determine if this object is modified by a deformation from the base mesh data
 
       :param scene: Scene in which to check the object (never None)
-      :type scene: :class:`Scene` | None
+      :type scene: :class:`Scene`
       :param settings: Modifier settings to apply
 
          - ``PREVIEW``
@@ -1153,24 +1156,6 @@ base classes --- :class:`bpy_struct`, :class:`ID`
       :type settings: Literal['PREVIEW', 'RENDER']
       :return: Whether the object is deform-modified
       :rtype: bool
-
-   .. method:: dm_info(type, *, depsgraph=None)
-
-      Returns a string for original/evaluated mesh data (debug builds only, using context's or provided depsgraph to get evaluated mesh if needed)
-
-      :param type: Modifier settings to apply
-
-         - ``SOURCE``
-           Source -- Source mesh.
-         - ``DEFORM``
-           Deform -- Objects deform mesh.
-         - ``FINAL``
-           Final -- Objects final mesh.
-      :type type: Literal['SOURCE', 'DEFORM', 'FINAL']
-      :param depsgraph: Depsgraph to use to get evaluated data, when called from original object (only needed if current Context's depsgraph is not suitable) (optional)
-      :type depsgraph: :class:`Depsgraph` | None
-      :return: Requested information (never None)
-      :rtype: str
 
    .. method:: update_from_editmode()
 
@@ -1223,6 +1208,7 @@ Inherited Properties
    - :class:`ID.name_full`
    - :class:`ID.id_type`
    - :class:`ID.session_uid`
+   - :class:`ID.deep_hash`
    - :class:`ID.is_evaluated`
    - :class:`ID.original`
    - :class:`ID.users`
@@ -1347,6 +1333,7 @@ References
    - :class:`Curve.taper_object`
    - :class:`CurveModifier.object`
    - :class:`Curves.surface`
+   - :class:`CyclesRenderSettings.dicing_camera`
    - :class:`DampedTrackConstraint.target`
    - :class:`DataTransferModifier.object`
    - :class:`Depsgraph.objects`

@@ -12,7 +12,7 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`
 
    .. attribute:: data_type
 
-      (default ``'FLOAT'``)
+      (default ``'RGBA'``)
 
       :type: Literal[:ref:`rna_enum_node_socket_data_type_items`]
 
@@ -36,7 +36,7 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`
       :param index: Index, (in [0, inf])
       :type index: int
       :return: result
-      :rtype: :class:`NodeInternalSocketTemplate`
+      :rtype: :class:`NodeInternalSocketTemplate` | None
 
    .. classmethod:: output_template(index)
 
@@ -45,7 +45,7 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`
       :param index: Index, (in [0, inf])
       :type index: int
       :return: result
-      :rtype: :class:`NodeInternalSocketTemplate`
+      :rtype: :class:`NodeInternalSocketTemplate` | None
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

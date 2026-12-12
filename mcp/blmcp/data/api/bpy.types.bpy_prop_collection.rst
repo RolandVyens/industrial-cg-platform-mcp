@@ -31,7 +31,7 @@ base classes --- :class:`bpy_prop`
       :type attr: str
       :param seq: Writable sequence or buffer receiving flattened values.
          For array attributes, the length must be ``len(collection) * array_length``.
-      :type seq: MutableSequence[bool | int | float] | buffer
+      :type seq: MutableSequence[bool | int | float] | Buffer
 
 
       Only works for 'basic type' properties (bool, int and float)!
@@ -52,7 +52,7 @@ base classes --- :class:`bpy_prop`
       :type attr: str
       :param seq: Sequence or buffer containing flattened values.
          For array attributes, the length must be ``len(collection) * array_length``.
-      :type seq: Sequence[bool | int | float] | buffer
+      :type seq: Sequence[bool | int | float] | Buffer
 
 
       Only works for 'basic type' properties (bool, int and float)!
@@ -68,7 +68,10 @@ base classes --- :class:`bpy_prop`
       (matches Python's dictionary function of the same name).
    
       :param key: The identifier for the collection member.
-      :type key: str
+   
+         For ``bpy.data`` collections a ``(name, library)`` tuple can also be used.
+         *library* is the library filepath or ``None`` for data in the current file.
+      :type key: str | tuple[str, str | None]
       :param default: Optional argument for the value to return if
          *key* is not found.
       :type default: Any

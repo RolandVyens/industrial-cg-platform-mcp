@@ -315,7 +315,7 @@ base class --- :class:`bpy_struct`
 
    .. data:: selected_files
 
-      :type: Sequence[:class:`FileSelectEntry`]
+      :type: list[:class:`FileSelectEntry`]
 
    .. data:: asset_library_reference
 
@@ -328,7 +328,7 @@ base class --- :class:`bpy_struct`
 
    .. data:: selected_assets
 
-      :type: Sequence[:class:`AssetRepresentation`]
+      :type: list[:class:`AssetRepresentation`]
 
    .. data:: id
 
@@ -336,7 +336,7 @@ base class --- :class:`bpy_struct`
 
    .. data:: selected_ids
 
-      :type: Sequence[:class:`ID`]
+      :type: list[:class:`ID`]
 
 
    .. rubric:: Image Context
@@ -355,7 +355,7 @@ base class --- :class:`bpy_struct`
 
    .. data:: selected_nodes
 
-      :type: Sequence[:class:`Node`]
+      :type: list[:class:`Node`]
 
    .. data:: active_node
 
@@ -391,59 +391,59 @@ base class --- :class:`bpy_struct`
 
    .. data:: visible_objects
 
-      :type: Sequence[:class:`Object`]
+      :type: list[:class:`Object`]
 
    .. data:: selectable_objects
 
-      :type: Sequence[:class:`Object`]
+      :type: list[:class:`Object`]
 
    .. data:: selected_objects
 
-      :type: Sequence[:class:`Object`]
+      :type: list[:class:`Object`]
 
    .. data:: editable_objects
 
-      :type: Sequence[:class:`Object`]
+      :type: list[:class:`Object`]
 
    .. data:: selected_editable_objects
 
-      :type: Sequence[:class:`Object`]
+      :type: list[:class:`Object`]
 
    .. data:: objects_in_mode
 
-      :type: Sequence[:class:`Object`]
+      :type: list[:class:`Object`]
 
    .. data:: objects_in_mode_unique_data
 
-      :type: Sequence[:class:`Object`]
+      :type: list[:class:`Object`]
 
    .. data:: visible_bones
 
-      :type: Sequence[:class:`EditBone`]
+      :type: list[:class:`EditBone`]
 
    .. data:: editable_bones
 
-      :type: Sequence[:class:`EditBone`]
+      :type: list[:class:`EditBone`]
 
    .. data:: selected_bones
 
-      :type: Sequence[:class:`EditBone`]
+      :type: list[:class:`EditBone`]
 
    .. data:: selected_editable_bones
 
-      :type: Sequence[:class:`EditBone`]
+      :type: list[:class:`EditBone`]
 
    .. data:: visible_pose_bones
 
-      :type: Sequence[:class:`PoseBone`]
+      :type: list[:class:`PoseBone`]
 
    .. data:: selected_pose_bones
 
-      :type: Sequence[:class:`PoseBone`]
+      :type: list[:class:`PoseBone`]
 
    .. data:: selected_pose_bones_from_active_object
 
-      :type: Sequence[:class:`PoseBone`]
+      :type: list[:class:`PoseBone`]
 
    .. data:: active_bone
 
@@ -500,11 +500,11 @@ base class --- :class:`bpy_struct`
 
    .. data:: selected_nla_strips
 
-      :type: Sequence[:class:`NlaStrip`]
+      :type: list[:class:`NlaStrip`]
 
    .. data:: selected_movieclip_tracks
 
-      :type: Sequence[:class:`MovieTrackingTrack`]
+      :type: list[:class:`MovieTrackingTrack`]
 
    .. data:: annotation_data
 
@@ -533,27 +533,27 @@ base class --- :class:`bpy_struct`
 
    .. data:: selected_visible_actions
 
-      :type: Sequence[:class:`Action`]
+      :type: list[:class:`Action`]
 
    .. data:: selected_editable_actions
 
-      :type: Sequence[:class:`Action`]
+      :type: list[:class:`Action`]
 
    .. data:: visible_fcurves
 
-      :type: Sequence[:class:`FCurve`]
+      :type: list[:class:`FCurve`]
 
    .. data:: editable_fcurves
 
-      :type: Sequence[:class:`FCurve`]
+      :type: list[:class:`FCurve`]
 
    .. data:: selected_visible_fcurves
 
-      :type: Sequence[:class:`FCurve`]
+      :type: list[:class:`FCurve`]
 
    .. data:: selected_editable_fcurves
 
-      :type: Sequence[:class:`FCurve`]
+      :type: list[:class:`FCurve`]
 
    .. data:: active_editable_fcurve
 
@@ -561,7 +561,7 @@ base class --- :class:`bpy_struct`
 
    .. data:: selected_editable_keyframes
 
-      :type: Sequence[:class:`Keyframe`]
+      :type: list[:class:`Keyframe`]
 
    .. data:: ui_list
 
@@ -594,19 +594,27 @@ base class --- :class:`bpy_struct`
 
    .. data:: strips
 
-      :type: Sequence[:class:`Strip`]
+      :type: list[:class:`Strip`]
 
    .. data:: selected_strips
 
-      :type: Sequence[:class:`Strip`]
+      :type: list[:class:`Strip`]
 
    .. data:: selected_editable_strips
 
-      :type: Sequence[:class:`Strip`]
+      :type: list[:class:`Strip`]
 
    .. data:: sequencer_scene
 
       :type: :class:`Scene`
+
+   .. data:: markers
+
+      :type: list[:class:`TimelineMarker`]
+
+   .. data:: selected_markers
+
+      :type: list[:class:`TimelineMarker`]
 
 
    .. rubric:: Sequencer Context
@@ -639,7 +647,7 @@ base class --- :class:`bpy_struct`
    .. data:: selected_ids
       :noindex:
 
-      :type: Sequence[:class:`ID`]
+      :type: list[:class:`ID`]
 
 
    .. rubric:: Methods
@@ -648,7 +656,7 @@ base class --- :class:`bpy_struct`
 
       Get the dependency graph for the current scene and view layer, to access to data-blocks with animation and modifiers applied. If any data-blocks have been edited, the dependency graph will be updated. This invalidates all references to evaluated data-blocks from the dependency graph.
 
-      :return: Evaluated dependency graph
+      :return: Evaluated dependency graph (never None)
       :rtype: :class:`Depsgraph`
 
    .. method:: copy()
@@ -932,6 +940,8 @@ References
    - :class:`Panel.poll`
    - :class:`RenderEngine.draw`
    - :class:`RenderEngine.view_draw`
+   - :class:`RenderEngine.view_pause`
+   - :class:`RenderEngine.view_resume`
    - :class:`RenderEngine.view_update`
    - :class:`UIList.draw_filter`
    - :class:`UIList.draw_item`

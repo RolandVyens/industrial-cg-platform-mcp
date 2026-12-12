@@ -22,7 +22,7 @@ base class --- :class:`bpy_prop_collection`
 
       :param type: Type for the new metaball element (optional)
       :type type: Literal[:ref:`rna_enum_metaelem_type_items`]
-      :return: The newly created metaball element
+      :return: The newly created metaball element (never None)
       :rtype: :class:`MetaElement`
 
    .. method:: remove(element)
@@ -30,7 +30,7 @@ base class --- :class:`bpy_prop_collection`
       Remove an element from the metaball
 
       :param element: The element to remove (never None)
-      :type element: :class:`MetaElement` | None
+      :type element: :class:`MetaElement`
 
    .. method:: clear()
 

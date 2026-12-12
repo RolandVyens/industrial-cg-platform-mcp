@@ -18,7 +18,7 @@ base class --- :class:`bpy_prop_collection`
       :type name: str
       :param frame: The frame for the new marker (in [-1048574, 1048574], optional)
       :type frame: int
-      :return: Newly created timeline marker
+      :return: Newly created timeline marker (never None)
       :rtype: :class:`TimelineMarker`
 
    .. method:: remove(marker)
@@ -26,7 +26,7 @@ base class --- :class:`bpy_prop_collection`
       Remove a timeline marker
 
       :param marker: Timeline marker to remove (never None)
-      :type marker: :class:`TimelineMarker` | None
+      :type marker: :class:`TimelineMarker`
 
    .. method:: clear()
 

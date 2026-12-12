@@ -19,7 +19,7 @@ base class --- :class:`bpy_prop_collection`
       :param exact: Exact, Get marker at exact frame number rather than get estimated marker (optional)
       :type exact: bool
       :return: Marker for specified frame
-      :rtype: :class:`MovieTrackingMarker`
+      :rtype: :class:`MovieTrackingMarker` | None
 
    .. method:: insert_frame(frame, *, co=(0.0, 0.0))
 
@@ -29,7 +29,7 @@ base class --- :class:`bpy_prop_collection`
       :type frame: int
       :param co: Coordinate, Place new marker at the given frame using specified in normalized space coordinates (array of 2 items, in [-1, 1], optional)
       :type co: :class:`mathutils.Vector` | Sequence[float]
-      :return: Newly created marker
+      :return: Newly created marker (never None)
       :rtype: :class:`MovieTrackingMarker`
 
    .. method:: delete_frame(frame)

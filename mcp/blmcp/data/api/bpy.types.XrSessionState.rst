@@ -75,7 +75,7 @@ base class --- :class:`bpy_struct`
       Query if the VR session is currently running
 
       :param context: (never None)
-      :type context: :class:`Context` | None
+      :type context: :class:`Context`
       :return: Result
       :rtype: bool
 
@@ -84,16 +84,16 @@ base class --- :class:`bpy_struct`
       Force resetting of position and rotation deltas
 
       :param context: (never None)
-      :type context: :class:`Context` | None
+      :type context: :class:`Context`
 
    .. classmethod:: action_set_create(context, actionmap)
 
       Create a VR action set
 
       :param context: (never None)
-      :type context: :class:`Context` | None
+      :type context: :class:`Context`
       :param actionmap: (never None)
-      :type actionmap: :class:`XrActionMap` | None
+      :type actionmap: :class:`XrActionMap`
       :return: Result
       :rtype: bool
 
@@ -102,11 +102,11 @@ base class --- :class:`bpy_struct`
       Create a VR action
 
       :param context: (never None)
-      :type context: :class:`Context` | None
+      :type context: :class:`Context`
       :param actionmap: (never None)
-      :type actionmap: :class:`XrActionMap` | None
+      :type actionmap: :class:`XrActionMap`
       :param actionmap_item: (never None)
-      :type actionmap_item: :class:`XrActionMapItem` | None
+      :type actionmap_item: :class:`XrActionMapItem`
       :return: Result
       :rtype: bool
 
@@ -115,13 +115,13 @@ base class --- :class:`bpy_struct`
       Create a VR action binding
 
       :param context: (never None)
-      :type context: :class:`Context` | None
+      :type context: :class:`Context`
       :param actionmap: (never None)
-      :type actionmap: :class:`XrActionMap` | None
+      :type actionmap: :class:`XrActionMap`
       :param actionmap_item: (never None)
-      :type actionmap_item: :class:`XrActionMapItem` | None
+      :type actionmap_item: :class:`XrActionMapItem`
       :param actionmap_binding: (never None)
-      :type actionmap_binding: :class:`XrActionMapBinding` | None
+      :type actionmap_binding: :class:`XrActionMapBinding`
       :return: Result
       :rtype: bool
 
@@ -130,7 +130,7 @@ base class --- :class:`bpy_struct`
       Set the active VR action set
 
       :param context: (never None)
-      :type context: :class:`Context` | None
+      :type context: :class:`Context`
       :param action_set: Action Set, Action set name (never None)
       :type action_set: str
       :return: Result
@@ -141,7 +141,7 @@ base class --- :class:`bpy_struct`
       Set the actions that determine the VR controller poses
 
       :param context: (never None)
-      :type context: :class:`Context` | None
+      :type context: :class:`Context`
       :param action_set: Action Set, Action set name (never None)
       :type action_set: str
       :param grip_action: Grip Action, Name of the action representing the controller grips (never None)
@@ -156,7 +156,7 @@ base class --- :class:`bpy_struct`
       Get the current state of a VR action
 
       :param context: (never None)
-      :type context: :class:`Context` | None
+      :type context: :class:`Context`
       :param action_set_name: Action Set, Action set name (never None)
       :type action_set_name: str
       :param action_name: Action, Action name (never None)
@@ -171,7 +171,7 @@ base class --- :class:`bpy_struct`
       Apply a VR haptic action
 
       :param context: (never None)
-      :type context: :class:`Context` | None
+      :type context: :class:`Context`
       :param action_set_name: Action Set, Action set name (never None)
       :type action_set_name: str
       :param action_name: Action, Action name (never None)
@@ -192,7 +192,7 @@ base class --- :class:`bpy_struct`
       Stop a VR haptic action
 
       :param context: (never None)
-      :type context: :class:`Context` | None
+      :type context: :class:`Context`
       :param action_set_name: Action Set, Action set name (never None)
       :type action_set_name: str
       :param action_name: Action, Action name (never None)
@@ -205,7 +205,7 @@ base class --- :class:`bpy_struct`
       Get the last known controller grip location in world space
 
       :param context: (never None)
-      :type context: :class:`Context` | None
+      :type context: :class:`Context`
       :param index: Index, Controller index (in [0, 255])
       :type index: int
       :return: Location, Controller grip location (array of 3 items, in [-inf, inf], never None)
@@ -216,7 +216,7 @@ base class --- :class:`bpy_struct`
       Get the last known controller grip rotation (quaternion) in world space
 
       :param context: (never None)
-      :type context: :class:`Context` | None
+      :type context: :class:`Context`
       :param index: Index, Controller index (in [0, 255])
       :type index: int
       :return: Rotation, Controller grip quaternion rotation (array of 4 items, in [-inf, inf], never None)
@@ -227,7 +227,7 @@ base class --- :class:`bpy_struct`
       Get the last known controller aim location in world space
 
       :param context: (never None)
-      :type context: :class:`Context` | None
+      :type context: :class:`Context`
       :param index: Index, Controller index (in [0, 255])
       :type index: int
       :return: Location, Controller aim location (array of 3 items, in [-inf, inf], never None)
@@ -238,7 +238,7 @@ base class --- :class:`bpy_struct`
       Get the last known controller aim rotation (quaternion) in world space
 
       :param context: (never None)
-      :type context: :class:`Context` | None
+      :type context: :class:`Context`
       :param index: Index, Controller index (in [0, 255])
       :type index: int
       :return: Rotation, Controller aim quaternion rotation (array of 4 items, in [-inf, inf], never None)

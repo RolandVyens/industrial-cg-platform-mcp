@@ -16,7 +16,7 @@ base class --- :class:`bpy_prop_collection`
 
       :param name: New name for the view layer (not unique) (never None)
       :type name: str
-      :return: Newly created view layer
+      :return: Newly created view layer (never None)
       :rtype: :class:`ViewLayer`
 
    .. method:: remove(layer)
@@ -24,7 +24,7 @@ base class --- :class:`bpy_prop_collection`
       Remove a view layer
 
       :param layer: View layer to remove (never None)
-      :type layer: :class:`ViewLayer` | None
+      :type layer: :class:`ViewLayer`
 
    .. method:: move(from_index, to_index)
 

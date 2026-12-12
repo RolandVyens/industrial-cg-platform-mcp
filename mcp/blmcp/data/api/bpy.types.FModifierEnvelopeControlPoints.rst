@@ -16,7 +16,7 @@ base class --- :class:`bpy_prop_collection`
 
       :param frame: Frame to add this control-point (in [-inf, inf])
       :type frame: float
-      :return: Newly created control-point
+      :return: Newly created control-point (never None)
       :rtype: :class:`FModifierEnvelopeControlPoint`
 
    .. method:: remove(point)
@@ -24,7 +24,7 @@ base class --- :class:`bpy_prop_collection`
       Remove a control-point from an FModifierEnvelope
 
       :param point: Control-point to remove (never None)
-      :type point: :class:`FModifierEnvelopeControlPoint` | None
+      :type point: :class:`FModifierEnvelopeControlPoint`
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

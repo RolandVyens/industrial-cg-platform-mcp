@@ -24,7 +24,7 @@ base class --- :class:`bpy_prop_collection`
       :type name: str
       :param type: Modifier type to add
       :type type: Literal[:ref:`rna_enum_strip_modifier_type_items`]
-      :return: Newly created modifier
+      :return: Newly created modifier (never None)
       :rtype: :class:`StripModifier`
 
    .. method:: remove(modifier)
@@ -32,7 +32,7 @@ base class --- :class:`bpy_prop_collection`
       Remove an existing modifier from the strip
 
       :param modifier: Modifier to remove (never None)
-      :type modifier: :class:`StripModifier` | None
+      :type modifier: :class:`StripModifier`
 
    .. method:: clear()
 

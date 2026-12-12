@@ -124,6 +124,18 @@ base class --- :class:`bpy_struct`
 
       :type: bool
 
+   .. attribute:: use_project_auto_save
+
+      Save projects automatically on exit and when saving or switching blend files (default True)
+
+      :type: bool
+
+   .. attribute:: use_project_remember
+
+      On startup, automatically re-open the project that was last open when Blender was closed (default False)
+
+      :type: bool
+
    .. attribute:: use_recent_searches
 
       Sort the recently searched items at the top (default True)

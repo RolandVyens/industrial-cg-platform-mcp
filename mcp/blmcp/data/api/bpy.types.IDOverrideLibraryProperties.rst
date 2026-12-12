@@ -16,7 +16,7 @@ base class --- :class:`bpy_prop_collection`
 
       :param rna_path: RNA Path, RNA-Path of the property to add (never None)
       :type rna_path: str
-      :return: New Property, Newly created override property or existing one
+      :return: New Property, Newly created override property or existing one (never None)
       :rtype: :class:`IDOverrideLibraryProperty`
 
    .. method:: remove(property)

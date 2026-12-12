@@ -3,6 +3,12 @@ Render Operators
 
 .. module:: bpy.ops.render
 
+.. function:: clear_texture_cache()
+
+   Delete Cycles texture cache files from disk
+
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 .. function:: color_management_white_balance_preset_add(*, name="", remove_name=False, remove_active=False)
 
    Add or remove a white balance preset
@@ -15,7 +21,67 @@ Render Operators
    :type remove_active: bool
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/presets.py\:119 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/presets.py#L119>`__
+   :File: `startup\bl_operators\presets.py\:119 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\presets.py#L119>`__
+
+
+.. function:: cycles_integrator_preset_add(*, name="", remove_name=False, remove_active=False)
+
+   Add an Integrator Preset
+
+   :param name: Name, Name of the preset, used to make the path name (optional, never None)
+   :type name: str
+   :param remove_name: remove_name, (optional)
+   :type remove_name: bool
+   :param remove_active: remove_active, (optional)
+   :type remove_active: bool
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+   :File: `startup\bl_operators\presets.py\:119 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\presets.py#L119>`__
+
+
+.. function:: cycles_performance_preset_add(*, name="", remove_name=False, remove_active=False)
+
+   Add an Performance Preset
+
+   :param name: Name, Name of the preset, used to make the path name (optional, never None)
+   :type name: str
+   :param remove_name: remove_name, (optional)
+   :type remove_name: bool
+   :param remove_active: remove_active, (optional)
+   :type remove_active: bool
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+   :File: `startup\bl_operators\presets.py\:119 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\presets.py#L119>`__
+
+
+.. function:: cycles_sampling_preset_add(*, name="", remove_name=False, remove_active=False)
+
+   Add a Sampling Preset
+
+   :param name: Name, Name of the preset, used to make the path name (optional, never None)
+   :type name: str
+   :param remove_name: remove_name, (optional)
+   :type remove_name: bool
+   :param remove_active: remove_active, (optional)
+   :type remove_active: bool
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+   :File: `startup\bl_operators\presets.py\:119 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\presets.py#L119>`__
+
+
+.. function:: cycles_viewport_sampling_preset_add(*, name="", remove_name=False, remove_active=False)
+
+   Add a Viewport Sampling Preset
+
+   :param name: Name, Name of the preset, used to make the path name (optional, never None)
+   :type name: str
+   :param remove_name: remove_name, (optional)
+   :type remove_name: bool
+   :param remove_active: remove_active, (optional)
+   :type remove_active: bool
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+   :File: `startup\bl_operators\presets.py\:119 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\presets.py#L119>`__
 
 
 .. function:: eevee_raytracing_preset_add(*, name="", remove_name=False, remove_active=False)
@@ -30,8 +96,17 @@ Render Operators
    :type remove_active: bool
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/presets.py\:119 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/presets.py#L119>`__
+   :File: `startup\bl_operators\presets.py\:119 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\presets.py#L119>`__
 
+
+.. function:: generate_texture_cache(*, generate_sequences=True)
+
+   Generate Cycles texture cache files for all images used in shader nodes
+
+   :param generate_sequences: Image Sequences, Generate texture cache files for all frames of image sequences (optional)
+   :type generate_sequences: bool
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
 .. function:: opengl(*, animation=False, render_keyed_only=False, sequencer=False, write_still=False, view_context=True)
 
@@ -56,7 +131,7 @@ Render Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/screen_play_rendered_anim.py\:137 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/screen_play_rendered_anim.py#L137>`__
+   :File: `startup\bl_operators\screen_play_rendered_anim.py\:137 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\screen_play_rendered_anim.py#L137>`__
 
 .. function:: preset_add(*, name="", remove_name=False, remove_active=False)
 
@@ -70,7 +145,7 @@ Render Operators
    :type remove_active: bool
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/presets.py\:119 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/presets.py#L119>`__
+   :File: `startup\bl_operators\presets.py\:119 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\presets.py#L119>`__
 
 
 .. function:: render(*, animation=False, write_still=False, use_viewport=False, use_sequencer_scene=False, layer="", scene="", frame_start=0, frame_end=0)
@@ -111,7 +186,7 @@ Render Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/render.py\:14 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/render.py#L14>`__
+   :File: `startup\bl_operators\render.py\:14 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\render.py#L14>`__
 
 .. function:: view_cancel()
 

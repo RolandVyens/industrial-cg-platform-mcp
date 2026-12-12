@@ -27,18 +27,18 @@ base classes --- :class:`bpy_struct`, :class:`NodeTreeInterfaceItem`, :class:`No
       Draw interface socket settings
 
       :param context: (never None)
-      :type context: :class:`Context` | None
+      :type context: :class:`Context`
       :param layout: Layout, Layout in the UI (never None)
-      :type layout: :class:`UILayout` | None
+      :type layout: :class:`UILayout`
 
    .. method:: init_socket(node, socket, data_path)
 
       Initialize a node socket instance
 
       :param node: Node, Node of the socket to initialize (never None)
-      :type node: :class:`Node` | None
+      :type node: :class:`Node`
       :param socket: Socket, Socket to initialize (never None)
-      :type socket: :class:`NodeSocket` | None
+      :type socket: :class:`NodeSocket`
       :param data_path: Data Path, Path to specialized socket data (never None)
       :type data_path: str
 
@@ -47,9 +47,9 @@ base classes --- :class:`bpy_struct`, :class:`NodeTreeInterfaceItem`, :class:`No
       Setup template parameters from an existing socket
 
       :param node: Node, Node of the original socket (never None)
-      :type node: :class:`Node` | None
+      :type node: :class:`Node`
       :param socket: Socket, Original socket (never None)
-      :type socket: :class:`NodeSocket` | None
+      :type socket: :class:`NodeSocket`
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

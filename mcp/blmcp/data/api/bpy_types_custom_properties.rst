@@ -24,6 +24,10 @@ For examples on using custom properties see the quick-start section on
 - :class:`bpy.types.OperatorProperties`
 - :class:`bpy.types.PoseBone`
 - :class:`bpy.types.PropertyGroup`
+- :class:`bpy.types.SceneCompositorEffectProperties`
+- :class:`bpy.types.SceneCompositorEffectPropertiesEmpty`
+- :class:`bpy.types.SequencerCompositorEffectProperties`
+- :class:`bpy.types.SequencerCompositorEffectPropertiesEmpty`
 - :class:`bpy.types.SequencerCompositorModifierProperties`
 - :class:`bpy.types.SequencerCompositorModifierPropertiesEmpty`
 - :class:`bpy.types.Strip`

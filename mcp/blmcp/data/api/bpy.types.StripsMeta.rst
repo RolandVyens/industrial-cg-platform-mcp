@@ -17,12 +17,12 @@ base class --- :class:`bpy_prop_collection`
       :param name: Name for the new strip (never None)
       :type name: str
       :param clip: Movie clip to add (never None)
-      :type clip: :class:`MovieClip` | None
+      :type clip: :class:`MovieClip`
       :param channel: Channel, The channel for the new strip (in [1, 128])
       :type channel: int
       :param frame_start: The start frame for the new strip (in [-1048574, 1048574])
       :type frame_start: int
-      :return: New Strip
+      :return: New Strip (never None)
       :rtype: :class:`Strip`
 
    .. method:: new_mask(name, mask, channel, frame_start)
@@ -32,12 +32,12 @@ base class --- :class:`bpy_prop_collection`
       :param name: Name for the new strip (never None)
       :type name: str
       :param mask: Mask to add (never None)
-      :type mask: :class:`Mask` | None
+      :type mask: :class:`Mask`
       :param channel: Channel, The channel for the new strip (in [1, 128])
       :type channel: int
       :param frame_start: The start frame for the new strip (in [-1048574, 1048574])
       :type frame_start: int
-      :return: New Strip
+      :return: New Strip (never None)
       :rtype: :class:`Strip`
 
    .. method:: new_scene(name, scene, channel, frame_start)
@@ -47,12 +47,12 @@ base class --- :class:`bpy_prop_collection`
       :param name: Name for the new strip (never None)
       :type name: str
       :param scene: Scene to add (never None)
-      :type scene: :class:`Scene` | None
+      :type scene: :class:`Scene`
       :param channel: Channel, The channel for the new strip (in [1, 128])
       :type channel: int
       :param frame_start: The start frame for the new strip (in [-1048574, 1048574])
       :type frame_start: int
-      :return: New Strip
+      :return: New Strip (never None)
       :rtype: :class:`Strip`
 
    .. method:: new_image(name, filepath, channel, frame_start, *, fit_method='ORIGINAL')
@@ -69,7 +69,7 @@ base class --- :class:`bpy_prop_collection`
       :type frame_start: int
       :param fit_method: Image Fit Method, Mode for fitting the image to the canvas (optional)
       :type fit_method: Literal[:ref:`rna_enum_strip_scale_method_items`]
-      :return: New Strip
+      :return: New Strip (never None)
       :rtype: :class:`Strip`
 
    .. method:: new_movie(name, filepath, channel, frame_start, *, fit_method='ORIGINAL', stream=0)
@@ -88,7 +88,7 @@ base class --- :class:`bpy_prop_collection`
       :type fit_method: Literal[:ref:`rna_enum_strip_scale_method_items`]
       :param stream: Stream, Stream index for multi-stream files (in [0, 32767], optional)
       :type stream: int
-      :return: New Strip
+      :return: New Strip (never None)
       :rtype: :class:`Strip`
 
    .. method:: new_sound(name, filepath, channel, frame_start, *, stream=0)
@@ -105,7 +105,7 @@ base class --- :class:`bpy_prop_collection`
       :type frame_start: int
       :param stream: Stream, Stream index for multi-stream files (in [0, 32767], optional)
       :type stream: int
-      :return: New Strip
+      :return: New Strip (never None)
       :rtype: :class:`Strip`
 
    .. method:: new_meta(name, channel, frame_start)
@@ -118,7 +118,7 @@ base class --- :class:`bpy_prop_collection`
       :type channel: int
       :param frame_start: The start frame for the new strip (in [-1048574, 1048574])
       :type frame_start: int
-      :return: New Strip
+      :return: New Strip (never None)
       :rtype: :class:`Strip`
 
    .. method:: new_effect(name, type, channel, frame_start, *, length=0, input1=None, input2=None)
@@ -174,7 +174,7 @@ base class --- :class:`bpy_prop_collection`
       :type input1: :class:`Strip` | None
       :param input2: Second input strip for effect (optional)
       :type input2: :class:`Strip` | None
-      :return: New Strip
+      :return: New Strip (never None)
       :rtype: :class:`Strip`
 
    .. method:: remove(sequence)
@@ -182,7 +182,7 @@ base class --- :class:`bpy_prop_collection`
       Remove a Strip
 
       :param sequence: Strip to remove (never None)
-      :type sequence: :class:`Strip` | None
+      :type sequence: :class:`Strip`
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

@@ -18,7 +18,7 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`, :cla
 
    .. attribute:: blur_max
 
-      Blur limit, maximum CoC radius (in [0, 10000], default 0.0)
+      Blur limit, maximum CoC radius (in [0, 10000], default 16.0)
 
       :type: float
 
@@ -45,7 +45,7 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`, :cla
 
    .. attribute:: f_stop
 
-      Amount of focal blur, 128 (infinity) is perfect focus, half the value doubles the blur radius (in [0, 128], default 0.0)
+      Amount of focal blur, 128 (infinity) is perfect focus, half the value doubles the blur radius (in [0, 128], default 128.0)
 
       :type: float
 
@@ -57,13 +57,13 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`, :cla
 
    .. attribute:: use_zbuffer
 
-      Disable when using an image as input instead of actual z-buffer (auto enabled if node not image based, eg. time node) (default True)
+      Disable when using an image as input instead of actual z-buffer (auto enabled if node not image based, eg. time node) (default False)
 
       :type: bool
 
    .. attribute:: z_scale
 
-      Scale the Z input when not using a z-buffer, controls maximum blur designated by the color white or input value 1 (in [0, 1000], default 0.0)
+      Scale the Z input when not using a z-buffer, controls maximum blur designated by the color white or input value 1 (in [0, 1000], default 1.0)
 
       :type: float
 
@@ -81,7 +81,7 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`, :cla
       :param index: Index, (in [0, inf])
       :type index: int
       :return: result
-      :rtype: :class:`NodeInternalSocketTemplate`
+      :rtype: :class:`NodeInternalSocketTemplate` | None
 
    .. classmethod:: output_template(index)
 
@@ -90,7 +90,7 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`, :cla
       :param index: Index, (in [0, inf])
       :type index: int
       :return: result
-      :rtype: :class:`NodeInternalSocketTemplate`
+      :rtype: :class:`NodeInternalSocketTemplate` | None
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

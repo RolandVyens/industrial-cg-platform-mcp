@@ -16,7 +16,7 @@ base class --- :class:`bpy_prop_collection`
 
       :param name: Name, (never None)
       :type name: str
-      :return: Item, New item
+      :return: Item, New item (never None)
       :rtype: :class:`NodeEnumItem`
 
    .. method:: remove(item)
@@ -24,7 +24,7 @@ base class --- :class:`bpy_prop_collection`
       Remove an item
 
       :param item: Item, The item to remove (never None)
-      :type item: :class:`NodeEnumItem` | None
+      :type item: :class:`NodeEnumItem`
 
    .. method:: clear()
 

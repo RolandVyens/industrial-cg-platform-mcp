@@ -3,7 +3,7 @@ Import Scene Operators
 
 .. module:: bpy.ops.import_scene
 
-.. function:: fbx(*, filepath="", directory="", filter_glob="*.fbx", files=None, ui_tab='MAIN', use_manual_orientation=False, global_scale=1.0, bake_space_transform=False, use_custom_normals=True, colors_type='SRGB', use_image_search=True, use_alpha_decals=False, decal_offset=0.0, use_anim=True, anim_offset=1.0, use_subsurf=False, use_custom_props=True, use_custom_props_enum_as_string=True, ignore_leaf_bones=False, force_connect_children=False, automatic_bone_orientation=False, primary_bone_axis='Y', secondary_bone_axis='X', use_prepost_rot=True, mtl_name_collision_mode='MAKE_UNIQUE', axis_forward='-Z', axis_up='Y')
+.. function:: fbx(*, filepath="", directory="", filter_glob="*.fbx", files=(), ui_tab='MAIN', use_manual_orientation=False, global_scale=1.0, bake_space_transform=False, use_custom_normals=True, colors_type='SRGB', use_image_search=True, use_alpha_decals=False, decal_offset=0.0, use_anim=True, anim_offset=1.0, use_subsurf=False, use_custom_props=True, use_custom_props_enum_as_string=True, ignore_leaf_bones=False, force_connect_children=False, automatic_bone_orientation=False, primary_bone_axis='Y', secondary_bone_axis='X', use_prepost_rot=True, mtl_name_collision_mode='MAKE_UNIQUE', axis_forward='-Z', axis_up='Y')
 
    Load a FBX file
 
@@ -13,8 +13,8 @@ Import Scene Operators
    :type directory: str
    :param filter_glob: filter_glob, (optional, never None)
    :type filter_glob: str
-   :param files: File Path, (optional)
-   :type files: :class:`bpy_prop_collection`\ [:class:`OperatorFileListElement`] | None
+   :param files: File Path, (optional, :class:`bpy.types.OperatorFileListElement` properties)
+   :type files: Sequence[dict[str, Any]]
    :param ui_tab: ui_tab, Import options categories (optional)
 
       - ``MAIN``
@@ -80,10 +80,10 @@ Import Scene Operators
    :type axis_up: Literal['X', 'Y', 'Z', '-X', '-Y', '-Z']
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `addons_core/io_scene_fbx/__init__.py\:222 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core/io_scene_fbx/__init__.py#L222>`__
+   :File: `addons_core\io_scene_fbx\__init__.py\:223 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core\io_scene_fbx\__init__.py#L223>`__
 
 
-.. function:: gltf(*, filepath="", export_import_convert_lighting_mode='SPEC', filter_glob="*.glb;*.gltf", directory="", files=None, loglevel=0, import_pack_images=True, merge_vertices=False, import_shading='NORMALS', bone_heuristic='BLENDER', disable_bone_shape=False, bone_shape_scale_factor=1.0, guess_original_bind_pose=True, import_webp_texture=False, import_unused_materials=False, import_select_created_objects=True, import_scene_extras=True, import_scene_as_collection=True, import_merge_material_slots=True, import_point_as_pointcloud=False)
+.. function:: gltf(*, filepath="", export_import_convert_lighting_mode='SPEC', filter_glob="*.glb;*.gltf", directory="", files=(), loglevel=0, import_pack_images=True, merge_vertices=False, import_shading='NORMALS', bone_heuristic='BLENDER', disable_bone_shape=False, bone_shape_scale_factor=1.0, guess_original_bind_pose=True, import_webp_texture=False, import_ktx_texture=False, import_unused_materials=False, import_select_created_objects=True, import_scene_extras=True, import_scene_as_collection=True, import_merge_material_slots=True, import_point_as_pointcloud=False)
 
    Load a glTF 2.0 file
 
@@ -102,8 +102,8 @@ Import Scene Operators
    :type filter_glob: str
    :param directory: directory, (optional, never None)
    :type directory: str
-   :param files: File Path, (optional)
-   :type files: :class:`bpy_prop_collection`\ [:class:`OperatorFileListElement`] | None
+   :param files: File Path, (optional, :class:`bpy.types.OperatorFileListElement` properties)
+   :type files: Sequence[dict[str, Any]]
    :param loglevel: Log Level, Log Level (in [-inf, inf], optional)
    :type loglevel: int
    :param import_pack_images: Pack Images, Pack all images into .blend file (optional)
@@ -129,6 +129,8 @@ Import Scene Operators
    :type guess_original_bind_pose: bool
    :param import_webp_texture: Import WebP Textures, If a texture exists in WebP format, loads the WebP texture instead of the fallback PNG/JPEG one (optional)
    :type import_webp_texture: bool
+   :param import_ktx_texture: Import KTX Textures, If a texture exists in KTX format, loads the KTX texture instead of the fallback PNG/JPEG one (optional)
+   :type import_ktx_texture: bool
    :param import_unused_materials: Import Unused Materials & Images, Import materials & Images not assigned to any mesh (optional)
    :type import_unused_materials: bool
    :param import_select_created_objects: Select Imported Objects, Select created objects at the end of the import (optional)
@@ -143,6 +145,6 @@ Import Scene Operators
    :type import_point_as_pointcloud: bool
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `addons_core/io_scene_gltf2/__init__.py\:2072 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core/io_scene_gltf2/__init__.py#L2072>`__
+   :File: `addons_core\io_scene_gltf2\__init__.py\:2149 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core\io_scene_gltf2\__init__.py#L2149>`__
 
 

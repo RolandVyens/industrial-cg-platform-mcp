@@ -632,12 +632,12 @@ Graph Operators
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
-.. function:: select_lasso(*, path=None, use_smooth_stroke=False, smooth_stroke_factor=0.75, smooth_stroke_radius=35, mode='SET', include_handles=True, use_curve_selection=True)
+.. function:: select_lasso(*, path=(), use_smooth_stroke=False, smooth_stroke_factor=0.75, smooth_stroke_radius=35, mode='SET', include_handles=True, use_curve_selection=True)
 
    Select keyframe points using lasso selection
 
-   :param path: Path, (optional)
-   :type path: :class:`bpy_prop_collection`\ [:class:`OperatorMousePath`] | None
+   :param path: Path, (optional, :class:`bpy.types.OperatorMousePath` properties)
+   :type path: Sequence[dict[str, Any]]
    :param use_smooth_stroke: Stabilize Stroke, Selection lags behind mouse and follows a smoother path (optional)
    :type use_smooth_stroke: bool
    :param smooth_stroke_factor: Smooth Stroke Factor, Higher values give a smoother stroke (in [0.5, 0.99], optional)

@@ -14,12 +14,11 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`, :cla
 
       Determines how to choose which layers are merged (default ``'MERGE_BY_NAME'``)
 
-      - ``MERGE_BY_NAME``
-        By Name -- Combine all layers which have the same name.
-      - ``MERGE_BY_ID``
-        By Group ID -- Provide a custom group ID for each layer and all layers with the same ID will be merged into one.
+      .. deprecated:: 5.3 removal planned in version 6.0
 
-      :type: Literal['MERGE_BY_NAME', 'MERGE_BY_ID']
+         Replaced by '.inputs["Mode"]'.
+
+      :type: Literal[:ref:`rna_enum_node_grease_pencil_merge_mode_items`]
 
    .. classmethod:: is_registered_node_type()
 
@@ -35,7 +34,7 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`, :cla
       :param index: Index, (in [0, inf])
       :type index: int
       :return: result
-      :rtype: :class:`NodeInternalSocketTemplate`
+      :rtype: :class:`NodeInternalSocketTemplate` | None
 
    .. classmethod:: output_template(index)
 
@@ -44,7 +43,7 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`, :cla
       :param index: Index, (in [0, inf])
       :type index: int
       :return: result
-      :rtype: :class:`NodeInternalSocketTemplate`
+      :rtype: :class:`NodeInternalSocketTemplate` | None
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

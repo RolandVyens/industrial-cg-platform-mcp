@@ -3,6 +3,35 @@ Scene Operators
 
 .. module:: bpy.ops.scene
 
+.. function:: add_compositor_effect()
+
+   Add a compositor effect to the scene
+
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+.. function:: add_compositor_effect_menu()
+
+   Undocumented, consider `contributing <https://developer.blender.org/>`__.
+
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+   :File: `startup\bl_ui\properties_compositor.py\:58 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_ui\properties_compositor.py#L58>`__
+
+.. function:: add_compositor_effect_node_group_asset(*, asset_library_type='LOCAL', asset_library_identifier="", relative_asset_identifier="", session_uid=0)
+
+   Add a scene effect with a node group asset
+
+   :param asset_library_type: Asset Library Type, (optional)
+   :type asset_library_type: Literal[:ref:`rna_enum_asset_library_type_items`]
+   :param asset_library_identifier: Asset Library Identifier, (optional, never None)
+   :type asset_library_identifier: str
+   :param relative_asset_identifier: Relative Asset Identifier, (optional, never None)
+   :type relative_asset_identifier: str
+   :param session_uid: Session UID, Session UID of the data-block to use by the operator (in [-inf, inf], optional)
+   :type session_uid: int
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+
 .. function:: delete()
 
    Delete active scene
@@ -18,13 +47,200 @@ Scene Operators
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
+.. function:: duplicate_compositor_effect(*, name="")
+
+   Duplicate the active or the given scene effect
+
+   :param name: Name, Name of the effect to duplicate. If empty duplicate the active effect (optional, never None)
+   :type name: str
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+
+.. function:: duplicate_compositor_effect_node_group()
+
+   Duplicate the scene effect node group and assign the new node group to the effect
+
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+.. function:: freestyle_add_edge_marks_to_keying_set()
+
+   Add the data paths to the Freestyle Edge Mark property of selected edges to the active keying set
+
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+   :File: `startup\bl_operators\freestyle.py\:139 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\freestyle.py#L139>`__
+
+.. function:: freestyle_add_face_marks_to_keying_set()
+
+   Add the data paths to the Freestyle Face Mark property of selected polygons to the active keying set
+
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+   :File: `startup\bl_operators\freestyle.py\:170 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\freestyle.py#L170>`__
+
+.. function:: freestyle_alpha_modifier_add(*, type='ALONG_STROKE')
+
+   Add an alpha transparency modifier to the line style associated with the active lineset
+
+   :param type: Type, (optional)
+   :type type: Literal[:ref:`rna_enum_linestyle_alpha_modifier_type_items`]
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+
+.. function:: freestyle_color_modifier_add(*, type='ALONG_STROKE')
+
+   Add a line color modifier to the line style associated with the active lineset
+
+   :param type: Type, (optional)
+   :type type: Literal[:ref:`rna_enum_linestyle_color_modifier_type_items`]
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+
+.. function:: freestyle_fill_range_by_selection(*, type='COLOR', name="")
+
+   Fill the Range Min/Max entries by the min/max distance between selected mesh objects and the source object (either a user-specified object or the active camera)
+
+   :param type: Type, Type of the modifier to work on (optional)
+
+      - ``COLOR``
+        Color -- Color modifier type.
+      - ``ALPHA``
+        Alpha -- Alpha modifier type.
+      - ``THICKNESS``
+        Thickness -- Thickness modifier type.
+   :type type: Literal['COLOR', 'ALPHA', 'THICKNESS']
+   :param name: Name, Name of the modifier to work on (optional, never None)
+   :type name: str
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+   :File: `startup\bl_operators\freestyle.py\:45 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\freestyle.py#L45>`__
+
+
+.. function:: freestyle_geometry_modifier_add(*, type='2D_OFFSET')
+
+   Add a stroke geometry modifier to the line style associated with the active lineset
+
+   :param type: Type, (optional)
+   :type type: Literal[:ref:`rna_enum_linestyle_geometry_modifier_type_items`]
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+
+.. function:: freestyle_lineset_add()
+
+   Add a line set into the list of line sets
+
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+.. function:: freestyle_lineset_copy()
+
+   Copy the active line set to the internal clipboard
+
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+.. function:: freestyle_lineset_move(*, direction='UP')
+
+   Change the position of the active line set within the list of line sets
+
+   :param direction: Direction, Direction to move the active line set towards (optional)
+   :type direction: Literal['UP', 'DOWN']
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+
+.. function:: freestyle_lineset_paste()
+
+   Paste the internal clipboard content to the active line set
+
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+.. function:: freestyle_lineset_remove()
+
+   Remove the active line set from the list of line sets
+
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+.. function:: freestyle_linestyle_new()
+
+   Create a new line style, reusable by multiple line sets
+
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+.. function:: freestyle_modifier_copy()
+
+   Duplicate the modifier within the list of modifiers
+
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+.. function:: freestyle_modifier_move(*, direction='UP')
+
+   Move the modifier within the list of modifiers
+
+   :param direction: Direction, Direction to move the chosen modifier towards (optional)
+   :type direction: Literal['UP', 'DOWN']
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+
+.. function:: freestyle_modifier_remove()
+
+   Remove the modifier from the list of modifiers
+
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+.. function:: freestyle_module_add()
+
+   Add a style module into the list of modules
+
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+.. function:: freestyle_module_move(*, direction='UP')
+
+   Change the position of the style module within in the list of style modules
+
+   :param direction: Direction, Direction to move the chosen style module towards (optional)
+   :type direction: Literal['UP', 'DOWN']
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+
+.. function:: freestyle_module_open(*, filepath="", make_internal=True)
+
+   Open a style module file
+
+   :param filepath: filepath, (optional, never None)
+   :type filepath: str
+   :param make_internal: Make internal, Make module file internal after loading (optional)
+   :type make_internal: bool
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+   :File: `startup\bl_operators\freestyle.py\:215 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\freestyle.py#L215>`__
+
+
+.. function:: freestyle_module_remove()
+
+   Remove the style module from the stack
+
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+.. function:: freestyle_stroke_material_create()
+
+   Create Freestyle stroke material for testing
+
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+.. function:: freestyle_thickness_modifier_add(*, type='ALONG_STROKE')
+
+   Add a line thickness modifier to the line style associated with the active lineset
+
+   :param type: Type, (optional)
+   :type type: Literal[:ref:`rna_enum_linestyle_thickness_modifier_type_items`]
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+
 .. function:: gltf2_action_filter_refresh()
 
    Refresh list of actions
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `addons_core/io_scene_gltf2/blender/com/gltf2_blender_ui.py\:681 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core/io_scene_gltf2/blender/com/gltf2_blender_ui.py#L681>`__
+   :File: `addons_core\io_scene_gltf2\blender\com\gltf2_blender_ui.py\:681 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core\io_scene_gltf2\blender\com\gltf2_blender_ui.py#L681>`__
 
 .. function:: gpencil_brush_preset_add(*, name="", remove_name=False, remove_active=False)
 
@@ -38,7 +254,7 @@ Scene Operators
    :type remove_active: bool
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/presets.py\:119 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/presets.py#L119>`__
+   :File: `startup\bl_operators\presets.py\:119 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\presets.py#L119>`__
 
 
 .. function:: gpencil_material_preset_add(*, name="", remove_name=False, remove_active=False)
@@ -53,8 +269,19 @@ Scene Operators
    :type remove_active: bool
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/presets.py\:119 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/presets.py#L119>`__
+   :File: `startup\bl_operators\presets.py\:119 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\presets.py#L119>`__
 
+
+.. function:: move_compositor_effect_to_index(*, name="", index=0)
+
+   Change the scene effect's index in the stack so it evaluates after the set number of others
+
+   :param name: Name, Name of the effect to edit (optional, never None)
+   :type name: str
+   :param index: Index, The index to move the effect to (in [0, inf], optional)
+   :type index: int
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
 .. function:: new(*, type='NEW')
 
@@ -74,6 +301,12 @@ Scene Operators
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
+.. function:: new_compositor_effect_node_group()
+
+   Create a new compositor node group and assign it to the scene effect
+
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 .. function:: new_sequencer(*, type='NEW')
 
    Add new scene by type in the sequence editor and assign to active strip
@@ -110,6 +343,15 @@ Scene Operators
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
+.. function:: remove_compositor_effect(*, name="Name")
+
+   Remove a scene effect from the scene
+
+   :param name: Name, Name of the effect to remove (optional, never None)
+   :type name: str
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+
 .. function:: render_view_add()
 
    Add a render view
@@ -122,6 +364,15 @@ Scene Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+.. function:: set_active_compositor_effect(*, name="")
+
+   Set the given scene effect as the active one
+
+   :param name: Name, Name of the strip effect to edit (optional, never None)
+   :type name: str
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+
 .. function:: view_layer_add(*, type='NEW')
 
    Add a view layer

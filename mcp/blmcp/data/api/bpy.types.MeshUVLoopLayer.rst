@@ -56,7 +56,7 @@ base class --- :class:`bpy_struct`
       pin_ensure
 
       :return: The boolean attribute
-      :rtype: :class:`BoolAttribute`
+      :rtype: :class:`BoolAttribute` | None
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

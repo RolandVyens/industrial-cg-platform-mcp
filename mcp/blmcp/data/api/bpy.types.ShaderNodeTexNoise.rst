@@ -33,7 +33,7 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`, :cla
 
    .. attribute:: noise_type
 
-      Type of the Noise texture (default ``'MULTIFRACTAL'``)
+      Type of the Noise texture (default ``'FBM'``)
 
       - ``MULTIFRACTAL``
         Multifractal -- More uneven result (varies with location), more similar to a real terrain.
@@ -50,7 +50,7 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`, :cla
 
    .. attribute:: normalize
 
-      Normalize outputs to 0.0 to 1.0 range (default False)
+      Normalize outputs to 0.0 to 1.0 range (default True)
 
       :type: bool
 
@@ -74,7 +74,7 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`, :cla
       :param index: Index, (in [0, inf])
       :type index: int
       :return: result
-      :rtype: :class:`NodeInternalSocketTemplate`
+      :rtype: :class:`NodeInternalSocketTemplate` | None
 
    .. classmethod:: output_template(index)
 
@@ -83,7 +83,7 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`, :cla
       :param index: Index, (in [0, inf])
       :type index: int
       :return: result
-      :rtype: :class:`NodeInternalSocketTemplate`
+      :rtype: :class:`NodeInternalSocketTemplate` | None
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

@@ -30,7 +30,7 @@ base classes --- :class:`bpy_struct`, :class:`Constraint`
 
    .. attribute:: track_axis
 
-      Axis that points to the target object (default ``'TRACK_X'``)
+      Axis that points to the target object (default ``'TRACK_NEGATIVE_Z'``)
 
       :type: Literal['TRACK_X', 'TRACK_Y', 'TRACK_Z', 'TRACK_NEGATIVE_X', 'TRACK_NEGATIVE_Y', 'TRACK_NEGATIVE_Z']
 

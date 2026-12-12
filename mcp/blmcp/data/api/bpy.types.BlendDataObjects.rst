@@ -18,7 +18,7 @@ base class --- :class:`bpy_prop_collection`
       :type name: str
       :param object_data: Object data or None for an empty object
       :type object_data: :class:`ID` | None
-      :return: New object data-block
+      :return: New object data-block (never None)
       :rtype: :class:`Object`
 
    .. method:: remove(object, *, do_unlink=True, do_id_user=True, do_ui_user=True)
@@ -26,7 +26,7 @@ base class --- :class:`bpy_prop_collection`
       Remove an object from the current blendfile
 
       :param object: Object to remove (never None)
-      :type object: :class:`Object` | None
+      :type object: :class:`Object`
       :param do_unlink: Unlink all usages of this object before deleting it (optional)
       :type do_unlink: bool
       :param do_id_user: Decrement user counter of all data-blocks used by this object (optional)

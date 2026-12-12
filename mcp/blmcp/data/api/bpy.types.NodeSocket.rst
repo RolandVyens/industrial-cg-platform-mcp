@@ -176,18 +176,18 @@ base class --- :class:`bpy_struct`
       :param do_create: Ensure that system properties are created if they do not exist yet (optional)
       :type do_create: bool
       :return: The system properties root container, or None if there are no system properties stored in this data yet, and its creation was not requested
-      :rtype: :class:`PropertyGroup`
+      :rtype: :class:`PropertyGroup` | None
 
    .. method:: draw(context, layout, node, text)
 
       Draw socket
 
       :param context: (never None)
-      :type context: :class:`Context` | None
+      :type context: :class:`Context`
       :param layout: Layout, Layout in the UI (never None)
-      :type layout: :class:`UILayout` | None
+      :type layout: :class:`UILayout`
       :param node: Node, Node the socket belongs to (never None)
-      :type node: :class:`Node` | None
+      :type node: :class:`Node`
       :param text: Text, Text label to draw alongside properties (never None)
       :type text: str
 
@@ -196,9 +196,9 @@ base class --- :class:`bpy_struct`
       Color of the socket icon
 
       :param context: (never None)
-      :type context: :class:`Context` | None
+      :type context: :class:`Context`
       :param node: Node, Node the socket belongs to (never None)
-      :type node: :class:`Node` | None
+      :type node: :class:`Node`
       :return: Color, (array of 4 items, in [0, 1])
       :rtype: :class:`bpy_prop_array`\ [float]
 
@@ -278,6 +278,8 @@ References
    - :class:`Node.outputs`
    - :class:`NodeInputs.new`
    - :class:`NodeInputs.remove`
+   - :class:`NodeInternalLink.from_socket`
+   - :class:`NodeInternalLink.to_socket`
    - :class:`NodeLink.from_socket`
    - :class:`NodeLink.to_socket`
    - :class:`NodeLinks.new`

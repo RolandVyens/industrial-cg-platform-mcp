@@ -11,7 +11,7 @@ base classes --- :class:`bpy_struct`, :class:`Modifier`
 
    .. attribute:: bake_directory
 
-      Location on disk where the bake data is stored (default "", never None, blend relative ``//`` prefix supported)
+      Location on disk where the bake data is stored (default "", never None, blend relative ``//`` prefix supported, Supports `template expressions <https://docs.blender.org/manual/en/5.3/files/file_paths.html#path-templates>`_)
 
       :type: str
 
@@ -79,12 +79,6 @@ base classes --- :class:`bpy_struct`, :class:`Modifier`
       (default False)
 
       :type: bool
-
-   .. data:: panels
-
-      (default None, readonly)
-
-      :type: :class:`NodesModifierPanels`\ [:class:`NodesModifierPanel`]
 
    .. data:: properties
 

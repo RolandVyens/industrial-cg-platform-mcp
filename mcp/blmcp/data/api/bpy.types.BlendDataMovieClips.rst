@@ -22,7 +22,7 @@ base class --- :class:`bpy_prop_collection`
       Remove a movie clip from the current blendfile.
 
       :param clip: Movie clip to remove (never None)
-      :type clip: :class:`MovieClip` | None
+      :type clip: :class:`MovieClip`
       :param do_unlink: Unlink all usages of this movie clip before deleting it (optional)
       :type do_unlink: bool
       :param do_id_user: Decrement user counter of all data-blocks used by this movie clip (optional)
@@ -38,7 +38,7 @@ base class --- :class:`bpy_prop_collection`
       :type filepath: str
       :param check_existing: Using existing data-block if this file is already loaded (optional)
       :type check_existing: bool
-      :return: New movie clip data-block
+      :return: New movie clip data-block (never None)
       :rtype: :class:`MovieClip`
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)

@@ -162,10 +162,10 @@ Export Scene Operators
    :type axis_up: Literal['X', 'Y', 'Z', '-X', '-Y', '-Z']
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `addons_core/io_scene_fbx/__init__.py\:604 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core/io_scene_fbx/__init__.py#L604>`__
+   :File: `addons_core\io_scene_fbx\__init__.py\:605 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core\io_scene_fbx\__init__.py#L605>`__
 
 
-.. function:: gltf(*, filepath="", check_existing=True, export_import_convert_lighting_mode='SPEC', gltf_export_id="", export_use_gltfpack=False, export_gltfpack_tc=True, export_gltfpack_tq=8, export_gltfpack_si=1.0, export_gltfpack_sa=False, export_gltfpack_slb=False, export_gltfpack_vp=14, export_gltfpack_vt=12, export_gltfpack_vn=8, export_gltfpack_vc=8, export_gltfpack_vpi='Integer', export_gltfpack_noq=True, export_gltfpack_kn=False, export_format='', ui_tab='GENERAL', export_copyright="", export_image_format='AUTO', export_image_add_webp=False, export_image_webp_fallback=False, export_texture_dir="", export_jpeg_quality=75, export_image_quality=75, export_keep_originals=False, export_texcoords=True, export_normals=True, export_gn_mesh=False, export_meshopt_compression_enable=False, export_meshopt_extension='EXT_meshopt_compression', export_draco_mesh_compression_enable=False, export_draco_mesh_compression_level=6, export_draco_position_quantization=14, export_draco_normal_quantization=10, export_draco_texcoord_quantization=12, export_draco_color_quantization=10, export_draco_generic_quantization=12, export_tangents=False, export_materials='EXPORT', export_unused_images=False, export_unused_textures=False, export_vertex_color='MATERIAL', export_vertex_color_name="Color", export_all_vertex_colors=True, export_active_vertex_color_when_no_material=True, export_attributes=False, use_mesh_edges=False, use_mesh_vertices=False, export_cameras=False, use_selection=False, use_visible=False, use_renderable=False, use_active_collection_with_nested=True, use_active_collection=False, use_active_scene=False, collection="", at_collection_center=False, export_extras=False, export_yup=True, export_apply=False, export_shared_accessors=False, export_animations=True, export_frame_range=False, export_frame_step=1, export_force_sampling=True, export_sampling_interpolation_fallback='LINEAR', export_pointer_animation=False, export_animation_mode='ACTIONS', export_nla_strips_merged_animation_name="Animation", export_def_bones=False, export_hierarchy_flatten_bones=False, export_hierarchy_flatten_objs=False, export_armature_object_remove=False, export_leaf_bone=False, export_optimize_animation_size=True, export_optimize_animation_keep_anim_armature=True, export_optimize_animation_keep_anim_object=False, export_optimize_disable_viewport=False, export_negative_frame='SLIDE', export_anim_slide_to_zero=False, export_bake_animation=False, export_merge_animation='ACTION', export_anim_single_armature=True, export_reset_pose_bones=True, export_current_frame=False, export_rest_position_armature=True, export_anim_scene_split_object=True, export_skins=True, export_influence_nb=4, export_all_influences=False, export_morph=True, export_morph_normal=True, export_morph_tangent=False, export_morph_animation=True, export_morph_reset_sk_data=True, export_lights=False, export_try_sparse_sk=True, export_try_omit_sparse_sk=False, export_gpu_instances=False, export_action_filter=False, export_convert_animation_pointer=False, export_nla_strips=True, export_original_specular=False, will_save_settings=False, export_hierarchy_full_collections=False, export_extra_animations=False, export_loglevel=-1, filter_glob="*.glb")
+.. function:: gltf(*, filepath="", check_existing=True, export_import_convert_lighting_mode='SPEC', gltf_export_id="", export_use_gltfpack=False, export_gltfpack_tc=True, export_gltfpack_tq=8, export_gltfpack_si=1.0, export_gltfpack_sa=False, export_gltfpack_slb=False, export_gltfpack_vp=14, export_gltfpack_vt=12, export_gltfpack_vn=8, export_gltfpack_vc=8, export_gltfpack_vpi='Integer', export_gltfpack_noq=True, export_gltfpack_kn=False, export_format='', ui_tab='GENERAL', export_copyright="", export_image_format='AUTO', export_image_add_compressed_images=False, export_compressed_images_fallback=False, export_compressed_images_type='WEBP', export_use_ktx_compression=False, export_ktx_zstd_level=1, export_texture_dir="", export_jpeg_quality=75, export_image_quality=75, export_keep_originals=False, export_texcoords=True, export_normals=True, export_gn_mesh=False, export_meshopt_compression_enable=False, export_meshopt_extension='EXT_meshopt_compression', export_draco_mesh_compression_enable=False, export_draco_mesh_compression_level=6, export_draco_position_quantization=14, export_draco_normal_quantization=10, export_draco_texcoord_quantization=12, export_draco_color_quantization=10, export_draco_generic_quantization=12, export_tangents=False, export_materials='EXPORT', export_unused_images=False, export_unused_textures=False, export_vertex_color='MATERIAL', export_vertex_color_name="Color", export_all_vertex_colors=True, export_active_vertex_color_when_no_material=True, export_attributes=False, use_mesh_edges=False, use_mesh_vertices=False, export_pointclouds=True, export_cameras=False, use_selection=False, use_visible=False, use_renderable=False, use_active_collection_with_nested=True, use_active_collection=False, use_active_scene=False, collection="", collection_center_mode='WORLD_ORIGIN', collection_center_object="", export_extras=False, export_yup=True, export_apply=False, export_shared_accessors=False, export_animations=True, export_frame_range=False, export_frame_step=1, export_force_sampling=True, export_sampling_interpolation_fallback='LINEAR', export_pointer_animation=False, export_animation_mode='ACTIONS', export_nla_strips_merged_animation_name="Animation", export_def_bones=False, export_hierarchy_flatten_bones=False, export_hierarchy_flatten_objs=False, export_armature_object_remove=False, export_leaf_bone=False, export_optimize_animation_size=True, export_optimize_animation_keep_anim_armature=True, export_optimize_animation_keep_anim_object=False, export_optimize_disable_viewport=False, export_negative_frame='SLIDE', export_anim_slide_to_zero=False, export_bake_animation=False, export_merge_animation='ACTION', export_anim_single_armature=True, export_reset_pose_bones=True, export_current_frame=False, export_rest_position_armature=True, export_anim_scene_split_object=True, export_skins=True, export_influence_nb=4, export_all_influences=False, export_morph=True, export_morph_normal=True, export_morph_tangent=False, export_morph_animation=True, export_morph_reset_sk_data=True, export_lights=False, export_try_sparse_sk=True, export_try_omit_sparse_sk=False, export_gpu_instances=False, export_action_filter=False, export_convert_animation_pointer=False, export_nla_strips=True, export_original_specular=False, will_save_settings=False, export_hierarchy_full_collections=False, export_extra_animations=False, export_loglevel=-1, filter_glob="*.glb")
 
    Export scene as glTF 2.0 file
 
@@ -243,10 +243,21 @@ Export Scene Operators
       - ``NONE``
         None -- Don't export images.
    :type export_image_format: Literal['AUTO', 'JPEG', 'WEBP', 'NONE']
-   :param export_image_add_webp: Create WebP, Creates WebP textures for every texture. For already WebP textures, nothing happens (optional)
-   :type export_image_add_webp: bool
-   :param export_image_webp_fallback: WebP Fallback, For all WebP textures, create a PNG fallback texture (optional)
-   :type export_image_webp_fallback: bool
+   :param export_image_add_compressed_images: Create Compressed Images, Creates compressed textures (WebP or KTX2)for every texture. For already compressed textures, nothing happens (optional)
+   :type export_image_add_compressed_images: bool
+   :param export_compressed_images_fallback: Compressed Images Fallback, For all compressed textures (WebP or KTX2), create a PNG fallback texture (optional)
+   :type export_compressed_images_fallback: bool
+   :param export_compressed_images_type: Compressed Images Type, Choose the format for compressed textures fallback (WebP or KTX2 with BasisU supercompression) (optional)
+
+      - ``WEBP``
+        WebP -- Use WebP format for compressed textures.
+      - ``KTX2``
+        KTX2 -- Use KTX2 format with BasisU supercompression for compressed textures.
+   :type export_compressed_images_type: Literal['WEBP', 'KTX2']
+   :param export_use_ktx_compression: Zstandard Compression, Enable Zstandard compression for (UASTC) non-color KTX2 textures (optional)
+   :type export_use_ktx_compression: bool
+   :param export_ktx_zstd_level: Zstandard Compression Level, Set the Zstandard compression level for (UASTC) non-color KTX2 textures (1 is fastest/lowest ratio, 22 is slowest/highest ratio) (in [1, 22], optional)
+   :type export_ktx_zstd_level: int
    :param export_texture_dir: Textures, Folder to place texture files in. Relative to the .gltf file (optional, never None)
    :type export_texture_dir: str
    :param export_jpeg_quality: JPEG Quality, Quality of JPEG export (in [0, 100], optional)
@@ -295,7 +306,7 @@ Export Scene Operators
       - ``VIEWPORT``
         Viewport -- Export minimal materials as defined in Viewport display properties.
       - ``NONE``
-        No export -- Do not export materials, and combine mesh primitive groups, losing material slot information.
+        No Export -- Do not export materials, and combine mesh primitive groups, losing material slot information.
    :type export_materials: Literal['EXPORT', 'PLACEHOLDER', 'VIEWPORT', 'NONE']
    :param export_unused_images: Unused Images, Export images not assigned to any material (optional)
    :type export_unused_images: bool
@@ -324,6 +335,8 @@ Export Scene Operators
    :type use_mesh_edges: bool
    :param use_mesh_vertices: Loose Points, Export loose points as glTF points, using the material from the first material slot (optional)
    :type use_mesh_vertices: bool
+   :param export_pointclouds: Point Clouds, Export point clouds (optional)
+   :type export_pointclouds: bool
    :param export_cameras: Cameras, Export cameras (optional)
    :type export_cameras: bool
    :param use_selection: Selected Objects, Export selected objects only (optional)
@@ -340,8 +353,19 @@ Export Scene Operators
    :type use_active_scene: bool
    :param collection: Source Collection, Export only objects from this collection (and its children) (optional, never None)
    :type collection: str
-   :param at_collection_center: Export at Collection Center, Export at Collection center of mass of root objects of the collection (optional)
-   :type at_collection_center: bool
+   :param collection_center_mode: Collection Center, Scene origin of exported collection (optional)
+
+      - ``WORLD_ORIGIN``
+        World Origin -- Export at world origin as scene origin.
+      - ``CENTER_MASS``
+        Center of Mass -- Export at Collection center of mass of root objects of the collection.
+      - ``OBJECT_POSITION``
+        Object Position -- Export at object position as scene origin.
+      - ``INSTANCE_OFFSET``
+        Instance Offset -- Export at collection Instance Offset as scene origin.
+   :type collection_center_mode: Literal['WORLD_ORIGIN', 'CENTER_MASS', 'OBJECT_POSITION', 'INSTANCE_OFFSET']
+   :param collection_center_object: Center Object, Object to use as exported scene origin (optional, never None)
+   :type collection_center_object: str
    :param export_extras: Custom Properties, Export custom properties as glTF extras (optional)
    :type export_extras: bool
    :param export_yup: +Y Up, Export using glTF convention, +Y up (optional)
@@ -474,6 +498,6 @@ Export Scene Operators
    :type filter_glob: str
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `addons_core/io_scene_gltf2/__init__.py\:1115 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core/io_scene_gltf2/__init__.py#L1115>`__
+   :File: `addons_core\io_scene_gltf2\__init__.py\:1160 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core\io_scene_gltf2\__init__.py#L1160>`__
 
 

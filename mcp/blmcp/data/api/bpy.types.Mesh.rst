@@ -66,7 +66,7 @@ base classes --- :class:`bpy_struct`, :class:`ID`
 
    .. data:: corner_normals
 
-      The "slit" normal direction of each face corner, influenced by vertex normals, sharp faces, sharp edges, and custom normals. May be empty. (default None, readonly)
+      The "split" normal direction of each face corner, influenced by vertex normals, sharp faces, sharp edges, and custom normals. May be empty. (default None, readonly)
 
       :type: :class:`bpy_prop_collection`\ [:class:`MeshNormalValue`]
 
@@ -587,6 +587,7 @@ Inherited Properties
    - :class:`ID.name_full`
    - :class:`ID.id_type`
    - :class:`ID.session_uid`
+   - :class:`ID.deep_hash`
    - :class:`ID.is_evaluated`
    - :class:`ID.original`
    - :class:`ID.users`

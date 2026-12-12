@@ -18,7 +18,7 @@ base class --- :class:`bpy_prop_collection`
       :type data_path: str
       :param index: Index, Array index (in [0, inf], optional)
       :type index: int
-      :return: Newly Driver F-Curve
+      :return: Newly Driver F-Curve (never None)
       :rtype: :class:`FCurve`
 
    .. method:: remove(driver)
@@ -26,7 +26,7 @@ base class --- :class:`bpy_prop_collection`
       remove
 
       :param driver: (never None)
-      :type driver: :class:`FCurve` | None
+      :type driver: :class:`FCurve`
 
    .. method:: from_existing(*, src_driver=None)
 
@@ -35,7 +35,7 @@ base class --- :class:`bpy_prop_collection`
       :param src_driver: Existing Driver F-Curve to use as template for a new one (optional)
       :type src_driver: :class:`FCurve` | None
       :return: New Driver F-Curve
-      :rtype: :class:`FCurve`
+      :rtype: :class:`FCurve` | None
 
    .. method:: find(data_path, *, index=0)
 
@@ -46,7 +46,7 @@ base class --- :class:`bpy_prop_collection`
       :param index: Index, Array index (in [0, inf], optional)
       :type index: int
       :return: The found F-Curve, or None if it doesn't exist
-      :rtype: :class:`FCurve`
+      :rtype: :class:`FCurve` | None
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

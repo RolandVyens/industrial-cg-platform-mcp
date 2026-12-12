@@ -52,6 +52,12 @@ base class --- :class:`bpy_struct`
 
       :type: str
 
+   .. attribute:: show_expanded
+
+      Show the asset libraries of this repository in the preferences (default False)
+
+      :type: bool
+
    .. attribute:: source
 
       Select if the repository is in a user managed or system provided directory (default ``'USER'``)
@@ -66,6 +72,12 @@ base class --- :class:`bpy_struct`
    .. attribute:: use_access_token
 
       Repository requires an access token (default False)
+
+      :type: bool
+
+   .. attribute:: use_access_token_for_asset_libraries
+
+      Asset libraries installed from this repository use its access token (cached from the repository listing when syncing) (default False)
 
       :type: bool
 

@@ -18,7 +18,7 @@ base class --- :class:`bpy_prop_collection`
       :type name: str
       :param type: Thickness modifier type to add
       :type type: Literal[:ref:`rna_enum_linestyle_thickness_modifier_type_items`]
-      :return: Newly added thickness modifier
+      :return: Newly added thickness modifier (never None)
       :rtype: :class:`LineStyleThicknessModifier`
 
    .. method:: remove(modifier)
@@ -26,7 +26,7 @@ base class --- :class:`bpy_prop_collection`
       Remove a thickness modifier from line style
 
       :param modifier: Thickness modifier to remove (never None)
-      :type modifier: :class:`LineStyleThicknessModifier` | None
+      :type modifier: :class:`LineStyleThicknessModifier`
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

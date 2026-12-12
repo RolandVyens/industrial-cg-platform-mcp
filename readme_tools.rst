@@ -53,6 +53,16 @@ The tools exposed by the MCP server.
 ``get_blendfile_summary_usage_guess_for_cli``
    Guess use-cases by opening *blend_file* in background Blender.
 
+``get_icp_environment_info``
+   Inspect the connected Blender Industrial CG Platform runtime, available
+   ICP capabilities (Deep EXR, EXR Overscan, Atmosphere Volume, Light
+   Motion Blur, Shadow Color, Lightgroup Lobe Passes, bQt), and active
+   scene settings.
+
+``get_icp_environment_info_for_cli``
+   Inspect ICP capabilities and active scene ICP settings by opening
+   *blend_file* in background Blender (using ``BLENDER_PATH``).
+
 ``get_object_detail_summary``
    Return a structured summary of the object identified by *name*.
 

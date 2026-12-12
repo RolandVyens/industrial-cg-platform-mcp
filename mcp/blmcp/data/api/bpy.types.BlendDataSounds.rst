@@ -18,7 +18,7 @@ base class --- :class:`bpy_prop_collection`
       :type filepath: str
       :param check_existing: Using existing data-block if this file is already loaded (optional)
       :type check_existing: bool
-      :return: New text data-block
+      :return: New text data-block (never None)
       :rtype: :class:`Sound`
 
    .. method:: remove(sound, *, do_unlink=True, do_id_user=True, do_ui_user=True)
@@ -26,7 +26,7 @@ base class --- :class:`bpy_prop_collection`
       Remove a sound from the current blendfile
 
       :param sound: Sound to remove (never None)
-      :type sound: :class:`Sound` | None
+      :type sound: :class:`Sound`
       :param do_unlink: Unlink all usages of this sound before deleting it (optional)
       :type do_unlink: bool
       :param do_id_user: Decrement user counter of all data-blocks used by this sound (optional)

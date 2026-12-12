@@ -143,4 +143,5 @@ References
 
    - :class:`Context.area`
    - :class:`Screen.areas`
+   - :class:`Window.global_areas`
 

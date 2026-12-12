@@ -19,7 +19,7 @@ base class --- :class:`bpy_prop_collection`
       :param type: Type, The type for the new studio light
       :type type: Literal['STUDIO', 'WORLD', 'MATCAP']
       :return: Newly created StudioLight
-      :rtype: :class:`StudioLight`
+      :rtype: :class:`StudioLight` | None
 
    .. method:: new(path)
 
@@ -27,7 +27,7 @@ base class --- :class:`bpy_prop_collection`
 
       :param path: Path, Path to the file that will contain the lighting info (without extension) (never None)
       :type path: str
-      :return: Newly created StudioLight
+      :return: Newly created StudioLight (never None)
       :rtype: :class:`StudioLight`
 
    .. method:: remove(studio_light)
@@ -35,7 +35,7 @@ base class --- :class:`bpy_prop_collection`
       Remove a studio light
 
       :param studio_light: The studio light to remove (never None)
-      :type studio_light: :class:`StudioLight` | None
+      :type studio_light: :class:`StudioLight`
 
    .. method:: refresh()
 

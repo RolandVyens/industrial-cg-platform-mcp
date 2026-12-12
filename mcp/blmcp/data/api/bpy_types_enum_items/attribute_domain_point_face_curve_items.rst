@@ -5,10 +5,9 @@ Attribute Domain Point Face Curve Items
 
 :POINT: Point.
 
-   Attribute on point.
+   Vertex or point.
 :FACE: Face.
 
-   Attribute on mesh faces.
+   Mesh face.
 :CURVE: Spline.
 
-   Attribute on spline.

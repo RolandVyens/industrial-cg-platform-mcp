@@ -16,14 +16,16 @@ base classes --- :class:`bpy_struct`, :class:`Space`
 
       - ``TOOL``
         Tool -- Active Tool and Workspace settings.
-      - ``SCENE``
-        Scene -- Scene Properties.
       - ``RENDER``
         Render -- Render Properties.
       - ``OUTPUT``
         Output -- Output Properties.
+      - ``SCENE``
+        Scene -- Scene Properties.
       - ``VIEW_LAYER``
         View Layer -- View Layer Properties.
+      - ``COMPOSITOR``
+        Compositor & Effects -- Procedural scene post-processing.
       - ``WORLD``
         World -- World Properties.
       - ``COLLECTION``
@@ -55,7 +57,7 @@ base classes --- :class:`bpy_struct`, :class:`Space`
       - ``STRIP_MODIFIER``
         Strip Modifiers -- Strip Modifier Properties.
 
-      :type: Literal['TOOL', 'SCENE', 'RENDER', 'OUTPUT', 'VIEW_LAYER', 'WORLD', 'COLLECTION', 'OBJECT', 'CONSTRAINT', 'MODIFIER', 'DATA', 'BONE', 'BONE_CONSTRAINT', 'MATERIAL', 'TEXTURE', 'PARTICLES', 'PHYSICS', 'SHADERFX', 'STRIP', 'STRIP_MODIFIER']
+      :type: Literal['TOOL', 'RENDER', 'OUTPUT', 'SCENE', 'VIEW_LAYER', 'COMPOSITOR', 'WORLD', 'COLLECTION', 'OBJECT', 'CONSTRAINT', 'MODIFIER', 'DATA', 'BONE', 'BONE_CONSTRAINT', 'MATERIAL', 'TEXTURE', 'PARTICLES', 'PHYSICS', 'SHADERFX', 'STRIP', 'STRIP_MODIFIER']
 
    .. attribute:: outliner_sync
 
@@ -93,6 +95,12 @@ base classes --- :class:`bpy_struct`, :class:`Space`
       :type: bool
 
    .. attribute:: show_properties_collection
+
+      (default False)
+
+      :type: bool
+
+   .. attribute:: show_properties_compositor
 
       (default False)
 

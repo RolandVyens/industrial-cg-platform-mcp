@@ -14,7 +14,7 @@ base class --- :class:`bpy_prop_collection`
 
       Add a new add-on
 
-      :return: Add-on data
+      :return: Add-on data (never None)
       :rtype: :class:`Addon`
 
    .. classmethod:: remove(addon)
@@ -22,7 +22,7 @@ base class --- :class:`bpy_prop_collection`
       Remove add-on
 
       :param addon: Add-on to remove (never None)
-      :type addon: :class:`Addon` | None
+      :type addon: :class:`Addon`
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

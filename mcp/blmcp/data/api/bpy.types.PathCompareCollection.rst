@@ -14,6 +14,7 @@ base class --- :class:`bpy_prop_collection`
 
       Add a new path
 
+      :return: (never None)
       :rtype: :class:`PathCompare`
 
    .. classmethod:: remove(pathcmp)
@@ -21,7 +22,7 @@ base class --- :class:`bpy_prop_collection`
       Remove path
 
       :param pathcmp: (never None)
-      :type pathcmp: :class:`PathCompare` | None
+      :type pathcmp: :class:`PathCompare`
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

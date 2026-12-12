@@ -137,7 +137,7 @@ Armature Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/anim.py\:619 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/anim.py#L619>`__
+   :File: `startup\bl_operators\anim.py\:533 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\anim.py#L533>`__
 
 .. function:: collection_select()
 
@@ -151,7 +151,7 @@ Armature Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/anim.py\:574 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/anim.py#L574>`__
+   :File: `startup\bl_operators\anim.py\:488 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\anim.py#L488>`__
 
 .. function:: collection_unassign(*, name="")
 
@@ -179,7 +179,7 @@ Armature Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/anim.py\:597 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/anim.py#L597>`__
+   :File: `startup\bl_operators\anim.py\:511 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\anim.py#L511>`__
 
 .. function:: copy_bone_color_to_selected(*, bone_type='EDIT')
 
@@ -194,7 +194,7 @@ Armature Operators
    :type bone_type: Literal['EDIT', 'POSE']
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/anim.py\:493 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/anim.py#L493>`__
+   :File: `startup\bl_operators\anim.py\:407 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\anim.py#L407>`__
 
 
 .. function:: delete(*, confirm=True)

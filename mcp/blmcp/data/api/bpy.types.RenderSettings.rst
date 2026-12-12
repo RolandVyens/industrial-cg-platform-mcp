@@ -139,7 +139,7 @@ base class --- :class:`bpy_struct`
 
    .. attribute:: filepath
 
-      Directory/name to save animations, # characters define the position and padding of frame numbers (default "//", never None, blend relative ``//`` prefix supported, Supports `template expressions <https://docs.blender.org/manual/en/5.2/files/file_paths.html#path-templates>`_)
+      Directory/name to save animations, # characters define the position and padding of frame numbers (default "//", never None, blend relative ``//`` prefix supported, Supports `template expressions <https://docs.blender.org/manual/en/5.3/files/file_paths.html#path-templates>`_)
 
       :type: str
 
@@ -467,6 +467,12 @@ base class --- :class:`bpy_struct`
    .. attribute:: use_compositing
 
       Process the render result through the compositing pipeline, if a compositing node group is assigned to the scene (default True)
+
+      :type: bool
+
+   .. attribute:: use_compositor_frames_cache
+
+      Cache the result of the interactive compositor across frames (default False)
 
       :type: bool
 

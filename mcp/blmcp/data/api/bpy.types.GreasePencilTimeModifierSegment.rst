@@ -12,7 +12,7 @@ base class --- :class:`bpy_struct`
 
    .. attribute:: name
 
-      Name of the dash segment (default "Segment", never None)
+      Name of the dash segment (default "", never None)
 
       :type: str
 

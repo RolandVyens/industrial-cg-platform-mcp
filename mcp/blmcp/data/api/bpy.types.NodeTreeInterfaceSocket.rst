@@ -245,25 +245,25 @@ base classes --- :class:`bpy_struct`, :class:`NodeTreeInterfaceItem`
       :param do_create: Ensure that system properties are created if they do not exist yet (optional)
       :type do_create: bool
       :return: The system properties root container, or None if there are no system properties stored in this data yet, and its creation was not requested
-      :rtype: :class:`PropertyGroup`
+      :rtype: :class:`PropertyGroup` | None
 
    .. method:: draw(context, layout)
 
       Draw properties of the socket interface
 
       :param context: (never None)
-      :type context: :class:`Context` | None
+      :type context: :class:`Context`
       :param layout: Layout, Layout in the UI (never None)
-      :type layout: :class:`UILayout` | None
+      :type layout: :class:`UILayout`
 
    .. method:: init_socket(node, socket, data_path)
 
       Initialize a node socket instance
 
       :param node: Node, Node of the socket to initialize (never None)
-      :type node: :class:`Node` | None
+      :type node: :class:`Node`
       :param socket: Socket, Socket to initialize (never None)
-      :type socket: :class:`NodeSocket` | None
+      :type socket: :class:`NodeSocket`
       :param data_path: Data Path, Path to specialized socket data (never None)
       :type data_path: str
 
@@ -272,9 +272,9 @@ base classes --- :class:`bpy_struct`, :class:`NodeTreeInterfaceItem`
       Setup template parameters from an existing socket
 
       :param node: Node, Node of the original socket (never None)
-      :type node: :class:`Node` | None
+      :type node: :class:`Node`
       :param socket: Socket, Original socket (never None)
-      :type socket: :class:`NodeSocket` | None
+      :type socket: :class:`NodeSocket`
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

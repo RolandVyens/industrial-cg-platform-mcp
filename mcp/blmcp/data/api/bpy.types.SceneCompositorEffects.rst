@@ -1,19 +1,41 @@
-NodesModifierPanel(bpy_struct)
-==============================
+SceneCompositorEffects(bpy_prop_collection)
+===========================================
 
 .. currentmodule:: bpy.types
 
-base class --- :class:`bpy_struct`
+base class --- :class:`bpy_prop_collection`
 
 
-.. class:: NodesModifierPanel(bpy_struct)
+.. class:: SceneCompositorEffects(bpy_prop_collection)
 
+   Collection of scene effects
 
-   .. attribute:: is_open
+   .. attribute:: active
 
-      Whether the panel is expanded or closed (default False)
+      The active strip effect in the list (never None)
 
-      :type: bool
+      :type: :class:`SceneCompositorEffect`
+
+   .. classmethod:: new(name)
+
+      Add a new effect
+
+      :param name: New name for the effect (never None)
+      :type name: str
+      :return: Newly created effect (never None)
+      :rtype: :class:`SceneCompositorEffect`
+
+   .. classmethod:: remove(effect)
+
+      Remove an existing effect from the scene
+
+      :param effect: Effect to remove (never None)
+      :type effect: :class:`SceneCompositorEffect`
+
+   .. classmethod:: clear()
+
+      Remove all effects from the strip
+
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    
@@ -80,5 +102,5 @@ References
 .. hlist::
    :columns: 2
 
-   - :class:`NodesModifier.panels`
+   - :class:`Scene.compositor_effects`
 

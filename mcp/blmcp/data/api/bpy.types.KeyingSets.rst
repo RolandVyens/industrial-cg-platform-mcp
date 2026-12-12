@@ -30,7 +30,7 @@ base class --- :class:`bpy_prop_collection`
       :type idname: str
       :param name: Name, User visible name of Keying Set (optional, never None)
       :type name: str
-      :return: Newly created Keying Set
+      :return: Newly created Keying Set (never None)
       :rtype: :class:`KeyingSet`
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)

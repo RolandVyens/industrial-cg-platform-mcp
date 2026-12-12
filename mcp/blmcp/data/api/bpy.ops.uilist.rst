@@ -13,7 +13,7 @@ Uilist Operators
    :type active_index_path: str
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_ui/generic_ui_list.py\:208 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_ui/generic_ui_list.py#L208>`__
+   :File: `startup\bl_ui\generic_ui_list.py\:208 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_ui\generic_ui_list.py#L208>`__
 
 
 .. function:: entry_move(*, list_path="", active_index_path="", direction='UP')
@@ -33,7 +33,7 @@ Uilist Operators
    :type direction: Literal['UP', 'DOWN']
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_ui/generic_ui_list.py\:236 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_ui/generic_ui_list.py#L236>`__
+   :File: `startup\bl_ui\generic_ui_list.py\:236 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_ui\generic_ui_list.py#L236>`__
 
 
 .. function:: entry_remove(*, list_path="", active_index_path="")
@@ -46,6 +46,6 @@ Uilist Operators
    :type active_index_path: str
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_ui/generic_ui_list.py\:191 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_ui/generic_ui_list.py#L191>`__
+   :File: `startup\bl_ui\generic_ui_list.py\:191 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_ui\generic_ui_list.py#L191>`__
 
 

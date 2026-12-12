@@ -331,7 +331,7 @@ base class --- :class:`bpy_struct`
       Checks if surface output layer of given name exists
 
       :param object: (never None)
-      :type object: :class:`Object` | None
+      :type object: :class:`Object`
       :param index: Index, (in [0, 1])
       :type index: int
       :rtype: bool

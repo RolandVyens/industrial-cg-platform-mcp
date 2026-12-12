@@ -98,6 +98,28 @@ This script shows how operators can be used to model a link of a chain.
    :type faces: list[:class:`bmesh.types.BMFace`]
 
 
+.. function:: relax_edge_loops(bm, geom=[], interpolation='CUBIC', iterations=0, even_spacing=False)
+
+   Relax Edge Loops.
+
+   Relax the loop, so it is smoother.
+
+   :param bm: The bmesh to operate on.
+   :type bm: :class:`bmesh.types.BMesh`
+   :param geom:
+      Input geometry.
+   :type geom: list[:class:`bmesh.types.BMEdge`]
+   :param interpolation:
+      Method used for interpolation.
+   :type interpolation: Literal['CUBIC', 'LINEAR']
+   :param iterations:
+      Number of relaxation passes.
+   :type iterations: int
+   :param even_spacing:
+      Distribute vertices at constant distances along the loop.
+   :type even_spacing: bool
+
+
 .. function:: planar_faces(bm, faces=[], iterations=0, factor=0)
 
    Planar Faces.
@@ -542,6 +564,43 @@ This script shows how operators can be used to model a link of a chain.
    :rtype: dict[str, Any]
 
 
+.. function:: curve_edge_loops_between_selected(bm, geom=[], factor=0, clamp_elevation='NONE', extend_loop=False, regular=False, lock_x=False, lock_y=False, lock_z=False, interpolation='CUBIC')
+
+   Curve Edge Loops Between Selected.
+
+   Fits the unselected edge loops to a curve defined by the selected vertices.
+
+   :param bm: The bmesh to operate on.
+   :type bm: :class:`bmesh.types.BMesh`
+   :param geom:
+      Input geometry.
+   :type geom: list[:class:`bmesh.types.BMVert` | :class:`bmesh.types.BMEdge` | :class:`bmesh.types.BMFace`]
+   :param factor:
+      Influence factor: spans from 0.0 to 1.0.
+   :type factor: float
+   :param clamp_elevation:
+      Restrictions on how the vertices can be moved.
+   :type clamp_elevation: Literal['NONE', 'RAISE', 'LOWER']
+   :param extend_loop:
+      Limits the tool to work within the boundaries of the selected vertices if false.
+   :type extend_loop: bool
+   :param regular:
+      Distribute vertices at constant distances along the curve.
+   :type regular: bool
+   :param lock_x:
+      Lock X axis editing.
+   :type lock_x: bool
+   :param lock_y:
+      Lock Y axis editing.
+   :type lock_y: bool
+   :param lock_z:
+      Lock Z axis editing.
+   :type lock_z: bool
+   :param interpolation:
+      Method used for interpolation.
+   :type interpolation: Literal['CUBIC', 'LINEAR']
+
+
 .. function:: join_triangles(bm, faces=[], cmp_seam=False, cmp_sharp=False, cmp_uvs=False, cmp_vcols=False, cmp_materials=False, angle_face_threshold=0, angle_shape_threshold=0, topology_influence=0, deselect_joined=False, merge_limit=0, neighbor_debug=0)
 
    Join Triangles.
@@ -713,7 +772,7 @@ This script shows how operators can be used to model a link of a chain.
       Input edges.
    :type edges: list[:class:`bmesh.types.BMEdge`]
    :param sides:
-      Maximum number of sides for holes to fill (holes with more edges are skipped).
+      Maximum number of sides for holes to fill, zero fills all holes.
    :type sides: int
    :return:
 
@@ -797,7 +856,7 @@ This script shows how operators can be used to model a link of a chain.
       Smooth state to use.
    :type use_smooth: bool
    :param sides:
-      Maximum number of sides for created faces.
+      Maximum number of sides for created faces (currently ignored).
    :type sides: int
    :return:
 
@@ -902,6 +961,37 @@ This script shows how operators can be used to model a link of a chain.
    :param use_shapekey:
       Transform shape keys too.
    :type use_shapekey: bool
+
+
+.. function:: fit_edge_loops_to_annotation(bm, geom=[], factor=0, method='SPREAD', strokes=None, lock_x=False, lock_y=False, lock_z=False)
+
+   Fit Edge Loops To Annotation.
+
+   Stretches selected vertices to the active stroke.
+
+   :param bm: The bmesh to operate on.
+   :type bm: :class:`bmesh.types.BMesh`
+   :param geom:
+      Input geometry.
+   :type geom: list[:class:`bmesh.types.BMEdge`]
+   :param factor:
+      Influence factor: spans from 0.0 to 1.0.
+   :type factor: float
+   :param method:
+      Method of distributing the vertices over the stroke.
+   :type method: Literal['SPREAD', 'SPREAD_EVENLY', 'PROJECT']
+   :param strokes:
+      Array of annotation strokes to project onto (ignored if None).
+   :type strokes: :class:`bpy.types.bpy_struct` | None
+   :param lock_x:
+      Lock X axis editing.
+   :type lock_x: bool
+   :param lock_y:
+      Lock Y axis editing.
+   :type lock_y: bool
+   :param lock_z:
+      Lock Z axis editing.
+   :type lock_z: bool
 
 
 .. function:: transform(bm, matrix=((1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)), space=((1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)), verts=[], use_shapekey=False)
@@ -1179,7 +1269,7 @@ This script shows how operators can be used to model a link of a chain.
       Input edges to explicitly exclude from extrusion.
    :type edges_exclude: set[:class:`bmesh.types.BMVert` | :class:`bmesh.types.BMEdge` | :class:`bmesh.types.BMFace`]
    :param use_keep_orig:
-      Keep original geometry (requires `geom` to include edges).
+      Keep original geometry (requires ``geom`` to include edges).
    :type use_keep_orig: bool
    :param use_normal_flip:
       Create faces with reversed direction.
@@ -1755,12 +1845,12 @@ This script shows how operators can be used to model a link of a chain.
       Optional tag verts, use to have greater control of splits.
    :type verts: list[:class:`bmesh.types.BMVert`]
    :param use_verts:
-      Use `verts` for splitting, else just find verts to split from edges.
+      Use ``verts`` for splitting, else just find verts to split from edges.
    :type use_verts: bool
    :return:
 
       - ``edges``:
-        The original edges that were disconnected.
+        The input edges and the new edges created by splitting them.
 
         **type** list[:class:`bmesh.types.BMEdge`]
 
@@ -1784,6 +1874,39 @@ This script shows how operators can be used to model a link of a chain.
    :param size:
       Size of the grid.
    :type size: float
+   :param matrix:
+      Matrix to multiply the new geometry with.
+   :type matrix: :class:`mathutils.Matrix`
+   :param calc_uvs:
+      Calculate default UVs.
+   :type calc_uvs: bool
+   :return:
+
+      - ``verts``:
+        Output verts.
+
+        **type** list[:class:`bmesh.types.BMVert`]
+
+   :rtype: dict[str, Any]
+
+
+.. function:: create_quadsphere(bm, segments=0, method='EVEN_AREA', radius=0, matrix=((1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)), calc_uvs=False)
+
+   Create Quad Sphere.
+
+   Creates a sphere from a subdivided cube, made up entirely of quads.
+
+   :param bm: The bmesh to operate on.
+   :type bm: :class:`bmesh.types.BMesh`
+   :param segments:
+      Number of quads along each edge of the cube the sphere is made from.
+   :type segments: int
+   :param method:
+      Mapping from the cube onto the sphere.
+   :type method: Literal['EVEN_AREA', 'EVEN_ANGLE']
+   :param radius:
+      Radius.
+   :type radius: float
    :param matrix:
       Matrix to multiply the new geometry with.
    :type matrix: :class:`mathutils.Matrix`

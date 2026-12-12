@@ -14,7 +14,7 @@ base class --- :class:`bpy_prop_collection`
 
       Add new background image
 
-      :return: Image displayed as viewport background
+      :return: Image displayed as viewport background (never None)
       :rtype: :class:`CameraBackgroundImage`
 
    .. method:: remove(image)
@@ -22,7 +22,7 @@ base class --- :class:`bpy_prop_collection`
       Remove background image
 
       :param image: Image displayed as viewport background (never None)
-      :type image: :class:`CameraBackgroundImage` | None
+      :type image: :class:`CameraBackgroundImage`
 
    .. method:: clear()
 

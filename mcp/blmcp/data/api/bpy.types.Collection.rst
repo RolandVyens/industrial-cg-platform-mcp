@@ -70,6 +70,12 @@ base classes --- :class:`bpy_struct`, :class:`ID`
 
       :type: bool
 
+   .. data:: importer
+
+      Import Handler configured for the collection (readonly)
+
+      :type: :class:`CollectionImport` | None
+
    .. attribute:: instance_offset
 
       Offset from the origin to use when instancing (array of 3 items, in [-inf, inf], default (0.0, 0.0, 0.0))
@@ -179,6 +185,7 @@ Inherited Properties
    - :class:`ID.name_full`
    - :class:`ID.id_type`
    - :class:`ID.session_uid`
+   - :class:`ID.deep_hash`
    - :class:`ID.is_evaluated`
    - :class:`ID.original`
    - :class:`ID.users`

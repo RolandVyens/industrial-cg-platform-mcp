@@ -11,7 +11,7 @@ Preferences Operators
    :type module: str
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/userpref.py\:547 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/userpref.py#L547>`__
+   :File: `startup\bl_operators\userpref.py\:547 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\userpref.py#L547>`__
 
 
 .. function:: addon_enable(*, module="")
@@ -22,7 +22,7 @@ Preferences Operators
    :type module: str
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/userpref.py\:483 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/userpref.py#L483>`__
+   :File: `startup\bl_operators\userpref.py\:483 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\userpref.py#L483>`__
 
 
 .. function:: addon_expand(*, module="")
@@ -33,7 +33,7 @@ Preferences Operators
    :type module: str
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/userpref.py\:924 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/userpref.py#L924>`__
+   :File: `startup\bl_operators\userpref.py\:924 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\userpref.py#L924>`__
 
 
 .. function:: addon_install(*, overwrite=True, enable_on_install=False, target='', filepath="", filter_folder=True, filter_python=True, filter_glob="*.py;*.zip")
@@ -56,7 +56,7 @@ Preferences Operators
    :type filter_glob: str
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/userpref.py\:712 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/userpref.py#L712>`__
+   :File: `startup\bl_operators\userpref.py\:712 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\userpref.py#L712>`__
 
 
 .. function:: addon_refresh()
@@ -65,7 +65,7 @@ Preferences Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/userpref.py\:645 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/userpref.py#L645>`__
+   :File: `startup\bl_operators\userpref.py\:645 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\userpref.py#L645>`__
 
 .. function:: addon_remove(*, module="")
 
@@ -75,7 +75,7 @@ Preferences Operators
    :type module: str
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/userpref.py\:873 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/userpref.py#L873>`__
+   :File: `startup\bl_operators\userpref.py\:873 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\userpref.py#L873>`__
 
 
 .. function:: addon_show(*, module="")
@@ -86,7 +86,7 @@ Preferences Operators
    :type module: str
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/userpref.py\:950 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/userpref.py#L950>`__
+   :File: `startup\bl_operators\userpref.py\:950 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\userpref.py#L950>`__
 
 
 .. function:: app_template_install(*, overwrite=True, filepath="", filter_folder=True, filter_glob="*.zip")
@@ -103,10 +103,10 @@ Preferences Operators
    :type filter_glob: str
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/userpref.py\:1000 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/userpref.py#L1000>`__
+   :File: `startup\bl_operators\userpref.py\:1000 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\userpref.py#L1000>`__
 
 
-.. function:: asset_library_add(*, directory="", hide_props_region=True, check_existing=False, filter_blender=False, filter_backup=False, filter_image=False, filter_movie=False, filter_python=False, filter_font=False, filter_sound=False, filter_text=False, filter_archive=False, filter_btx=False, filter_alembic=False, filter_usd=False, filter_obj=False, filter_volume=False, filter_folder=True, filter_blenlib=False, filemode=9, display_type='DEFAULT', sort_method='', name="", remote_url="", type='LOCAL')
+.. function:: asset_library_add(*, directory="", hide_props_region=True, check_existing=False, filter_blender=False, filter_backup=False, filter_image=False, filter_movie=False, filter_python=False, filter_font=False, filter_sound=False, filter_text=False, filter_archive=False, filter_btx=False, filter_alembic=False, filter_usd=False, filter_obj=False, filter_volume=False, filter_folder=True, filter_blenlib=False, filemode=9, display_type='DEFAULT', sort_method='', name="", remote_url="", use_auth_token=False, auth_token="", type='LOCAL')
 
    Add a directory to be used by the Asset Browser as source of assets
 
@@ -167,6 +167,10 @@ Preferences Operators
    :type name: str
    :param remote_url: URL, Remote URL to the asset library (optional, never None)
    :type remote_url: str
+   :param use_auth_token: Requires Access Token, Asset library requires an authentication token (optional)
+   :type use_auth_token: bool
+   :param auth_token: Access Token, Personal authentication token, may be required by some asset libraries (optional, never None)
+   :type auth_token: str
    :param type: Type, The kind of asset library to add (optional)
 
       - ``REMOTE``
@@ -219,7 +223,7 @@ Preferences Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/userpref.py\:170 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/userpref.py#L170>`__
+   :File: `startup\bl_operators\userpref.py\:170 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\userpref.py#L170>`__
 
 .. function:: extension_repo_add(*, name="", remote_url="", use_access_token=False, access_token="", use_sync_on_startup=False, use_custom_directory=False, custom_directory="", type='REMOTE')
 
@@ -277,7 +281,7 @@ Preferences Operators
    :type filepath: str
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/userpref.py\:91 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/userpref.py#L91>`__
+   :File: `startup\bl_operators\userpref.py\:91 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\userpref.py#L91>`__
 
 
 .. function:: keyconfig_export(*, all=False, filepath="", filter_folder=True, filter_text=True, filter_python=True)
@@ -296,7 +300,7 @@ Preferences Operators
    :type filter_python: bool
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/userpref.py\:324 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/userpref.py#L324>`__
+   :File: `startup\bl_operators\userpref.py\:324 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\userpref.py#L324>`__
 
 
 .. function:: keyconfig_import(*, filepath="keymap.py", filter_folder=True, filter_text=True, filter_python=True, keep_original=True)
@@ -315,7 +319,7 @@ Preferences Operators
    :type keep_original: bool
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/userpref.py\:259 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/userpref.py#L259>`__
+   :File: `startup\bl_operators\userpref.py\:259 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\userpref.py#L259>`__
 
 
 .. function:: keyconfig_remove()
@@ -324,7 +328,7 @@ Preferences Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/userpref.py\:463 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/userpref.py#L463>`__
+   :File: `startup\bl_operators\userpref.py\:463 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\userpref.py#L463>`__
 
 .. function:: keyconfig_test()
 
@@ -332,7 +336,7 @@ Preferences Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/userpref.py\:194 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/userpref.py#L194>`__
+   :File: `startup\bl_operators\userpref.py\:194 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\userpref.py#L194>`__
 
 .. function:: keyitem_add()
 
@@ -340,7 +344,7 @@ Preferences Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/userpref.py\:411 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/userpref.py#L411>`__
+   :File: `startup\bl_operators\userpref.py\:411 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\userpref.py#L411>`__
 
 .. function:: keyitem_remove(*, item_id=0)
 
@@ -350,7 +354,7 @@ Preferences Operators
    :type item_id: int
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/userpref.py\:443 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/userpref.py#L443>`__
+   :File: `startup\bl_operators\userpref.py\:443 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\userpref.py#L443>`__
 
 
 .. function:: keyitem_restore(*, item_id=0)
@@ -361,7 +365,7 @@ Preferences Operators
    :type item_id: int
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/userpref.py\:395 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/userpref.py#L395>`__
+   :File: `startup\bl_operators\userpref.py\:395 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\userpref.py#L395>`__
 
 
 .. function:: keymap_restore(*, all=False)
@@ -372,7 +376,7 @@ Preferences Operators
    :type all: bool
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/userpref.py\:366 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/userpref.py#L366>`__
+   :File: `startup\bl_operators\userpref.py\:366 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\userpref.py#L366>`__
 
 
 .. function:: reset_default_theme()
@@ -391,7 +395,7 @@ Preferences Operators
    :type filter_folder: bool
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/userpref.py\:1256 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/userpref.py#L1256>`__
+   :File: `startup\bl_operators\userpref.py\:1283 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\userpref.py#L1283>`__
 
 
 .. function:: script_directory_remove(*, index=0)
@@ -402,7 +406,7 @@ Preferences Operators
    :type index: int
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/userpref.py\:1286 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/userpref.py#L1286>`__
+   :File: `startup\bl_operators\userpref.py\:1313 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\userpref.py#L1313>`__
 
 
 .. function:: start_filter()
@@ -419,15 +423,15 @@ Preferences Operators
    :type index: int
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/userpref.py\:1227 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/userpref.py#L1227>`__
+   :File: `startup\bl_operators\userpref.py\:1254 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\userpref.py#L1254>`__
 
 
-.. function:: studiolight_install(*, files=None, directory="", filter_folder=True, filter_glob="*.png;*.jpg;*.hdr;*.exr", type='MATCAP')
+.. function:: studiolight_install(*, files=(), directory="", filter_folder=True, filter_glob="*.png;*.jpg;*.hdr;*.exr", type='MATCAP')
 
    Install a user defined light
 
-   :param files: File Path, (optional)
-   :type files: :class:`bpy_prop_collection`\ [:class:`OperatorFileListElement`] | None
+   :param files: File Path, (optional, :class:`bpy.types.OperatorFileListElement` properties)
+   :type files: Sequence[dict[str, Any]]
    :param directory: directory, (optional, never None)
    :type directory: str
    :param filter_folder: Filter Folders, (optional)
@@ -445,7 +449,7 @@ Preferences Operators
    :type type: Literal['MATCAP', 'WORLD', 'STUDIO']
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/userpref.py\:1110 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/userpref.py#L1110>`__
+   :File: `startup\bl_operators\userpref.py\:1122 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\userpref.py#L1122>`__
 
 
 .. function:: studiolight_new(*, filename="StudioLight")
@@ -456,7 +460,7 @@ Preferences Operators
    :type filename: str
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/userpref.py\:1157 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/userpref.py#L1157>`__
+   :File: `startup\bl_operators\userpref.py\:1184 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\userpref.py#L1184>`__
 
 
 .. function:: studiolight_uninstall(*, index=0)
@@ -467,7 +471,7 @@ Preferences Operators
    :type index: int
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/userpref.py\:1208 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/userpref.py#L1208>`__
+   :File: `startup\bl_operators\userpref.py\:1235 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\userpref.py#L1235>`__
 
 
 .. function:: theme_install(*, overwrite=True, filepath="", filter_folder=True, filter_glob="*.xml")
@@ -484,7 +488,7 @@ Preferences Operators
    :type filter_glob: str
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/userpref.py\:598 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/userpref.py#L598>`__
+   :File: `startup\bl_operators\userpref.py\:598 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\userpref.py#L598>`__
 
 
 .. function:: unassociate_blend()

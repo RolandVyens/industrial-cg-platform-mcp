@@ -20,6 +20,7 @@ base class --- :class:`bpy_struct`
    bpy.types.SpaceNodeEditor.rst
    bpy.types.SpaceOutliner.rst
    bpy.types.SpacePreferences.rst
+   bpy.types.SpaceProject.rst
    bpy.types.SpaceProperties.rst
    bpy.types.SpaceSequenceEditor.rst
    bpy.types.SpaceSpreadsheet.rst

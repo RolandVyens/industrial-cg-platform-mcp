@@ -14,17 +14,17 @@ base class --- :class:`bpy_prop_collection`
 
       Add a new channelbag to the strip, to contain animation channels for a specific slot
 
-      :param slot: Action Slot, The slot that should be animated by this channelbag
-      :type slot: :class:`ActionSlot` | None
-      :return: Newly created channelbag
+      :param slot: Action Slot, The slot that should be animated by this channelbag (never None)
+      :type slot: :class:`ActionSlot`
+      :return: Newly created channelbag (never None)
       :rtype: :class:`ActionChannelbag`
 
    .. method:: remove(channelbag)
 
       Remove the channelbag from the strip
 
-      :param channelbag: The channelbag to remove
-      :type channelbag: :class:`ActionChannelbag` | None
+      :param channelbag: The channelbag to remove (never None)
+      :type channelbag: :class:`ActionChannelbag`
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

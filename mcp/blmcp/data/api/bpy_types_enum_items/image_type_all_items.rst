@@ -12,9 +12,15 @@ Image Type All Items
 :OPEN_EXR: OpenEXR (.exr).
 
    Output image in OpenEXR format.
+:DEEP_EXR: Deep EXR (.exr).
+
+   Output deep image with per-sample depth for compositing.
 :PNG: PNG (.png).
 
    Output image in PNG format.
+:WEBP: WebP (.webp).
+
+   Output image in WebP format.
 
 
 ----
@@ -22,9 +28,18 @@ Image Type All Items
 :BMP: Bitmap (.bmp).
 
    Output image in bitmap format.
+:CINEON: Cineon (.cin).
+
+   Output image in Cineon format.
+:DPX: DPX (.dpx).
+
+   Output image in DPX format.
 :IRIS: Iris (.rgb).
 
    Output image in SGI IRIS format.
+:JPEG2000: JPEG 2000 (.jp2).
+
+   Output image in JPEG 2000 format.
 :HDR: Radiance HDR (.hdr).
 
    Output image in Radiance HDR format.
@@ -40,3 +55,5 @@ Image Type All Items
 :OPEN_EXR_MULTILAYER: OpenEXR MultiLayer (.exr).
 
    Output image in multilayer OpenEXR format.
+:FFMPEG: FFmpeg Video.
+

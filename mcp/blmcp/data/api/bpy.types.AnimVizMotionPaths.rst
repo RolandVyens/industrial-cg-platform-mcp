@@ -18,25 +18,25 @@ base class --- :class:`bpy_struct`
 
    .. attribute:: frame_after
 
-      Number of frames to show after the current frame (only for 'Around Frame' Onion-skinning method) (in [1, 524287], default 0)
+      Number of frames to show after the current frame (only for 'Around Frame' Onion-skinning method) (in [1, 524287], default 10)
 
       :type: int
 
    .. attribute:: frame_before
 
-      Number of frames to show before the current frame (only for 'Around Frame' Onion-skinning method) (in [1, 524287], default 0)
+      Number of frames to show before the current frame (only for 'Around Frame' Onion-skinning method) (in [1, 524287], default 10)
 
       :type: int
 
    .. attribute:: frame_end
 
-      End frame of range of paths to display/calculate (not for 'Around Frame' Onion-skinning method) (in [-inf, inf], default 0)
+      End frame of range of paths to display/calculate (not for 'Around Frame' Onion-skinning method) (in [-inf, inf], default 250)
 
       :type: int
 
    .. attribute:: frame_start
 
-      Starting frame of range of paths to display/calculate (not for 'Around Frame' Onion-skinning method) (in [-inf, inf], default 0)
+      Starting frame of range of paths to display/calculate (not for 'Around Frame' Onion-skinning method) (in [-inf, inf], default 1)
 
       :type: int
 
@@ -72,13 +72,13 @@ base class --- :class:`bpy_struct`
 
    .. attribute:: show_keyframe_highlight
 
-      Emphasize position of keyframes on Motion Paths (default False)
+      Emphasize position of keyframes on Motion Paths (default True)
 
       :type: bool
 
    .. attribute:: show_keyframe_numbers
 
-      Show frame numbers of Keyframes on Motion Paths (default False)
+      Show frame numbers of Keyframes on Motion Paths (default True)
 
       :type: bool
 

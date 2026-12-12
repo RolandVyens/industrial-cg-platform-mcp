@@ -52,7 +52,7 @@ base class --- :class:`bpy_prop_collection`
       :type modal: bool
       :param tool: Tool, Keymap for active tools (optional)
       :type tool: bool
-      :return: Key Map, Added key map
+      :return: Key Map, Added key map (never None)
       :rtype: :class:`KeyMap`
 
    .. method:: remove(keymap)
@@ -60,7 +60,7 @@ base class --- :class:`bpy_prop_collection`
       remove
 
       :param keymap: Key Map, Removed key map (never None)
-      :type keymap: :class:`KeyMap` | None
+      :type keymap: :class:`KeyMap`
 
    .. method:: clear()
 
@@ -78,7 +78,7 @@ base class --- :class:`bpy_prop_collection`
       :param region_type: Region Type, (optional)
       :type region_type: Literal[:ref:`rna_enum_region_type_items`]
       :return: Key Map, Corresponding key map
-      :rtype: :class:`KeyMap`
+      :rtype: :class:`KeyMap` | None
 
    .. method:: find_match(keymap)
 
@@ -87,7 +87,7 @@ base class --- :class:`bpy_prop_collection`
       :param keymap: Key Map, The key map for comparison
       :type keymap: :class:`KeyMap` | None
       :return: Key Map, Corresponding key map
-      :rtype: :class:`KeyMap`
+      :rtype: :class:`KeyMap` | None
 
    .. method:: find_modal(name)
 
@@ -96,7 +96,7 @@ base class --- :class:`bpy_prop_collection`
       :param name: Operator Name, (never None)
       :type name: str
       :return: Key Map, Corresponding key map
-      :rtype: :class:`KeyMap`
+      :rtype: :class:`KeyMap` | None
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

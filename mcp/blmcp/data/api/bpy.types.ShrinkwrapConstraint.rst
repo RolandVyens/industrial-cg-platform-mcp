@@ -31,13 +31,13 @@ base classes --- :class:`bpy_struct`, :class:`Constraint`
 
    .. attribute:: project_axis
 
-      Axis constrain to (default ``'POS_X'``)
+      Axis constrain to (default ``'POS_Z'``)
 
       :type: Literal[:ref:`rna_enum_object_axis_items`]
 
    .. attribute:: project_axis_space
 
-      Space for the projection axis (default ``'WORLD'``)
+      Space for the projection axis (default ``'LOCAL'``)
 
       - ``WORLD``
         World Space -- The constraint is applied relative to the world coordinate system.

@@ -12,7 +12,7 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`, :cla
 
    .. attribute:: distribution
 
-      Light scattering distribution on rough surface (default ``'BECKMANN'``)
+      Light scattering distribution on rough surface (default ``'MULTI_GGX'``)
 
       - ``BECKMANN``
         Beckmann.
@@ -25,7 +25,7 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`, :cla
 
    .. attribute:: fresnel_type
 
-      Fresnel method used to tint the metal (default ``'PHYSICAL_CONDUCTOR'``)
+      Fresnel method used to tint the metal (default ``'F82'``)
 
       - ``PHYSICAL_CONDUCTOR``
         Physical Conductor -- Fresnel conductor based on the complex refractive index per color channel.
@@ -48,7 +48,7 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`, :cla
       :param index: Index, (in [0, inf])
       :type index: int
       :return: result
-      :rtype: :class:`NodeInternalSocketTemplate`
+      :rtype: :class:`NodeInternalSocketTemplate` | None
 
    .. classmethod:: output_template(index)
 
@@ -57,7 +57,7 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`, :cla
       :param index: Index, (in [0, inf])
       :type index: int
       :return: result
-      :rtype: :class:`NodeInternalSocketTemplate`
+      :rtype: :class:`NodeInternalSocketTemplate` | None
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

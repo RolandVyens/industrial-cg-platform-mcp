@@ -74,7 +74,7 @@ base class --- :class:`bpy_struct`
 
       active
 
-      :return: Key Map, Active key map
+      :return: Key Map, Active key map (never None)
       :rtype: :class:`KeyMap`
 
    .. method:: restore_to_default()
@@ -87,7 +87,7 @@ base class --- :class:`bpy_struct`
       restore_item_to_default
 
       :param item: Item, (never None)
-      :type item: :class:`KeyMapItem` | None
+      :type item: :class:`KeyMapItem`
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

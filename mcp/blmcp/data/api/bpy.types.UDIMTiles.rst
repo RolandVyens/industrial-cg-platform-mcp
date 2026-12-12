@@ -31,7 +31,7 @@ base class --- :class:`bpy_prop_collection`
       :param label: Optional label for the tile (optional, never None)
       :type label: str
       :return: Newly created image tile
-      :rtype: :class:`UDIMTile`
+      :rtype: :class:`UDIMTile` | None
 
    .. method:: get(tile_number)
 
@@ -40,14 +40,14 @@ base class --- :class:`bpy_prop_collection`
       :param tile_number: Number of the tile (in [0, inf])
       :type tile_number: int
       :return: The tile
-      :rtype: :class:`UDIMTile`
+      :rtype: :class:`UDIMTile` | None
 
    .. method:: remove(tile)
 
       Remove an image tile
 
       :param tile: Image tile to remove (never None)
-      :type tile: :class:`UDIMTile` | None
+      :type tile: :class:`UDIMTile`
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

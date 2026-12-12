@@ -14,7 +14,7 @@ base class --- :class:`bpy_prop_collection`
 
       Add a style module to scene render layer Freestyle settings
 
-      :return: Newly created style module
+      :return: Newly created style module (never None)
       :rtype: :class:`FreestyleModuleSettings`
 
    .. method:: remove(module)
@@ -22,7 +22,7 @@ base class --- :class:`bpy_prop_collection`
       Remove a style module from scene render layer Freestyle settings
 
       :param module: Style module to remove (never None)
-      :type module: :class:`FreestyleModuleSettings` | None
+      :type module: :class:`FreestyleModuleSettings`
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

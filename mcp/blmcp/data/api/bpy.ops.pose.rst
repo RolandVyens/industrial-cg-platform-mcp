@@ -220,7 +220,7 @@ Pose Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-.. function:: paste(*, flipped=False, selected_mask=False)
+.. function:: paste(*, flipped=False, selected_mask=False, factor=1.0)
 
    Paste the stored pose on to the current pose
 
@@ -228,6 +228,8 @@ Pose Operators
    :type flipped: bool
    :param selected_mask: On Selected Only, Only paste the stored pose on to selected bones in the current pose (optional)
    :type selected_mask: bool
+   :param factor: Factor, Blends the current pose to the pose to paste. At 1, the pasted pose completely overwrites the current pose (in [-inf, inf], optional)
+   :type factor: float
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
@@ -502,7 +504,7 @@ Pose Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/bone_selection_sets.py\:147 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/bone_selection_sets.py#L147>`__
+   :File: `startup\bl_operators\bone_selection_sets.py\:147 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\bone_selection_sets.py#L147>`__
 
 .. function:: selection_set_add_and_assign()
 
@@ -510,7 +512,7 @@ Pose Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/bone_selection_sets.py\:278 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/bone_selection_sets.py#L278>`__
+   :File: `startup\bl_operators\bone_selection_sets.py\:278 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\bone_selection_sets.py#L278>`__
 
 .. function:: selection_set_assign()
 
@@ -518,7 +520,7 @@ Pose Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/bone_selection_sets.py\:194 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/bone_selection_sets.py#L194>`__
+   :File: `startup\bl_operators\bone_selection_sets.py\:194 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\bone_selection_sets.py#L194>`__
 
 .. function:: selection_set_copy()
 
@@ -526,7 +528,7 @@ Pose Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/bone_selection_sets.py\:290 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/bone_selection_sets.py#L290>`__
+   :File: `startup\bl_operators\bone_selection_sets.py\:290 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\bone_selection_sets.py#L290>`__
 
 .. function:: selection_set_delete_all()
 
@@ -534,7 +536,7 @@ Pose Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/bone_selection_sets.py\:77 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/bone_selection_sets.py#L77>`__
+   :File: `startup\bl_operators\bone_selection_sets.py\:77 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\bone_selection_sets.py#L77>`__
 
 .. function:: selection_set_deselect()
 
@@ -542,7 +544,7 @@ Pose Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/bone_selection_sets.py\:261 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/bone_selection_sets.py#L261>`__
+   :File: `startup\bl_operators\bone_selection_sets.py\:261 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\bone_selection_sets.py#L261>`__
 
 .. function:: selection_set_move(*, direction='UP')
 
@@ -552,7 +554,7 @@ Pose Operators
    :type direction: Literal['UP', 'DOWN']
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/bone_selection_sets.py\:126 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/bone_selection_sets.py#L126>`__
+   :File: `startup\bl_operators\bone_selection_sets.py\:126 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\bone_selection_sets.py#L126>`__
 
 
 .. function:: selection_set_paste()
@@ -561,7 +563,7 @@ Pose Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/bone_selection_sets.py\:302 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/bone_selection_sets.py#L302>`__
+   :File: `startup\bl_operators\bone_selection_sets.py\:302 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\bone_selection_sets.py#L302>`__
 
 .. function:: selection_set_remove()
 
@@ -569,7 +571,7 @@ Pose Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/bone_selection_sets.py\:165 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/bone_selection_sets.py#L165>`__
+   :File: `startup\bl_operators\bone_selection_sets.py\:165 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\bone_selection_sets.py#L165>`__
 
 .. function:: selection_set_remove_bones()
 
@@ -577,7 +579,7 @@ Pose Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/bone_selection_sets.py\:89 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/bone_selection_sets.py#L89>`__
+   :File: `startup\bl_operators\bone_selection_sets.py\:89 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\bone_selection_sets.py#L89>`__
 
 .. function:: selection_set_select(*, selection_set_index=-1)
 
@@ -587,7 +589,7 @@ Pose Operators
    :type selection_set_index: int
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/bone_selection_sets.py\:239 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/bone_selection_sets.py#L239>`__
+   :File: `startup\bl_operators\bone_selection_sets.py\:239 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\bone_selection_sets.py#L239>`__
 
 
 .. function:: selection_set_unassign()
@@ -596,7 +598,7 @@ Pose Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/bone_selection_sets.py\:213 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/bone_selection_sets.py#L213>`__
+   :File: `startup\bl_operators\bone_selection_sets.py\:213 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\bone_selection_sets.py#L213>`__
 
 .. function:: transforms_clear()
 

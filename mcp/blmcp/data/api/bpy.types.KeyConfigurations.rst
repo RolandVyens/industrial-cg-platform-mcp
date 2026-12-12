@@ -40,7 +40,7 @@ base class --- :class:`bpy_prop_collection`
 
       :param name: Name, (never None)
       :type name: str
-      :return: Key Configuration, Added key configuration
+      :return: Key Configuration, Added key configuration (never None)
       :rtype: :class:`KeyConfig`
 
    .. method:: remove(keyconfig)
@@ -48,7 +48,7 @@ base class --- :class:`bpy_prop_collection`
       remove
 
       :param keyconfig: Key Configuration, Removed key configuration (never None)
-      :type keyconfig: :class:`KeyConfig` | None
+      :type keyconfig: :class:`KeyConfig`
 
    .. method:: find_item_from_operator(idname, *, context='INVOKE_DEFAULT', properties=None, include={'ACTIONZONE', 'KEYBOARD', 'MOUSE', 'NDOF'}, exclude=set())
 
@@ -65,11 +65,11 @@ base class --- :class:`bpy_prop_collection`
       :param exclude: Exclude, (optional)
       :type exclude: set[Literal[:ref:`rna_enum_event_type_mask_items`]]
       :return:
-         ``keymap``, :class:`KeyMap`
+         ``keymap``, :class:`KeyMap` | None
 
-         ``item``, :class:`KeyMapItem`
+         ``item``, :class:`KeyMapItem` | None
 
-      :rtype: tuple[:class:`KeyMap`, :class:`KeyMapItem`]
+      :rtype: tuple[:class:`KeyMap` | None, :class:`KeyMapItem` | None]
 
    .. method:: update(*, keep_properties=False)
 

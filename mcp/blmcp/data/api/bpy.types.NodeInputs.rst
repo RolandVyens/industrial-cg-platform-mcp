@@ -22,7 +22,7 @@ base class --- :class:`bpy_prop_collection`
       :type identifier: str
       :param use_multi_input: Make the socket multi-input (valid for inputs only) (optional)
       :type use_multi_input: bool
-      :return: New socket
+      :return: New socket (never None)
       :rtype: :class:`NodeSocket`
 
    .. method:: remove(socket)

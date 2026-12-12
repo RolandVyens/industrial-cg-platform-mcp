@@ -25,7 +25,7 @@ base classes --- :class:`bpy_struct`, :class:`ActionStrip`
       :param ensure: Create if necessary, Ensure the channelbag exists for this slot, creating it if necessary (optional)
       :type ensure: bool
       :return: Channels
-      :rtype: :class:`ActionChannelbag`
+      :rtype: :class:`ActionChannelbag` | None
 
    .. method:: key_insert(slot, data_path, array_index, value, time)
 

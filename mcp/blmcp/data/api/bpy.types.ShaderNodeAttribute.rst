@@ -28,8 +28,10 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`, :cla
         Instancer -- The attribute is associated with the instancer particle system or object, falling back to the Object mode if the attribute isn't found, or the object is not instanced.
       - ``VIEW_LAYER``
         View Layer -- The attribute is associated with the View Layer, Scene or World that is being rendered.
+      - ``LIGHT``
+        Light -- The attribute is associated with the Light that is being rendered.
 
-      :type: Literal['GEOMETRY', 'OBJECT', 'INSTANCER', 'VIEW_LAYER']
+      :type: Literal['GEOMETRY', 'OBJECT', 'INSTANCER', 'VIEW_LAYER', 'LIGHT']
 
    .. classmethod:: is_registered_node_type()
 
@@ -45,7 +47,7 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`, :cla
       :param index: Index, (in [0, inf])
       :type index: int
       :return: result
-      :rtype: :class:`NodeInternalSocketTemplate`
+      :rtype: :class:`NodeInternalSocketTemplate` | None
 
    .. classmethod:: output_template(index)
 
@@ -54,7 +56,7 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`, :cla
       :param index: Index, (in [0, inf])
       :type index: int
       :return: result
-      :rtype: :class:`NodeInternalSocketTemplate`
+      :rtype: :class:`NodeInternalSocketTemplate` | None
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

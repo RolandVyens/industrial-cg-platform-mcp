@@ -16,7 +16,7 @@ base class --- :class:`bpy_prop_collection`
 
       :param name: New name for the data-block (never None)
       :type name: str
-      :return: New world data-block
+      :return: New world data-block (never None)
       :rtype: :class:`World`
 
    .. method:: remove(world, *, do_unlink=True, do_id_user=True, do_ui_user=True)
@@ -24,7 +24,7 @@ base class --- :class:`bpy_prop_collection`
       Remove a world from the current blendfile
 
       :param world: World to remove (never None)
-      :type world: :class:`World` | None
+      :type world: :class:`World`
       :param do_unlink: Unlink all usages of this world before deleting it (optional)
       :type do_unlink: bool
       :param do_id_user: Decrement user counter of all data-blocks used by this world (optional)

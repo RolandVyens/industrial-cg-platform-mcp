@@ -16,7 +16,7 @@ base class --- :class:`bpy_prop_collection`
 
       :param path: Path, OpenXR component path (never None)
       :type path: str
-      :return: Component Path, Added component path
+      :return: Component Path, Added component path (never None)
       :rtype: :class:`XrComponentPath`
 
    .. method:: remove(component_path)
@@ -24,7 +24,7 @@ base class --- :class:`bpy_prop_collection`
       remove
 
       :param component_path: Component Path, (never None)
-      :type component_path: :class:`XrComponentPath` | None
+      :type component_path: :class:`XrComponentPath`
 
    .. method:: find(path)
 
@@ -33,7 +33,7 @@ base class --- :class:`bpy_prop_collection`
       :param path: Path, OpenXR component path (never None)
       :type path: str
       :return: Component Path, The component path with the given path
-      :rtype: :class:`XrComponentPath`
+      :rtype: :class:`XrComponentPath` | None
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

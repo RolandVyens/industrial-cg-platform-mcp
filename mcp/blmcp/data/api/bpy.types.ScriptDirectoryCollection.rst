@@ -13,6 +13,7 @@ base class --- :class:`bpy_prop_collection`
 
       Add a new Python script directory
 
+      :return: (never None)
       :rtype: :class:`ScriptDirectory`
 
    .. classmethod:: remove(script_directory)
@@ -20,7 +21,7 @@ base class --- :class:`bpy_prop_collection`
       Remove a Python script directory
 
       :param script_directory: (never None)
-      :type script_directory: :class:`ScriptDirectory` | None
+      :type script_directory: :class:`ScriptDirectory`
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

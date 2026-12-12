@@ -18,7 +18,7 @@ base classes --- :class:`bpy_struct`, :class:`StripModifier`
 
    .. attribute:: white_value
 
-      This color defines white in the strip (array of 3 items, in [0, 1], default (0.0, 0.0, 0.0))
+      This color defines white in the strip (array of 3 items, in [0, 1], default (1.0, 1.0, 1.0))
 
       :type: :class:`mathutils.Color`
 

@@ -284,7 +284,7 @@ base class --- :class:`bpy_struct`
       Test if the operator can be called or not
 
       :param context: (never None)
-      :type context: :class:`Context` | None
+      :type context: :class:`Context`
       :rtype: bool
 
    .. method:: execute(context)
@@ -292,7 +292,7 @@ base class --- :class:`bpy_struct`
       Execute the operator
 
       :param context: (never None)
-      :type context: :class:`Context` | None
+      :type context: :class:`Context`
       :return: result
       :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
@@ -301,7 +301,7 @@ base class --- :class:`bpy_struct`
       Check the operator settings, return True to signal a change to redraw
 
       :param context: (never None)
-      :type context: :class:`Context` | None
+      :type context: :class:`Context`
       :return: result
       :rtype: bool
 
@@ -310,9 +310,9 @@ base class --- :class:`bpy_struct`
       Invoke the operator
 
       :param context: (never None)
-      :type context: :class:`Context` | None
+      :type context: :class:`Context`
       :param event: (never None)
-      :type event: :class:`Event` | None
+      :type event: :class:`Event`
       :return: result
       :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
@@ -321,9 +321,9 @@ base class --- :class:`bpy_struct`
       Modal operator function
 
       :param context: (never None)
-      :type context: :class:`Context` | None
+      :type context: :class:`Context`
       :param event: (never None)
-      :type event: :class:`Event` | None
+      :type event: :class:`Event`
       :return: result
       :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
@@ -332,23 +332,23 @@ base class --- :class:`bpy_struct`
       Draw function for the operator
 
       :param context: (never None)
-      :type context: :class:`Context` | None
+      :type context: :class:`Context`
 
    .. method:: cancel(context)
 
       Called when the operator is canceled
 
       :param context: (never None)
-      :type context: :class:`Context` | None
+      :type context: :class:`Context`
 
    .. classmethod:: description(context, properties)
 
       Compute a description string that depends on parameters
 
       :param context: (never None)
-      :type context: :class:`Context` | None
+      :type context: :class:`Context`
       :param properties: (never None)
-      :type properties: :class:`OperatorProperties` | None
+      :type properties: :class:`OperatorProperties`
       :return: result
       :rtype: str
 

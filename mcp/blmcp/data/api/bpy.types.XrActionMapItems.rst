@@ -18,7 +18,7 @@ base class --- :class:`bpy_prop_collection`
       :type name: str
       :param replace_existing: Replace Existing, Replace any existing item with the same name
       :type replace_existing: bool
-      :return: Item, Added action map item
+      :return: Item, Added action map item (never None)
       :rtype: :class:`XrActionMapItem`
 
    .. method:: new_from_item(item)
@@ -26,8 +26,8 @@ base class --- :class:`bpy_prop_collection`
       new_from_item
 
       :param item: Item, Item to use as a reference (never None)
-      :type item: :class:`XrActionMapItem` | None
-      :return: Item, Added action map item
+      :type item: :class:`XrActionMapItem`
+      :return: Item, Added action map item (never None)
       :rtype: :class:`XrActionMapItem`
 
    .. method:: remove(item)
@@ -35,7 +35,7 @@ base class --- :class:`bpy_prop_collection`
       remove
 
       :param item: Item, (never None)
-      :type item: :class:`XrActionMapItem` | None
+      :type item: :class:`XrActionMapItem`
 
    .. method:: find(name)
 
@@ -44,7 +44,7 @@ base class --- :class:`bpy_prop_collection`
       :param name: Name, (never None)
       :type name: str
       :return: Item, The action map item with the given name
-      :rtype: :class:`XrActionMapItem`
+      :rtype: :class:`XrActionMapItem` | None
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

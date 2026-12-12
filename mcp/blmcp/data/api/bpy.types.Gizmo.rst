@@ -201,14 +201,14 @@ base class --- :class:`bpy_struct`
       
 
       :param context: (never None)
-      :type context: :class:`Context` | None
+      :type context: :class:`Context`
 
    .. method:: draw_select(context, *, select_id=0)
 
       
 
       :param context: (never None)
-      :type context: :class:`Context` | None
+      :type context: :class:`Context`
       :param select_id: (in [0, inf], optional)
       :type select_id: int
 
@@ -217,7 +217,7 @@ base class --- :class:`bpy_struct`
       
 
       :param context: (never None)
-      :type context: :class:`Context` | None
+      :type context: :class:`Context`
       :param location: Location, Region coordinates (array of 2 items, in [-inf, inf], never None)
       :type location: Sequence[int]
       :return: Use -1 to skip this gizmo (in [-1, inf])
@@ -228,9 +228,9 @@ base class --- :class:`bpy_struct`
       
 
       :param context: (never None)
-      :type context: :class:`Context` | None
+      :type context: :class:`Context`
       :param event: (never None)
-      :type event: :class:`Event` | None
+      :type event: :class:`Event`
       :param tweak: Tweak
       :type tweak: set[Literal['PRECISE', 'SNAP']]
       :return: result
@@ -246,9 +246,9 @@ base class --- :class:`bpy_struct`
       
 
       :param context: (never None)
-      :type context: :class:`Context` | None
+      :type context: :class:`Context`
       :param event: (never None)
-      :type event: :class:`Event` | None
+      :type event: :class:`Event`
       :return: result
       :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
@@ -257,7 +257,7 @@ base class --- :class:`bpy_struct`
       
 
       :param context: (never None)
-      :type context: :class:`Context` | None
+      :type context: :class:`Context`
       :param cancel: Cancel, otherwise confirm
       :type cancel: bool
 
@@ -304,7 +304,7 @@ base class --- :class:`bpy_struct`
       :param target: Target property (never None)
       :type target: str
       :param data: Data from which to take property (never None)
-      :type data: :class:`AnyType` | None
+      :type data: :class:`AnyType`
       :param property: Identifier of property in data (never None)
       :type property: str
       :param index: (in [-1, inf], optional)
@@ -318,7 +318,7 @@ base class --- :class:`bpy_struct`
       :type operator: str
       :param index: Part index, (in [0, 255], optional)
       :type index: int
-      :return: Operator properties to fill in
+      :return: Operator properties to fill in (never None)
       :rtype: :class:`OperatorProperties`
 
    .. method:: target_is_valid(property)
@@ -331,7 +331,7 @@ base class --- :class:`bpy_struct`
 
    .. method:: draw_custom_shape(shape, *, matrix=None, select_id=None)
 
-      Draw a shape created form :class:`Gizmo.draw_custom_shape`.
+      Draw a shape created from :class:`Gizmo.new_custom_shape`.
       
       :param shape: The cached shape to draw.
       :type shape: Any

@@ -10,22 +10,51 @@ base class --- :class:`bpy_struct`
 
    Information about the color space used for data-blocks in a blend file
 
+   .. data:: is_failed_opencolorio_config
+
+      The requested OpenColorIO config failed to load (default False, readonly)
+
+      :type: bool
+
    .. data:: is_missing_opencolorio_config
 
       A color space, view or display was not found, which likely means the OpenColorIO config used to create this blend file is missing (default False, readonly)
 
       :type: bool
 
+   .. data:: ocio_config_path
+
+      File path or URI of the OpenColorIO configuration currently in use (default "", readonly, never None)
+
+      :type: str
+
+   .. data:: ocio_config_source
+
+      Where the OpenColorIO configuration came from (default ``'BLENDER_OCIO'``, readonly)
+
+      - ``BLENDER_OCIO``
+        BLENDER_OCIO environment variable -- The BLENDER_OCIO environment variable.
+      - ``OCIO``
+        OCIO environment variable -- The OCIO environment variable.
+      - ``PROJECT``
+        Project -- The active project's OpenColorIO configuration setting.
+      - ``BLENDER``
+        Blender -- The OpenColorIO configuration bundled with Blender.
+      - ``FALLBACK``
+        Fallback -- The built-in fallback configuration, if loading other configurations failed.
+
+      :type: Literal['BLENDER_OCIO', 'OCIO', 'PROJECT', 'BLENDER', 'FALLBACK']
+
    .. data:: working_space
 
       Color space used for all scene linear colors in this file, and for compositing, shader and geometry nodes processing (readonly)
 
       - ``Linear Rec.709``
-        Linear Rec.709 -- Linear BT.709 with illuminant D65 white point.
+        Linear Rec.709 -- Linear BT.709(sRGB) with illuminant D65 white point.
       - ``Linear Rec.2020``
         Linear Rec.2020 -- Linear BT.2020 with illuminant D65 white point.
       - ``ACEScg``
-        ACEScg -- Linear AP1 with ACES white point.
+        ACEScg -- Open Domain Linear AP1 Tristimulus with D60 white point - AKA ACEScg.
 
       :type: Literal['Linear Rec.709', 'Linear Rec.2020', 'ACEScg']
 

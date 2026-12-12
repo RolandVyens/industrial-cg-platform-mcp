@@ -3,13 +3,52 @@ Extensions Operators
 
 .. module:: bpy.ops.extensions
 
+.. function:: package_asset_library_disable(*, pkg_id="", repo_index=-1)
+
+   Disable this asset library in Preferences (keeps the entry for re-enabling later)
+
+   :param pkg_id: Package ID, (optional, never None)
+   :type pkg_id: str
+   :param repo_index: Repo Index, (in [-inf, inf], optional)
+   :type repo_index: int
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+   :File: `addons_core\bl_pkg\bl_extension_ops.py\:4032 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core\bl_pkg\bl_extension_ops.py#L4032>`__
+
+
+.. function:: package_asset_library_enable(*, pkg_id="", repo_index=-1)
+
+   Enable this asset library in Preferences
+
+   :param pkg_id: Package ID, (optional, never None)
+   :type pkg_id: str
+   :param repo_index: Repo Index, (in [-inf, inf], optional)
+   :type repo_index: int
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+   :File: `addons_core\bl_pkg\bl_extension_ops.py\:4010 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core\bl_pkg\bl_extension_ops.py#L4010>`__
+
+
+.. function:: package_asset_library_show(*, pkg_id="", repo_index=-1)
+
+   Show this asset library in Preferences
+
+   :param pkg_id: Package ID, (optional, never None)
+   :type pkg_id: str
+   :param repo_index: Repo Index, (in [-inf, inf], optional)
+   :type repo_index: int
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+   :File: `addons_core\bl_pkg\bl_extension_ops.py\:4049 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core\bl_pkg\bl_extension_ops.py#L4049>`__
+
+
 .. function:: package_disable()
 
    Turn off this extension
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `addons_core/bl_pkg/bl_extension_ops.py\:3593 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core/bl_pkg/bl_extension_ops.py#L3593>`__
+   :File: `addons_core\bl_pkg\bl_extension_ops.py\:3966 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core\bl_pkg\bl_extension_ops.py#L3966>`__
 
 .. function:: package_install(*, repo_directory="", repo_index=-1, pkg_id="", enable_on_install=True, url="", do_legacy_replace=False)
 
@@ -29,10 +68,10 @@ Extensions Operators
    :type do_legacy_replace: bool
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `addons_core/bl_pkg/bl_extension_ops.py\:1502 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core/bl_pkg/bl_extension_ops.py#L1502>`__
+   :File: `addons_core\bl_pkg\bl_extension_ops.py\:1816 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core\bl_pkg\bl_extension_ops.py#L1816>`__
 
 
-.. function:: package_install_files(*, filter_glob="*.zip;*.py", directory="", files=None, filepath="", repo='', enable_on_install=True, target='', overwrite=True, url="")
+.. function:: package_install_files(*, filter_glob="*.zip;*.py", directory="", files=(), filepath="", repo='', enable_on_install=True, target='', overwrite=True, url="")
 
    Install extensions from files into a locally managed repository
 
@@ -40,8 +79,8 @@ Extensions Operators
    :type filter_glob: str
    :param directory: Directory, (optional, never None)
    :type directory: str
-   :param files: files, (optional)
-   :type files: :class:`bpy_prop_collection`\ [:class:`OperatorFileListElement`] | None
+   :param files: files, (optional, :class:`bpy.types.OperatorFileListElement` properties)
+   :type files: Sequence[dict[str, Any]]
    :param filepath: filepath, (optional, never None)
    :type filepath: str
    :param repo: User Repository, The user repository to install extensions into (optional)
@@ -56,7 +95,7 @@ Extensions Operators
    :type url: str
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `addons_core/bl_pkg/bl_extension_ops.py\:1502 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core/bl_pkg/bl_extension_ops.py#L1502>`__
+   :File: `addons_core\bl_pkg\bl_extension_ops.py\:1816 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core\bl_pkg\bl_extension_ops.py#L1816>`__
 
 
 .. function:: package_install_marked(*, enable_on_install=True)
@@ -67,7 +106,7 @@ Extensions Operators
    :type enable_on_install: bool
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `addons_core/bl_pkg/bl_extension_ops.py\:1502 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core/bl_pkg/bl_extension_ops.py#L1502>`__
+   :File: `addons_core\bl_pkg\bl_extension_ops.py\:1816 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core\bl_pkg\bl_extension_ops.py#L1816>`__
 
 
 .. function:: package_mark_clear(*, pkg_id="", repo_index=-1)
@@ -80,7 +119,7 @@ Extensions Operators
    :type repo_index: int
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `addons_core/bl_pkg/bl_extension_ops.py\:3680 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core/bl_pkg/bl_extension_ops.py#L3680>`__
+   :File: `addons_core\bl_pkg\bl_extension_ops.py\:4120 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core\bl_pkg\bl_extension_ops.py#L4120>`__
 
 
 .. function:: package_mark_clear_all()
@@ -89,7 +128,7 @@ Extensions Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `addons_core/bl_pkg/bl_extension_ops.py\:3727 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core/bl_pkg/bl_extension_ops.py#L3727>`__
+   :File: `addons_core\bl_pkg\bl_extension_ops.py\:4167 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core\bl_pkg\bl_extension_ops.py#L4167>`__
 
 .. function:: package_mark_set(*, pkg_id="", repo_index=-1)
 
@@ -101,7 +140,7 @@ Extensions Operators
    :type repo_index: int
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `addons_core/bl_pkg/bl_extension_ops.py\:3666 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core/bl_pkg/bl_extension_ops.py#L3666>`__
+   :File: `addons_core\bl_pkg\bl_extension_ops.py\:4106 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core\bl_pkg\bl_extension_ops.py#L4106>`__
 
 
 .. function:: package_mark_set_all()
@@ -110,7 +149,7 @@ Extensions Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `addons_core/bl_pkg/bl_extension_ops.py\:3691 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core/bl_pkg/bl_extension_ops.py#L3691>`__
+   :File: `addons_core\bl_pkg\bl_extension_ops.py\:4131 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core\bl_pkg\bl_extension_ops.py#L4131>`__
 
 .. function:: package_obsolete_marked()
 
@@ -118,7 +157,7 @@ Extensions Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `addons_core/bl_pkg/bl_extension_ops.py\:3784 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core/bl_pkg/bl_extension_ops.py#L3784>`__
+   :File: `addons_core\bl_pkg\bl_extension_ops.py\:4224 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core\bl_pkg\bl_extension_ops.py#L4224>`__
 
 .. function:: package_show_clear(*, pkg_id="", repo_index=-1)
 
@@ -130,7 +169,7 @@ Extensions Operators
    :type repo_index: int
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `addons_core/bl_pkg/bl_extension_ops.py\:3753 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core/bl_pkg/bl_extension_ops.py#L3753>`__
+   :File: `addons_core\bl_pkg\bl_extension_ops.py\:4193 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core\bl_pkg\bl_extension_ops.py#L4193>`__
 
 
 .. function:: package_show_set(*, pkg_id="", repo_index=-1)
@@ -143,7 +182,7 @@ Extensions Operators
    :type repo_index: int
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `addons_core/bl_pkg/bl_extension_ops.py\:3739 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core/bl_pkg/bl_extension_ops.py#L3739>`__
+   :File: `addons_core\bl_pkg\bl_extension_ops.py\:4179 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core\bl_pkg\bl_extension_ops.py#L4179>`__
 
 
 .. function:: package_show_settings(*, pkg_id="", repo_index=-1)
@@ -156,7 +195,7 @@ Extensions Operators
    :type repo_index: int
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `addons_core/bl_pkg/bl_extension_ops.py\:3767 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core/bl_pkg/bl_extension_ops.py#L3767>`__
+   :File: `addons_core\bl_pkg\bl_extension_ops.py\:4207 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core\bl_pkg\bl_extension_ops.py#L4207>`__
 
 
 .. function:: package_theme_disable(*, pkg_id="", repo_index=-1)
@@ -169,7 +208,7 @@ Extensions Operators
    :type repo_index: int
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `addons_core/bl_pkg/bl_extension_ops.py\:3621 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core/bl_pkg/bl_extension_ops.py#L3621>`__
+   :File: `addons_core\bl_pkg\bl_extension_ops.py\:3994 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core\bl_pkg\bl_extension_ops.py#L3994>`__
 
 
 .. function:: package_theme_enable(*, pkg_id="", repo_index=-1)
@@ -182,7 +221,7 @@ Extensions Operators
    :type repo_index: int
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `addons_core/bl_pkg/bl_extension_ops.py\:3607 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core/bl_pkg/bl_extension_ops.py#L3607>`__
+   :File: `addons_core\bl_pkg\bl_extension_ops.py\:3980 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core\bl_pkg\bl_extension_ops.py#L3980>`__
 
 
 .. function:: package_uninstall(*, repo_directory="", repo_index=-1, pkg_id="")
@@ -197,7 +236,7 @@ Extensions Operators
    :type pkg_id: str
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `addons_core/bl_pkg/bl_extension_ops.py\:1502 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core/bl_pkg/bl_extension_ops.py#L1502>`__
+   :File: `addons_core\bl_pkg\bl_extension_ops.py\:1816 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core\bl_pkg\bl_extension_ops.py#L1816>`__
 
 
 .. function:: package_uninstall_marked()
@@ -206,7 +245,7 @@ Extensions Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `addons_core/bl_pkg/bl_extension_ops.py\:1502 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core/bl_pkg/bl_extension_ops.py#L1502>`__
+   :File: `addons_core\bl_pkg\bl_extension_ops.py\:1816 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core\bl_pkg\bl_extension_ops.py#L1816>`__
 
 .. function:: package_uninstall_system()
 
@@ -214,7 +253,7 @@ Extensions Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `addons_core/bl_pkg/bl_extension_ops.py\:3584 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core/bl_pkg/bl_extension_ops.py#L3584>`__
+   :File: `addons_core\bl_pkg\bl_extension_ops.py\:3957 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core\bl_pkg\bl_extension_ops.py#L3957>`__
 
 .. function:: package_upgrade_all(*, use_active_only=False)
 
@@ -224,7 +263,7 @@ Extensions Operators
    :type use_active_only: bool
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `addons_core/bl_pkg/bl_extension_ops.py\:1502 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core/bl_pkg/bl_extension_ops.py#L1502>`__
+   :File: `addons_core\bl_pkg\bl_extension_ops.py\:1816 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core\bl_pkg\bl_extension_ops.py#L1816>`__
 
 
 .. function:: repo_enable_from_drop(*, repo_index=-1)
@@ -235,7 +274,7 @@ Extensions Operators
    :type repo_index: int
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `addons_core/bl_pkg/bl_extension_ops.py\:1835 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core/bl_pkg/bl_extension_ops.py#L1835>`__
+   :File: `addons_core\bl_pkg\bl_extension_ops.py\:2156 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core\bl_pkg\bl_extension_ops.py#L2156>`__
 
 
 .. function:: repo_lock_all()
@@ -244,7 +283,7 @@ Extensions Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `addons_core/bl_pkg/bl_extension_ops.py\:3853 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core/bl_pkg/bl_extension_ops.py#L3853>`__
+   :File: `addons_core\bl_pkg\bl_extension_ops.py\:4293 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core\bl_pkg\bl_extension_ops.py#L4293>`__
 
 .. function:: repo_refresh_all(*, use_active_only=False)
 
@@ -254,7 +293,7 @@ Extensions Operators
    :type use_active_only: bool
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `addons_core/bl_pkg/bl_extension_ops.py\:1744 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core/bl_pkg/bl_extension_ops.py#L1744>`__
+   :File: `addons_core\bl_pkg\bl_extension_ops.py\:2060 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core\bl_pkg\bl_extension_ops.py#L2060>`__
 
 
 .. function:: repo_sync(*, repo_directory="", repo_index=-1)
@@ -267,7 +306,7 @@ Extensions Operators
    :type repo_index: int
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `addons_core/bl_pkg/bl_extension_ops.py\:1502 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core/bl_pkg/bl_extension_ops.py#L1502>`__
+   :File: `addons_core\bl_pkg\bl_extension_ops.py\:1816 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core\bl_pkg\bl_extension_ops.py#L1816>`__
 
 
 .. function:: repo_sync_all(*, use_active_only=False)
@@ -278,7 +317,7 @@ Extensions Operators
    :type use_active_only: bool
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `addons_core/bl_pkg/bl_extension_ops.py\:1502 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core/bl_pkg/bl_extension_ops.py#L1502>`__
+   :File: `addons_core\bl_pkg\bl_extension_ops.py\:1816 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core\bl_pkg\bl_extension_ops.py#L1816>`__
 
 
 .. function:: repo_unlock()
@@ -287,7 +326,7 @@ Extensions Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `addons_core/bl_pkg/bl_extension_ops.py\:1922 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core/bl_pkg/bl_extension_ops.py#L1922>`__
+   :File: `addons_core\bl_pkg\bl_extension_ops.py\:2243 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core\bl_pkg\bl_extension_ops.py#L2243>`__
 
 .. function:: repo_unlock_all()
 
@@ -295,7 +334,7 @@ Extensions Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `addons_core/bl_pkg/bl_extension_ops.py\:3879 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core/bl_pkg/bl_extension_ops.py#L3879>`__
+   :File: `addons_core\bl_pkg\bl_extension_ops.py\:4319 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core\bl_pkg\bl_extension_ops.py#L4319>`__
 
 .. function:: status_clear()
 
@@ -303,7 +342,7 @@ Extensions Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `addons_core/bl_pkg/bl_extension_ops.py\:3652 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core/bl_pkg/bl_extension_ops.py#L3652>`__
+   :File: `addons_core\bl_pkg\bl_extension_ops.py\:4092 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core\bl_pkg\bl_extension_ops.py#L4092>`__
 
 .. function:: status_clear_errors()
 
@@ -311,7 +350,7 @@ Extensions Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `addons_core/bl_pkg/bl_extension_ops.py\:3641 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core/bl_pkg/bl_extension_ops.py#L3641>`__
+   :File: `addons_core\bl_pkg\bl_extension_ops.py\:4081 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core\bl_pkg\bl_extension_ops.py#L4081>`__
 
 .. function:: userpref_allow_online()
 
@@ -319,7 +358,7 @@ Extensions Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `addons_core/bl_pkg/bl_extension_ops.py\:4005 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core/bl_pkg/bl_extension_ops.py#L4005>`__
+   :File: `addons_core\bl_pkg\bl_extension_ops.py\:4507 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core\bl_pkg\bl_extension_ops.py#L4507>`__
 
 .. function:: userpref_allow_online_popup()
 
@@ -327,7 +366,7 @@ Extensions Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `addons_core/bl_pkg/bl_extension_ops.py\:4020 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core/bl_pkg/bl_extension_ops.py#L4020>`__
+   :File: `addons_core\bl_pkg\bl_extension_ops.py\:4522 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core\bl_pkg\bl_extension_ops.py#L4522>`__
 
 .. function:: userpref_show_for_update()
 
@@ -335,7 +374,7 @@ Extensions Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `addons_core/bl_pkg/bl_extension_ops.py\:3944 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core/bl_pkg/bl_extension_ops.py#L3944>`__
+   :File: `addons_core\bl_pkg\bl_extension_ops.py\:4384 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core\bl_pkg\bl_extension_ops.py#L4384>`__
 
 .. function:: userpref_show_online()
 
@@ -343,7 +382,18 @@ Extensions Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `addons_core/bl_pkg/bl_extension_ops.py\:3984 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core/bl_pkg/bl_extension_ops.py#L3984>`__
+   :File: `addons_core\bl_pkg\bl_extension_ops.py\:4486 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core\bl_pkg\bl_extension_ops.py#L4486>`__
+
+.. function:: userpref_show_package(*, extension_id="")
+
+   Show this extension in Preferences
+
+   :param extension_id: Extension ID, The extension to show, formatted as "{repo_module}.{pkg_id}" (optional, never None)
+   :type extension_id: str
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+   :File: `addons_core\bl_pkg\bl_extension_ops.py\:4420 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core\bl_pkg\bl_extension_ops.py#L4420>`__
+
 
 .. function:: userpref_tags_set(*, value=False, data_path="")
 
@@ -355,6 +405,6 @@ Extensions Operators
    :type data_path: str
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `addons_core/bl_pkg/bl_extension_ops.py\:3913 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core/bl_pkg/bl_extension_ops.py#L3913>`__
+   :File: `addons_core\bl_pkg\bl_extension_ops.py\:4353 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core\bl_pkg\bl_extension_ops.py#L4353>`__
 
 

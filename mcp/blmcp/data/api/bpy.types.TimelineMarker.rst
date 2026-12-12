@@ -41,7 +41,7 @@ base class --- :class:`bpy_struct`
       :param do_create: Ensure that system properties are created if they do not exist yet (optional)
       :type do_create: bool
       :return: The system properties root container, or None if there are no system properties stored in this data yet, and its creation was not requested
-      :rtype: :class:`PropertyGroup`
+      :rtype: :class:`PropertyGroup` | None
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    
@@ -108,6 +108,8 @@ References
 .. hlist::
    :columns: 2
 
+   - :mod:`bpy.context.markers`
+   - :mod:`bpy.context.selected_markers`
    - :class:`Action.pose_markers`
    - :class:`ActionPoseMarkers.active`
    - :class:`ActionPoseMarkers.new`

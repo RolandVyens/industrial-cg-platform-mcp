@@ -9,7 +9,7 @@ Sound Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-.. function:: mixdown(*, filepath="", check_existing=True, filter_blender=False, filter_backup=False, filter_image=False, filter_movie=False, filter_python=False, filter_font=False, filter_sound=True, filter_text=False, filter_archive=False, filter_btx=False, filter_alembic=False, filter_usd=False, filter_obj=False, filter_volume=False, filter_folder=True, filter_blenlib=False, filemode=9, relative_path=True, display_type='DEFAULT', sort_method='')
+.. function:: mixdown(*, filepath="", check_existing=True, filter_blender=False, filter_backup=False, filter_image=False, filter_movie=False, filter_python=False, filter_font=False, filter_sound=True, filter_text=False, filter_archive=False, filter_btx=False, filter_alembic=False, filter_usd=False, filter_obj=False, filter_volume=False, filter_folder=True, filter_blenlib=False, filemode=9, relative_path=True, display_type='DEFAULT', sort_method='', accuracy=1024, container='FLAC', codec='FLAC', channels='STEREO', format='S16', mixrate=48000, bitrate=192, split_channels=False)
 
    Mix the scene's audio to a sound file
 
@@ -66,6 +66,84 @@ Sound Operators
    :type display_type: Literal['DEFAULT', 'LIST_VERTICAL', 'LIST_HORIZONTAL', 'THUMBNAIL']
    :param sort_method: File sorting mode, (optional)
    :type sort_method: str
+   :param accuracy: Accuracy, Sample accuracy, important for animation data (the lower the value, the more accurate) (in [1, inf], optional)
+   :type accuracy: int
+   :param container: Container, File format (optional)
+
+      - ``AAC``
+        AAC -- Advanced Audio Coding.
+      - ``AC3``
+        AC3 -- Dolby Digital ATRAC 3.
+      - ``FLAC``
+        FLAC -- Free Lossless Audio Codec.
+      - ``MATROSKA``
+        MKV -- Matroska.
+      - ``MP2``
+        MP2 -- MPEG-1 Audio Layer II.
+      - ``MP3``
+        MP3 -- MPEG-2 Audio Layer III.
+      - ``OGG``
+        OGG -- Xiph.Org Ogg Container.
+      - ``WAV``
+        WAV -- Waveform Audio File Format.
+   :type container: Literal['AAC', 'AC3', 'FLAC', 'MATROSKA', 'MP2', 'MP3', 'OGG', 'WAV']
+   :param codec: Codec, Audio Codec (optional)
+
+      - ``AAC``
+        AAC -- Advanced Audio Coding.
+      - ``AC3``
+        AC3 -- Dolby Digital ATRAC 3.
+      - ``FLAC``
+        FLAC -- Free Lossless Audio Codec.
+      - ``MP2``
+        MP2 -- MPEG-1 Audio Layer II.
+      - ``MP3``
+        MP3 -- MPEG-2 Audio Layer III.
+      - ``PCM``
+        PCM -- Pulse Code Modulation (RAW).
+      - ``VORBIS``
+        Vorbis -- Xiph.Org Vorbis Codec.
+   :type codec: Literal['AAC', 'AC3', 'FLAC', 'MP2', 'MP3', 'PCM', 'VORBIS']
+   :param channels: Channels, Audio channel count (optional)
+
+      - ``MONO``
+        Mono -- Single audio channel.
+      - ``STEREO``
+        Stereo -- Stereo audio channels.
+      - ``STEREO_LFE``
+        Stereo LFE -- Stereo with LFE channel.
+      - ``SURROUND4``
+        4 Channels -- 4 channel surround sound.
+      - ``SURROUND5``
+        5 Channels -- 5 channel surround sound.
+      - ``SURROUND51``
+        5.1 Surround -- 5.1 surround sound.
+      - ``SURROUND61``
+        6.1 Surround -- 6.1 surround sound.
+      - ``SURROUND71``
+        7.1 Surround -- 7.1 surround sound.
+   :type channels: Literal['MONO', 'STEREO', 'STEREO_LFE', 'SURROUND4', 'SURROUND5', 'SURROUND51', 'SURROUND61', 'SURROUND71']
+   :param format: Format, Sample format (optional)
+
+      - ``U8``
+        U8 -- 8-bit unsigned.
+      - ``S16``
+        S16 -- 16-bit signed.
+      - ``S24``
+        S24 -- 24-bit signed.
+      - ``S32``
+        S32 -- 32-bit signed.
+      - ``F32``
+        F32 -- 32-bit floating-point.
+      - ``F64``
+        F64 -- 64-bit floating-point.
+   :type format: Literal['U8', 'S16', 'S24', 'S32', 'F32', 'F64']
+   :param mixrate: Sample Rate, Sample rate in samples/s (in [8000, 192000], optional)
+   :type mixrate: int
+   :param bitrate: Bitrate, Bitrate in kbit/s (in [32, 512], optional)
+   :type bitrate: int
+   :param split_channels: Split channels, Each channel will be rendered into a mono file (optional)
+   :type split_channels: bool
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 

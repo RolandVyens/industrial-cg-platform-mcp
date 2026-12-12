@@ -224,6 +224,8 @@ def _register_stubs() -> None:
             "code-block",
             "danger",
             "deprecated",
+            # Collapsible section directive emitted by Blender 5.3+ sphinx_doc_gen.py.
+            "details",
             "error",
             "hint",
             "important",

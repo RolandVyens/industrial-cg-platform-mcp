@@ -16,7 +16,7 @@ base class --- :class:`bpy_prop_collection`
 
       :param name: New name for the data-block (never None)
       :type name: str
-      :return: New text data-block
+      :return: New text data-block (never None)
       :rtype: :class:`Text`
 
    .. method:: remove(text, *, do_unlink=True, do_id_user=True, do_ui_user=True)
@@ -24,7 +24,7 @@ base class --- :class:`bpy_prop_collection`
       Remove a text from the current blendfile
 
       :param text: Text to remove (never None)
-      :type text: :class:`Text` | None
+      :type text: :class:`Text`
       :param do_unlink: Unlink all usages of this text before deleting it (optional)
       :type do_unlink: bool
       :param do_id_user: Decrement user counter of all data-blocks used by this text (optional)
@@ -40,7 +40,7 @@ base class --- :class:`bpy_prop_collection`
       :type filepath: str
       :param internal: Make internal, Make text file internal after loading (optional)
       :type internal: bool
-      :return: New text data-block
+      :return: New text data-block (never None)
       :rtype: :class:`Text`
 
    .. method:: tag(value)

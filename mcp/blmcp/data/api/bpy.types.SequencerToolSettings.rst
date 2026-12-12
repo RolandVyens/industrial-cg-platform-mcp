@@ -17,20 +17,13 @@ base class --- :class:`bpy_struct`
 
    .. attribute:: overlap_mode
 
-      How to resolve overlap after transformation (default ``'EXPAND'``)
+      How to resolve overlap after transformation (default ``'RIPPLE'``)
 
-      - ``EXPAND``
-        Expand -- Move strips so transformed strips fit.
-      - ``OVERWRITE``
-        Overwrite -- Trim or split strips to resolve overlap.
-      - ``SHUFFLE``
-        Shuffle -- Move transformed strips to nearest free space to resolve overlap.
-
-      :type: Literal['EXPAND', 'OVERWRITE', 'SHUFFLE']
+      :type: Literal[:ref:`rna_enum_strip_overlap_mode_items`]
 
    .. attribute:: pivot_point
 
-      Rotation or scaling pivot point (default ``'CENTER'``)
+      Rotation or scaling pivot point (default ``'MEDIAN'``)
 
       - ``CENTER``
         Bounding Box Center.
@@ -42,6 +35,30 @@ base class --- :class:`bpy_struct`
         Individual Origins -- Pivot around each selected island's own median point.
 
       :type: Literal['CENTER', 'MEDIAN', 'CURSOR', 'INDIVIDUAL_ORIGINS']
+
+   .. attribute:: ripple_all_channels
+
+      Ripple strips on other channels too, else only strips on the same channels as the edited strips (default True)
+
+      :type: bool
+
+   .. attribute:: ripple_clear_ranges
+
+      Delete strip contents inside the removed ranges on rippled channels so later strips close the full gap, else ripple later strips only as far as they can (default True)
+
+      :type: bool
+
+   .. attribute:: ripple_insert
+
+      Split strips at the leftmost edited handle and push the remainder aside, else ripple only as far as needed to resolve the overlap (default False)
+
+      :type: bool
+
+   .. attribute:: ripple_markers
+
+      Ripple markers along with strips (default True)
+
+      :type: bool
 
    .. attribute:: snap_distance
 

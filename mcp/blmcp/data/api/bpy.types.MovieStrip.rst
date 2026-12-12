@@ -25,7 +25,7 @@ base classes --- :class:`bpy_struct`, :class:`Strip`
 
       Animation end offset (trim end) (in [0, inf], default 0)
 
-      .. deprecated:: 5.10 removal planned in version 6.0
+      .. deprecated:: 5.1 removal planned in version 6.0
 
          Replaced by '.content_trim_end'.
 
@@ -35,7 +35,7 @@ base classes --- :class:`bpy_struct`, :class:`Strip`
 
       Animation start offset (trim start) (in [0, inf], default 0)
 
-      .. deprecated:: 5.10 removal planned in version 6.0
+      .. deprecated:: 5.1 removal planned in version 6.0
 
          Replaced by '.content_trim_start'.
 
@@ -197,7 +197,7 @@ base classes --- :class:`bpy_struct`, :class:`Strip`
       Retrieve metadata of the movie file
 
       :return: Dict-like object containing the metadata
-      :rtype: :class:`IDPropertyWrapPtr`
+      :rtype: :class:`IDPropertyWrapPtr` | None
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

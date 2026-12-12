@@ -259,6 +259,70 @@ Mesh Operators
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
+.. function:: convex_hull(*, delete_unused=True, use_existing_faces=True, make_holes=False, join_triangles=True, face_threshold=0.698132, shape_threshold=0.698132, topology_influence=0.0, uvs=False, vcols=False, seam=False, sharp=False, materials=False, deselect_joined=False)
+
+   Enclose selected vertices in a convex polyhedron
+
+   :param delete_unused: Delete Unused, Delete selected elements that are not used by the hull (optional)
+   :type delete_unused: bool
+   :param use_existing_faces: Use Existing Faces, Skip hull triangles that are covered by a pre-existing face (optional)
+   :type use_existing_faces: bool
+   :param make_holes: Make Holes, Delete selected faces that are used by the hull (optional)
+   :type make_holes: bool
+   :param join_triangles: Join Triangles, Merge adjacent triangles into quads (optional)
+   :type join_triangles: bool
+   :param face_threshold: Max Face Angle, Face angle limit (in [0, 3.14159], optional)
+   :type face_threshold: float
+   :param shape_threshold: Max Shape Angle, Shape angle limit (in [0, 3.14159], optional)
+   :type shape_threshold: float
+   :param topology_influence: Topology Influence, How much to prioritize regular grids of quads as well as quads that touch existing quads (in [0, 2], optional)
+   :type topology_influence: float
+   :param uvs: Compare UVs, (optional)
+   :type uvs: bool
+   :param vcols: Compare Color Attributes, (optional)
+   :type vcols: bool
+   :param seam: Compare Seam, (optional)
+   :type seam: bool
+   :param sharp: Compare Sharp, (optional)
+   :type sharp: bool
+   :param materials: Compare Materials, (optional)
+   :type materials: bool
+   :param deselect_joined: Deselect Joined, Only select remaining triangles that were not merged (optional)
+   :type deselect_joined: bool
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+
+.. function:: curve_edge_loops_between_selected(*, factor=1.0, clamp_elevation='NONE', extend_loop=False, regular=True, lock=(False, False, False), interpolation='CUBIC')
+
+   Fits the unselected edge loops to a curve defined by the selected vertices
+
+   :param factor: Factor, Curving factor (in [0, 1], optional)
+   :type factor: float
+   :param clamp_elevation: Clamp Elevation, Restrictions on how the vertices can be moved (wire edges are not supported) (optional)
+
+      - ``NONE``
+        None -- No restrictions on vertex movement.
+      - ``RAISE``
+        Only Raise -- Only allow extrusions.
+      - ``LOWER``
+        Only Lower -- Only allow indentation.
+   :type clamp_elevation: Literal['NONE', 'RAISE', 'LOWER']
+   :param extend_loop: Extend Loop, Extends the tool to work beyond the boundaries of the selected vertices (optional)
+   :type extend_loop: bool
+   :param regular: Space Evenly, Distribute vertices at constant distances along the curve (optional)
+   :type regular: bool
+   :param lock: Lock, Lock editing of the axis (array of 3 items, optional)
+   :type lock: Sequence[bool]
+   :param interpolation: Interpolation, Algorithm used for interpolation (optional)
+
+      - ``CUBIC``
+        Cubic -- Natural cubic spline, smooth results.
+      - ``LINEAR``
+        Linear -- Simple and fast linear algorithm.
+   :type interpolation: Literal['CUBIC', 'LINEAR']
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+
 .. function:: customdata_custom_splitnormals_add()
 
    Add a custom normals layer, if none exists yet
@@ -483,12 +547,14 @@ Mesh Operators
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
-.. function:: edgering_select(*, delimit_edge_ring={'NGONS'}, extend=False, deselect=False, toggle=False, object_index=-1, edge_index=-1, vert_index=-1, face_index=-1)
+.. function:: edgering_select(*, delimit_edge_ring={'NGONS'}, delimit_face_loop=set(), extend=False, deselect=False, toggle=False, object_index=-1, edge_index=-1, vert_index=-1, face_index=-1)
 
    Select an edge ring
 
    :param delimit_edge_ring: Edge Ring Delimit, Delimit edge ring selection (optional)
    :type delimit_edge_ring: set[Literal[:ref:`rna_enum_mesh_walk_delimit_edge_ring_items`]]
+   :param delimit_face_loop: Face Loop Delimit, Delimit face loop selection (optional)
+   :type delimit_face_loop: set[Literal[:ref:`rna_enum_mesh_walk_delimit_face_loop_items`]]
    :param extend: Extend Select, Extend the selection (optional)
    :type extend: bool
    :param deselect: Deselect, Remove from the selection (optional)
@@ -729,6 +795,28 @@ Mesh Operators
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
+.. function:: fit_edge_loops_to_annotation(*, factor=1.0, delete_strokes=False, method='SPREAD', lock=(False, False, False))
+
+   Stretch selected vertices to active stroke
+
+   :param factor: Factor, Annotation factor (in [0, 1], optional)
+   :type factor: float
+   :param delete_strokes: Delete Strokes, Remove strokes if they have been used (optional)
+   :type delete_strokes: bool
+   :param method: Method, Method of distributing the vertices over the stroke (optional)
+
+      - ``SPREAD``
+        Spread -- Distribute vertices along the full stroke, retaining relative distances between the vertices.
+      - ``SPREAD_EVENLY``
+        Spread Evenly -- Distribute vertices at regular distances along the full stroke .
+      - ``PROJECT``
+        Project -- Project vertices onto the stroke using vertex normals and connected edges. Requires more exact annotation placement, otherwise it may do nothing.
+   :type method: Literal['SPREAD', 'SPREAD_EVENLY', 'PROJECT']
+   :param lock: Lock, Lock editing of the axis (array of 3 items, optional)
+   :type lock: Sequence[bool]
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+
 .. function:: flatten(*, factor=1.0, method='BEST_FIT', lock=(False, False, False))
 
    Flatten vertices on a best-fitting plane
@@ -963,6 +1051,24 @@ Mesh Operators
    :type MESH_OT_loopcut: dict[str, Any]
    :param TRANSFORM_OT_edge_slide: Edge Slide, Slide an edge loop along a mesh (optional, :func:`bpy.ops.transform.edge_slide` keyword arguments)
    :type TRANSFORM_OT_edge_slide: dict[str, Any]
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+
+.. function:: mark_freestyle_edge(*, clear=False)
+
+   (Un)mark selected edges as Freestyle feature edges
+
+   :param clear: Clear, (optional)
+   :type clear: bool
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+
+.. function:: mark_freestyle_face(*, clear=False)
+
+   (Un)mark selected faces for exclusion from Freestyle feature edge detection
+
+   :param clear: Clear, (optional)
+   :type clear: bool
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
@@ -1552,6 +1658,43 @@ Mesh Operators
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
+.. function:: primitive_quad_sphere_add(*, segments=4, method='EVEN_AREA', radius=1.0, calc_uvs=True, enter_editmode=False, align='WORLD', location=(0.0, 0.0, 0.0), rotation=(0.0, 0.0, 0.0), scale=(0.0, 0.0, 0.0))
+
+   Construct a spherical mesh from a subdivided cube, consisting entirely of four-sided faces
+
+   :param segments: Segments, (in [1, 500], optional)
+   :type segments: int
+   :param method: Method, Mapping from the cube onto the sphere (optional)
+
+      - ``EVEN_AREA``
+        Even Area -- Distribute the area evenly between faces.
+      - ``EVEN_ANGLE``
+        Even Angle -- Distribute vertices at an even angle, spacing each axis as an exact circle.
+   :type method: Literal['EVEN_AREA', 'EVEN_ANGLE']
+   :param radius: Radius, (in [0, inf], optional)
+   :type radius: float
+   :param calc_uvs: Generate UVs, Generate a default UV map (optional)
+   :type calc_uvs: bool
+   :param enter_editmode: Enter Edit Mode, Enter edit mode when adding this object (optional)
+   :type enter_editmode: bool
+   :param align: Align, The alignment of the new object (optional)
+
+      - ``WORLD``
+        World -- Align the new object to the world.
+      - ``VIEW``
+        View -- Align the new object to the view.
+      - ``CURSOR``
+        3D Cursor -- Use the 3D cursor orientation for the new object.
+   :type align: Literal['WORLD', 'VIEW', 'CURSOR']
+   :param location: Location, Location for the newly added object (array of 3 items, in [-inf, inf], optional)
+   :type location: :class:`mathutils.Vector` | Sequence[float]
+   :param rotation: Rotation, Rotation for the newly added object (array of 3 items, in [-inf, inf], optional)
+   :type rotation: :class:`mathutils.Euler` | Sequence[float]
+   :param scale: Scale, Scale for the newly added object (array of 3 items, in [-inf, inf], optional)
+   :type scale: :class:`mathutils.Vector` | Sequence[float]
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+
 .. function:: primitive_torus_add(*, align='WORLD', location=(0.0, 0.0, 0.0), rotation=(0.0, 0.0, 0.0), major_segments=48, minor_segments=12, mode='MAJOR_MINOR', major_radius=1.0, minor_radius=0.25, abso_major_rad=1.25, abso_minor_rad=0.75, generate_uvs=True)
 
    Construct a torus mesh
@@ -1592,7 +1735,7 @@ Mesh Operators
    :type generate_uvs: bool
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/add_mesh_torus.py\:222 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/add_mesh_torus.py#L222>`__
+   :File: `startup\bl_operators\add_mesh_torus.py\:222 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\add_mesh_torus.py#L222>`__
 
 
 .. function:: primitive_uv_sphere_add(*, segments=32, ring_count=16, radius=1.0, calc_uvs=True, enter_editmode=False, align='WORLD', location=(0.0, 0.0, 0.0), rotation=(0.0, 0.0, 0.0), scale=(0.0, 0.0, 0.0))
@@ -1644,6 +1787,24 @@ Mesh Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+.. function:: relax_edge_loops(*, iterations=1, even_spacing=True, interpolation='CUBIC')
+
+   Relax the loop, so it is smoother
+
+   :param iterations: Iterations, Number of times the loop is relaxed (in [1, 25], optional)
+   :type iterations: int
+   :param even_spacing: Space Evenly, Distribute vertices at constant distances along the loop (optional)
+   :type even_spacing: bool
+   :param interpolation: Interpolation, Algorithm used for interpolation (optional)
+
+      - ``CUBIC``
+        Cubic -- Natural cubic spline, smooth results.
+      - ``LINEAR``
+        Linear -- Relax edge loops using linear interpolation.
+   :type interpolation: Literal['CUBIC', 'LINEAR']
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+
 .. function:: remove_doubles(*, threshold=0.0001, use_centroid=True, use_unselected=False, use_sharp_edge_from_normals=False)
 
    Merge vertices based on their proximity
@@ -1939,7 +2100,7 @@ Mesh Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/mesh.py\:18 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/mesh.py#L18>`__
+   :File: `startup\bl_operators\mesh.py\:18 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\mesh.py#L18>`__
 
 .. function:: select_non_manifold(*, extend=True, use_wire=True, use_boundary=True, use_multi_face=True, use_non_contiguous=True, use_verts=True)
 
@@ -1979,7 +2140,7 @@ Mesh Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/mesh.py\:43 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/mesh.py#L43>`__
+   :File: `startup\bl_operators\mesh.py\:43 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\mesh.py#L43>`__
 
 .. function:: select_random(*, ratio=0.5, seed=0, action='SELECT')
 
@@ -2004,7 +2165,7 @@ Mesh Operators
    Select similar vertices, edges or faces by property types
 
    :param type: Type, (optional)
-   :type type: Literal['VERT_NORMAL', 'VERT_FACES', 'VERT_GROUPS', 'VERT_EDGES', 'VERT_CREASE', 'EDGE_LENGTH', 'EDGE_DIR', 'EDGE_FACES', 'EDGE_FACE_ANGLE', 'EDGE_CREASE', 'EDGE_BEVEL', 'EDGE_SEAM', 'EDGE_SHARP', 'FACE_MATERIAL', 'FACE_AREA', 'FACE_SIDES', 'FACE_PERIMETER', 'FACE_NORMAL', 'FACE_COPLANAR', 'FACE_SMOOTH']
+   :type type: Literal['VERT_NORMAL', 'VERT_FACES', 'VERT_GROUPS', 'VERT_EDGES', 'VERT_CREASE', 'EDGE_LENGTH', 'EDGE_DIR', 'EDGE_FACES', 'EDGE_FACE_ANGLE', 'EDGE_CREASE', 'EDGE_BEVEL', 'EDGE_SEAM', 'EDGE_SHARP', 'EDGE_FREESTYLE', 'FACE_MATERIAL', 'FACE_AREA', 'FACE_SIDES', 'FACE_PERIMETER', 'FACE_NORMAL', 'FACE_COPLANAR', 'FACE_SMOOTH', 'FACE_FREESTYLE']
    :param compare: Compare, (optional)
    :type compare: Literal['EQUAL', 'GREATER', 'LESS']
    :param threshold: Threshold, (in [0, 100000], optional)

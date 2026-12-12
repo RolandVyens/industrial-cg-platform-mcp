@@ -1,11 +1,11 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-Blender 5.2 Python API Documentation
+Blender 5.3 Python API Documentation
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
 Welcome to the Python API documentation for `Blender <https://www.blender.org>`__, the free and open source 3D creation suite.
 
-This site can be used offline: `Download the full documentation (zipped HTML files) <blender_python_reference_5_2.zip>`__
+This site can be used offline: `Download the full documentation (zipped HTML files) <blender_python_reference_5_3.zip>`__
 
 .. toctree::
    :hidden:
@@ -53,10 +53,12 @@ Documentation
    :maxdepth: 1
    :caption: Standalone Modules
 
+   aud
    bl_math
    blf
    bmesh
    bpy_extras
+   freestyle
    gpu
    gpu_extras
    idprop

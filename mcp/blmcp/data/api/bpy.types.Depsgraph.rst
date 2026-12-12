@@ -232,7 +232,7 @@ base class --- :class:`bpy_struct`
       :param id: Original ID to get evaluated complementary part for
       :type id: :class:`ID` | None
       :return: Evaluated ID for the given original one
-      :rtype: :class:`ID`
+      :rtype: :class:`ID` | None
 
    .. method:: id_type_updated(id_type)
 
@@ -315,7 +315,6 @@ References
    - :class:`Object.camera_fit_coords`
    - :class:`Object.closest_point_on_mesh`
    - :class:`Object.crazyspace_eval`
-   - :class:`Object.dm_info`
    - :class:`Object.ray_cast`
    - :class:`Object.to_curve`
    - :class:`Object.to_mesh`

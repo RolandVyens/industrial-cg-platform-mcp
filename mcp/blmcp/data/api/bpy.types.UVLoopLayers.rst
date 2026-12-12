@@ -43,14 +43,14 @@ base class --- :class:`bpy_prop_collection`
       :param do_init: Whether new layer's data should be initialized by copying current active one, or if none is active, with a default UVmap (optional)
       :type do_init: bool
       :return: The newly created layer
-      :rtype: :class:`MeshUVLoopLayer`
+      :rtype: :class:`MeshUVLoopLayer` | None
 
    .. method:: remove(layer)
 
       Remove a UV map layer
 
       :param layer: The layer to remove (never None)
-      :type layer: :class:`MeshUVLoopLayer` | None
+      :type layer: :class:`MeshUVLoopLayer`
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

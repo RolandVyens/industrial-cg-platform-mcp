@@ -30,7 +30,7 @@ base class --- :class:`bpy_prop_collection`
       :param keyframe_type: Type of keyframe to insert (optional)
       :type keyframe_type: Literal[:ref:`rna_enum_beztriple_keyframe_type_items`]
       :return: Newly created keyframe
-      :rtype: :class:`Keyframe`
+      :rtype: :class:`Keyframe` | None
 
    .. method:: add(count)
 
@@ -44,7 +44,7 @@ base class --- :class:`bpy_prop_collection`
       Remove keyframe from an F-Curve
 
       :param keyframe: Keyframe to remove (never None)
-      :type keyframe: :class:`Keyframe` | None
+      :type keyframe: :class:`Keyframe`
       :param fast: Fast, Fast keyframe removal to avoid recalculating the curve each time (optional)
       :type fast: bool
 

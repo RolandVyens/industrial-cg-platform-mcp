@@ -20,18 +20,18 @@ base class --- :class:`bpy_prop_collection`
       :type index: int
       :param group_name: Group Name, Name of the Group for this F-Curve, will be created if it does not exist yet (optional, never None)
       :type group_name: str
-      :return: Newly created F-Curve
+      :return: Newly created F-Curve (never None)
       :rtype: :class:`FCurve`
 
    .. method:: new_from_fcurve(source, *, data_path="")
 
       Copy an F-Curve into the channelbag. The original F-Curve is unchanged
 
-      :param source: Source F-Curve, The F-Curve to copy
-      :type source: :class:`FCurve` | None
+      :param source: Source F-Curve, The F-Curve to copy (never None)
+      :type source: :class:`FCurve`
       :param data_path: Data Path, F-Curve data path to use. If not provided, this will use the same data path as the given F-Curve (optional, never None)
       :type data_path: str
-      :return: Newly created F-Curve
+      :return: Newly created F-Curve (never None)
       :rtype: :class:`FCurve`
 
    .. method:: ensure(data_path, *, index=0, group_name="")
@@ -44,7 +44,7 @@ base class --- :class:`bpy_prop_collection`
       :type index: int
       :param group_name: Group Name, Name of the Group for this F-Curve, will be created if it does not exist yet. This parameter is ignored if the F-Curve already exists (optional, never None)
       :type group_name: str
-      :return: Found or newly created F-Curve
+      :return: Found or newly created F-Curve (never None)
       :rtype: :class:`FCurve`
 
    .. method:: find(data_path, *, index=0)
@@ -56,14 +56,14 @@ base class --- :class:`bpy_prop_collection`
       :param index: Index, Array index (in [0, inf], optional)
       :type index: int
       :return: The found F-Curve, or None if it does not exist
-      :rtype: :class:`FCurve`
+      :rtype: :class:`FCurve` | None
 
    .. method:: remove(fcurve)
 
       Remove F-Curve
 
       :param fcurve: F-Curve to remove (never None)
-      :type fcurve: :class:`FCurve` | None
+      :type fcurve: :class:`FCurve`
 
    .. method:: clear()
 

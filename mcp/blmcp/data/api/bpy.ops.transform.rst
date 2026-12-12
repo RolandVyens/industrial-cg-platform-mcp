@@ -363,7 +363,7 @@ Transform Operators
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
-.. function:: seq_slide(*, value=(0.0, 0.0), use_restore_handle_selection=False, snap=False, texture_space=False, remove_on_cancel=False, use_duplicated_keyframes=False, view2d_edge_pan=False, release_confirm=False, use_accurate=False)
+.. function:: seq_slide(*, value=(0.0, 0.0), use_restore_handle_selection=False, overlap_mode='SHUFFLE', all_channels=True, markers=True, insert=False, snap=False, texture_space=False, remove_on_cancel=False, use_duplicated_keyframes=False, view2d_edge_pan=False, release_confirm=False, use_accurate=False)
 
    Slide a sequence strip in time
 
@@ -371,6 +371,14 @@ Transform Operators
    :type value: :class:`mathutils.Vector` | Sequence[float]
    :param use_restore_handle_selection: Restore Handle Selection, Restore handle selection after tweaking (optional)
    :type use_restore_handle_selection: bool
+   :param overlap_mode: Overlap Mode, How to resolve overlap after transformation (optional)
+   :type overlap_mode: Literal[:ref:`rna_enum_strip_overlap_mode_items`]
+   :param all_channels: All Channels, Ripple strips on other channels too, else only strips on the same channels as the edited strips (optional)
+   :type all_channels: bool
+   :param markers: Markers, Ripple markers along with strips (optional)
+   :type markers: bool
+   :param insert: Insert, Split strips at the leftmost edited handle and push the remainder aside, else ripple only as far as needed to resolve the overlap (optional)
+   :type insert: bool
    :param snap: Use Snapping Options, (optional)
    :type snap: bool
    :param texture_space: Edit Texture Space, Edit object data texture space (optional)

@@ -15,12 +15,12 @@ base class --- :class:`bpy_prop_collection`
       new
 
       :param xr_session_state: XR Session State, (never None)
-      :type xr_session_state: :class:`XrSessionState` | None
+      :type xr_session_state: :class:`XrSessionState`
       :param name: Name, (never None)
       :type name: str
       :param replace_existing: Replace Existing, Replace any existing actionmap with the same name
       :type replace_existing: bool
-      :return: Action Map, Added action map
+      :return: Action Map, Added action map (never None)
       :rtype: :class:`XrActionMap`
 
    .. classmethod:: new_from_actionmap(xr_session_state, actionmap)
@@ -28,10 +28,10 @@ base class --- :class:`bpy_prop_collection`
       new_from_actionmap
 
       :param xr_session_state: XR Session State, (never None)
-      :type xr_session_state: :class:`XrSessionState` | None
+      :type xr_session_state: :class:`XrSessionState`
       :param actionmap: Action Map, Action map to use as a reference (never None)
-      :type actionmap: :class:`XrActionMap` | None
-      :return: Action Map, Added action map
+      :type actionmap: :class:`XrActionMap`
+      :return: Action Map, Added action map (never None)
       :rtype: :class:`XrActionMap`
 
    .. classmethod:: remove(xr_session_state, actionmap)
@@ -39,20 +39,20 @@ base class --- :class:`bpy_prop_collection`
       remove
 
       :param xr_session_state: XR Session State, (never None)
-      :type xr_session_state: :class:`XrSessionState` | None
+      :type xr_session_state: :class:`XrSessionState`
       :param actionmap: Action Map, Removed action map (never None)
-      :type actionmap: :class:`XrActionMap` | None
+      :type actionmap: :class:`XrActionMap`
 
    .. classmethod:: find(xr_session_state, name)
 
       find
 
       :param xr_session_state: XR Session State, (never None)
-      :type xr_session_state: :class:`XrSessionState` | None
+      :type xr_session_state: :class:`XrSessionState`
       :param name: Name, (never None)
       :type name: str
       :return: Action Map, The action map with the given name
-      :rtype: :class:`XrActionMap`
+      :rtype: :class:`XrActionMap` | None
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

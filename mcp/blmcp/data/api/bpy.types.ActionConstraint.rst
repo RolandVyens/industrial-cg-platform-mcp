@@ -105,7 +105,7 @@ base classes --- :class:`bpy_struct`, :class:`Constraint`
 
    .. attribute:: transform_channel
 
-      Transformation channel from the target that is used to key the Action (default ``'ROTATION_X'``)
+      Transformation channel from the target that is used to key the Action (default ``'LOCATION_X'``)
 
       :type: Literal['LOCATION_X', 'LOCATION_Y', 'LOCATION_Z', 'ROTATION_X', 'ROTATION_Y', 'ROTATION_Z', 'SCALE_X', 'SCALE_Y', 'SCALE_Z']
 

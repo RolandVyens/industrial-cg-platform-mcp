@@ -22,7 +22,7 @@ base class --- :class:`bpy_prop_collection`
 
       :param name: New name for the bone (never None)
       :type name: str
-      :return: Newly created edit bone
+      :return: Newly created edit bone (never None)
       :rtype: :class:`EditBone`
 
    .. method:: remove(bone)
@@ -30,7 +30,7 @@ base class --- :class:`bpy_prop_collection`
       Remove an existing bone from the armature
 
       :param bone: EditBone to remove (never None)
-      :type bone: :class:`EditBone` | None
+      :type bone: :class:`EditBone`
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

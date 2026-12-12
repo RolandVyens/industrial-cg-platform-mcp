@@ -35,7 +35,7 @@ base class --- :class:`bpy_struct`
 
    .. attribute:: filepath
 
-      Image filepath to use when saving externally (default "//", never None, blend relative ``//`` prefix supported)
+      Image filepath to use when saving externally (default "", never None, blend relative ``//`` prefix supported)
 
       :type: str
 

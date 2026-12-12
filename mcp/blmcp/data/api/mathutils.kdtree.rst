@@ -3,17 +3,19 @@ KDTree Utilities (mathutils.kdtree)
 
 .. module:: mathutils.kdtree
 
-Generic 3-dimensional kd-tree to perform spatial searches.
+Generic 2D/3D KD-tree to perform spatial searches.
 
 
 .. literalinclude:: ./examples/mathutils.kdtree.0.py
 
-.. class:: KDTree(size)
+.. class:: KDTree(size, *, dimensions=3)
 
-   KDTree(size) -> new kd-tree initialized to hold up to ``size`` items.
+   A KD-tree initialized to hold up to ``size`` items.
 
    :param size: Maximum number of items.
    :type size: int
+   :param dimensions: The dimensions of the tree (2 or 3).
+   :type dimensions: int
 
    .. note::
 
@@ -32,7 +34,7 @@ Generic 3-dimensional kd-tree to perform spatial searches.
    
       Find nearest point to ``co``.
    
-      :param co: 3D coordinate.
+      :param co: Point position. Can be 2D or 3D, based on the KDTree dimensions.
       :type co: Sequence[float]
       :param filter: function which takes an index and returns True for indices to include in the search.
       :type filter: Callable[[int], bool] | None
@@ -45,7 +47,7 @@ Generic 3-dimensional kd-tree to perform spatial searches.
    
       Find nearest ``n`` points to ``co``.
    
-      :param co: 3D coordinate.
+      :param co: Point position. Can be 2D or 3D, based on the KDTree dimensions.
       :type co: Sequence[float]
       :param n: Number of points to find.
       :type n: int
@@ -57,7 +59,7 @@ Generic 3-dimensional kd-tree to perform spatial searches.
    
       Find all points within ``radius`` of ``co``.
    
-      :param co: 3D coordinate.
+      :param co: Point position. Can be 2D or 3D, based on the KDTree dimensions.
       :type co: Sequence[float]
       :param radius: Maximum distance to search for points.
       :type radius: float
@@ -69,10 +71,17 @@ Generic 3-dimensional kd-tree to perform spatial searches.
    
       Insert a point into the KDTree.
    
-      :param co: Point 3d position.
+      :param co: Point position. Can be 2D or 3D, based on the KDTree dimensions.
       :type co: Sequence[float]
       :param index: The index of the point (must be non-negative).
       :type index: int
+
+
+   .. attribute:: dimensions
+
+      KDTree dimensions.
+      
+      :type: int
 
 
 

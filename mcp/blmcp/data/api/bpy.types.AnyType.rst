@@ -115,6 +115,7 @@ References
    - :class:`UILayout.template_component_menu`
    - :class:`UILayout.template_curve_mapping`
    - :class:`UILayout.template_curveprofile`
+   - :class:`UILayout.template_filepath`
    - :class:`UILayout.template_greasepencil_color`
    - :class:`UILayout.template_histogram`
    - :class:`UILayout.template_icon_view`
@@ -143,4 +144,5 @@ References
    - :class:`UIList.draw_item`
    - :class:`UIList.draw_item`
    - :class:`UIList.filter_items`
+   - :class:`WindowManager.try_activate_rna_button`
 

@@ -100,7 +100,7 @@ base classes --- :class:`bpy_struct`, :class:`ID`
 
       Use shader nodes to render the light (default False)
 
-      .. deprecated:: 5.10 removal planned in version 6.0
+      .. deprecated:: 5.1 removal planned in version 6.0
 
          Unused but kept for compatibility reasons. Setting the property has no effect, and getting it always returns True.
 
@@ -172,6 +172,7 @@ Inherited Properties
    - :class:`ID.name_full`
    - :class:`ID.id_type`
    - :class:`ID.session_uid`
+   - :class:`ID.deep_hash`
    - :class:`ID.is_evaluated`
    - :class:`ID.original`
    - :class:`ID.users`

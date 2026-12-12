@@ -32,7 +32,7 @@ base class --- :class:`bpy_prop_collection`
       :type type: Literal[:ref:`rna_enum_attribute_type_items`]
       :param domain: Domain, Type of element that attribute is stored on
       :type domain: Literal[:ref:`rna_enum_attribute_domain_items`]
-      :return: New geometry attribute
+      :return: New geometry attribute (never None)
       :rtype: :class:`Attribute`
 
    .. method:: remove(attribute)
@@ -40,7 +40,7 @@ base class --- :class:`bpy_prop_collection`
       Remove attribute from geometry
 
       :param attribute: Geometry Attribute (never None)
-      :type attribute: :class:`Attribute` | None
+      :type attribute: :class:`Attribute`
 
    .. method:: domain_size(domain)
 

@@ -297,7 +297,7 @@ base class --- :class:`bpy_struct`
       Obtain cache hair data
 
       :param object: Object (never None)
-      :type object: :class:`Object` | None
+      :type object: :class:`Object`
       :param particle_no: Particle no, (in [-inf, inf], optional)
       :type particle_no: int
       :param step: step no, (in [-inf, inf], optional)
@@ -310,9 +310,9 @@ base class --- :class:`bpy_struct`
       Obtain uv for all particles
 
       :param modifier: Particle modifier (never None)
-      :type modifier: :class:`ParticleSystemModifier` | None
+      :type modifier: :class:`ParticleSystemModifier`
       :param particle: Particle (never None)
-      :type particle: :class:`Particle` | None
+      :type particle: :class:`Particle`
       :param particle_no: Particle no, (in [-inf, inf], optional)
       :type particle_no: int
       :param uv_no: UV no, (in [-inf, inf], optional)
@@ -325,9 +325,9 @@ base class --- :class:`bpy_struct`
       Obtain mcol for all particles
 
       :param modifier: Particle modifier (never None)
-      :type modifier: :class:`ParticleSystemModifier` | None
+      :type modifier: :class:`ParticleSystemModifier`
       :param particle: Particle (never None)
-      :type particle: :class:`Particle` | None
+      :type particle: :class:`Particle`
       :param particle_no: Particle no, (in [-inf, inf], optional)
       :type particle_no: int
       :param vcol_no: vcol no, (in [-inf, inf], optional)

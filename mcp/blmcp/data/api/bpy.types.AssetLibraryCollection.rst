@@ -10,7 +10,13 @@ base class --- :class:`bpy_prop_collection`
 
    Collection of user asset libraries
 
-   .. classmethod:: new(*, name="", directory="")
+   .. attribute:: active
+
+      The asset library being edited in the Preferences UI
+
+      :type: :class:`UserAssetLibrary` | None
+
+   .. classmethod:: new(*, name="", directory="", remote_url="", extension_id="")
 
       Add a new Asset Library
 
@@ -18,15 +24,19 @@ base class --- :class:`bpy_prop_collection`
       :type name: str
       :param directory: Directory, (optional, never None)
       :type directory: str
+      :param remote_url: Remote URL, When set, add a remote asset library instead of a local directory (optional, never None)
+      :type remote_url: str
+      :param extension_id: Extension ID, When set, the library is defined by this extension (repository module and package ID) (optional, never None)
+      :type extension_id: str
       :return: Newly added asset library
-      :rtype: :class:`UserAssetLibrary`
+      :rtype: :class:`UserAssetLibrary` | None
 
    .. classmethod:: remove(library)
 
       Remove an Asset Library
 
       :param library: (never None)
-      :type library: :class:`UserAssetLibrary` | None
+      :type library: :class:`UserAssetLibrary`
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

@@ -28,7 +28,7 @@ base class --- :class:`bpy_prop_collection`
 
       :param name: Vertex group name (optional, never None)
       :type name: str
-      :return: New vertex group
+      :return: New vertex group (never None)
       :rtype: :class:`VertexGroup`
 
    .. method:: remove(group)
@@ -36,7 +36,7 @@ base class --- :class:`bpy_prop_collection`
       Delete vertex group from object
 
       :param group: Vertex group to remove (never None)
-      :type group: :class:`VertexGroup` | None
+      :type group: :class:`VertexGroup`
 
    .. method:: clear()
 

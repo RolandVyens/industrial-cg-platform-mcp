@@ -16,7 +16,7 @@ base class --- :class:`bpy_prop_collection`
 
       :param name: New name for the data-block (never None)
       :type name: str
-      :return: New speaker data-block
+      :return: New speaker data-block (never None)
       :rtype: :class:`Speaker`
 
    .. method:: remove(speaker, *, do_unlink=True, do_id_user=True, do_ui_user=True)
@@ -24,7 +24,7 @@ base class --- :class:`bpy_prop_collection`
       Remove a speaker from the current blendfile
 
       :param speaker: Speaker to remove (never None)
-      :type speaker: :class:`Speaker` | None
+      :type speaker: :class:`Speaker`
       :param do_unlink: Unlink all usages of this speaker before deleting it (WARNING: will also delete objects instancing that speaker data) (optional)
       :type do_unlink: bool
       :param do_id_user: Decrement user counter of all data-blocks used by this speaker data (optional)

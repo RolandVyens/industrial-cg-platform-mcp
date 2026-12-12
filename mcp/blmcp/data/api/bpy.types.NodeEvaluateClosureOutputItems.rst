@@ -17,7 +17,7 @@ base class --- :class:`bpy_prop_collection`
       :type socket_type: Literal[:ref:`rna_enum_node_socket_data_type_items`]
       :param name: Name, (never None)
       :type name: str
-      :return: Item, New item
+      :return: Item, New item (never None)
       :rtype: :class:`NodeEvaluateClosureOutputItem`
 
    .. method:: remove(item)
@@ -25,7 +25,7 @@ base class --- :class:`bpy_prop_collection`
       Remove an item
 
       :param item: Item, The item to remove (never None)
-      :type item: :class:`NodeEvaluateClosureOutputItem` | None
+      :type item: :class:`NodeEvaluateClosureOutputItem`
 
    .. method:: clear()
 

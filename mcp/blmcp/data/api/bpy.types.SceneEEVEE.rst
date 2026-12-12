@@ -247,6 +247,12 @@ base class --- :class:`bpy_struct`
 
       :type: int
 
+   .. attribute:: time_limit
+
+      Limit the render time. Zero disables the limit. (in [0, inf], default 0.0)
+
+      :type: float
+
    .. attribute:: use_bokeh_jittered
 
       Jitter camera position to create accurate blurring using render samples (only for final render) (default False)

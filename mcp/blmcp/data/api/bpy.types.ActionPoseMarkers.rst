@@ -28,7 +28,7 @@ base class --- :class:`bpy_prop_collection`
 
       :param name: New name for the marker (not unique) (never None)
       :type name: str
-      :return: Newly created marker
+      :return: Newly created marker (never None)
       :rtype: :class:`TimelineMarker`
 
    .. method:: remove(marker)
@@ -36,7 +36,7 @@ base class --- :class:`bpy_prop_collection`
       Remove a timeline marker
 
       :param marker: Timeline marker to remove (never None)
-      :type marker: :class:`TimelineMarker` | None
+      :type marker: :class:`TimelineMarker`
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

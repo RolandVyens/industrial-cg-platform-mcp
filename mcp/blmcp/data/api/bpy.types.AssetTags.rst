@@ -19,14 +19,14 @@ base class --- :class:`bpy_prop_collection`
       :param skip_if_exists: Skip if Exists, Do not add a new tag if one of the same type already exists (optional)
       :type skip_if_exists: bool
       :return: New tag
-      :rtype: :class:`AssetTag`
+      :rtype: :class:`AssetTag` | None
 
    .. method:: remove(tag)
 
       Remove an existing tag from this asset
 
       :param tag: Removed tag (never None)
-      :type tag: :class:`AssetTag` | None
+      :type tag: :class:`AssetTag`
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

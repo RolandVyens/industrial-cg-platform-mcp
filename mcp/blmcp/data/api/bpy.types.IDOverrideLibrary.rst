@@ -66,7 +66,7 @@ base class --- :class:`bpy_struct`
       Resync the data-block and its sub-hierarchy, or the whole hierarchy if requested
 
       :param scene: The scene to operate in (for contextual things like keeping active object active, ensuring all overridden objects remain instantiated, etc.) (never None)
-      :type scene: :class:`Scene` | None
+      :type scene: :class:`Scene`
       :param view_layer: The view layer to operate in (same usage as the ``scene`` data, in case it is not provided the scene's collection will be used instead) (optional)
       :type view_layer: :class:`ViewLayer` | None
       :param residual_storage: Collection where to store objects that are instantiated in any other collection anymore (garbage collection, will be created if needed and none is provided) (optional)

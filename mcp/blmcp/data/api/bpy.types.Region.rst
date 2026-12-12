@@ -53,6 +53,12 @@ base class --- :class:`bpy_struct`
 
       :type: int
 
+   .. attribute:: search_filter
+
+      Live search filtering string (default "", never None)
+
+      :type: str
+
    .. data:: type
 
       Type of this region (default ``'WINDOW'``, readonly)
@@ -161,4 +167,5 @@ References
    - :class:`Area.regions`
    - :class:`Context.region`
    - :class:`Context.region_popup`
+   - :class:`WindowManager.try_activate_rna_button`
 

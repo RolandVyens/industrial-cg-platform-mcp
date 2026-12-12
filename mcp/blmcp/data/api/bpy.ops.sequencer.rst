@@ -3,12 +3,12 @@ Sequencer Operators
 
 .. module:: bpy.ops.sequencer
 
-.. function:: add_scene_strip_from_scene_asset(*, move_strips=True, frame_start=0, channel=1, replace_sel=True, overlap=False, overlap_shuffle_override=False, skip_locked_or_muted_channels=True, asset_library_type='LOCAL', asset_library_identifier="", relative_asset_identifier="")
+.. function:: add_scene_strip_from_scene_asset(*, move_strips_after_add=True, frame_start=0, channel=1, replace_sel=True, overlap=False, overlap_mode='SHUFFLE', skip_locked_or_muted_channels=True, asset_library_type='LOCAL', asset_library_identifier="", relative_asset_identifier="")
 
    Add a strip using a duplicate of this scene asset as the source
 
-   :param move_strips: Move Strips, Automatically begin translating strips with the mouse after adding them to the timeline (optional)
-   :type move_strips: bool
+   :param move_strips_after_add: Move Strips After Add, Automatically begin translating strips with the mouse after adding them to the timeline (optional)
+   :type move_strips_after_add: bool
    :param frame_start: Start Frame, Start frame of the strip (in [-inf, inf], optional)
    :type frame_start: int
    :param channel: Channel, Channel to place this strip into (in [1, 128], optional)
@@ -17,8 +17,8 @@ Sequencer Operators
    :type replace_sel: bool
    :param overlap: Allow Overlap, Don't correct overlap on new strips (optional)
    :type overlap: bool
-   :param overlap_shuffle_override: Override Overlap Shuffle Behavior, Use the overlap_mode tool settings to determine how to shuffle overlapping strips (optional)
-   :type overlap_shuffle_override: bool
+   :param overlap_mode: Overlap Mode, How to resolve overlap with existing strips. If unset, fallback to the overlap mode from the tool settings, but shuffle vertically instead of horizontally (optional)
+   :type overlap_mode: Literal[:ref:`rna_enum_strip_overlap_mode_items`]
    :param skip_locked_or_muted_channels: Skip Locked/Muted Channels, Make strips occupy nearest unmuted and unlocked channels (optional)
    :type skip_locked_or_muted_channels: bool
    :param asset_library_type: Asset Library Type, (optional)
@@ -30,7 +30,15 @@ Sequencer Operators
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
-.. function:: box_blade(*, xmin=0, xmax=0, ymin=0, ymax=0, wait_for_input=True, mode='SET', type='SOFT', ignore_selection=True, ignore_connections=False, remove_gaps=True)
+.. function:: add_strip_modifier_menu()
+
+   Undocumented, consider `contributing <https://developer.blender.org/>`__.
+
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+   :File: `startup\bl_ui\properties_strip_modifier.py\:45 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_ui\properties_strip_modifier.py#L45>`__
+
+.. function:: box_blade(*, xmin=0, xmax=0, ymin=0, ymax=0, wait_for_input=True, mode='SET', type='SOFT', only_selected=False, ignore_selection=False, ignore_connections=False, remove_gaps=True)
 
    Draw a box around the parts of strips you want to cut away
 
@@ -55,7 +63,9 @@ Sequencer Operators
    :type mode: Literal['SET', 'ADD', 'SUB']
    :param type: Type, The type of split operation to perform on strips (optional)
    :type type: Literal['SOFT', 'HARD']
-   :param ignore_selection: Ignore Selection, In box blade mode, make cuts to all strips, even if they are not selected (optional)
+   :param only_selected: Only Selected, Only split selected strips (optional)
+   :type only_selected: bool
+   :param ignore_selection: Ignore Selection, Deprecated, will be removed in 6.0. Use only_selected instead (optional)
    :type ignore_selection: bool
    :param ignore_connections: Ignore Connections, Don't propagate split to connected strips (optional)
    :type ignore_connections: bool
@@ -108,7 +118,7 @@ Sequencer Operators
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
-.. function:: change_path(*, filepath="", directory="", files=None, hide_props_region=True, check_existing=False, filter_blender=False, filter_backup=False, filter_image=False, filter_movie=False, filter_python=False, filter_font=False, filter_sound=False, filter_text=False, filter_archive=False, filter_btx=False, filter_alembic=False, filter_usd=False, filter_obj=False, filter_volume=False, filter_folder=True, filter_blenlib=False, filemode=9, relative_path=True, display_type='DEFAULT', sort_method='', use_sequence_detection=True, use_placeholders=False)
+.. function:: change_path(*, filepath="", directory="", files=(), hide_props_region=True, check_existing=False, filter_blender=False, filter_backup=False, filter_image=False, filter_movie=False, filter_python=False, filter_font=False, filter_sound=False, filter_text=False, filter_archive=False, filter_btx=False, filter_alembic=False, filter_usd=False, filter_obj=False, filter_volume=False, filter_folder=True, filter_blenlib=False, filemode=9, relative_path=True, display_type='DEFAULT', sort_method='', use_sequence_detection=True, use_placeholders=False)
 
    Undocumented, consider `contributing <https://developer.blender.org/>`__.
 
@@ -116,8 +126,8 @@ Sequencer Operators
    :type filepath: str
    :param directory: Directory, Directory of the file (optional, never None)
    :type directory: str
-   :param files: Files, (optional)
-   :type files: :class:`bpy_prop_collection`\ [:class:`OperatorFileListElement`] | None
+   :param files: Files, (optional, :class:`bpy.types.OperatorFileListElement` properties)
+   :type files: Sequence[dict[str, Any]]
    :param hide_props_region: Hide Operator Properties, Collapse the region displaying the operator settings (optional)
    :type hide_props_region: bool
    :param check_existing: Check Existing, Check and warn on overwriting existing files (optional)
@@ -208,7 +218,7 @@ Sequencer Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/sequencer.py\:43 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/sequencer.py#L43>`__
+   :File: `startup\bl_operators\sequencer.py\:43 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\sequencer.py#L43>`__
 
 .. function:: cursor_set(*, location=(0.0, 0.0))
 
@@ -225,7 +235,7 @@ Sequencer Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/sequencer.py\:129 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/sequencer.py#L129>`__
+   :File: `startup\bl_operators\sequencer.py\:129 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\sequencer.py#L129>`__
 
 .. function:: delete(*, delete_data=False)
 
@@ -273,7 +283,7 @@ Sequencer Operators
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
-.. function:: effect_strip_add(*, type='CROSS', move_strips=True, frame_start=0, length=0, channel=1, replace_sel=True, overlap=False, overlap_shuffle_override=False, skip_locked_or_muted_channels=True, width=0, height=0, color=(0.0, 0.0, 0.0))
+.. function:: effect_strip_add(*, type='CROSS', move_strips_after_add=True, frame_start=0, length=0, channel=1, replace_sel=True, overlap=False, overlap_mode='SHUFFLE', skip_locked_or_muted_channels=True, width=0, height=0, color=(0.0, 0.0, 0.0))
 
    Add an effect to the sequencer, most are applied on top of existing strips
 
@@ -314,11 +324,11 @@ Sequencer Operators
       - ``COMPOSITOR``
         Compositor -- Compositor based effect.
    :type type: Literal['CROSS', 'ADD', 'SUBTRACT', 'ALPHA_OVER', 'ALPHA_UNDER', 'GAMMA_CROSS', 'MULTIPLY', 'WIPE', 'GLOW', 'COLOR', 'SPEED', 'MULTICAM', 'ADJUSTMENT', 'GAUSSIAN_BLUR', 'TEXT', 'COLORMIX', 'COMPOSITOR']
-   :param move_strips: Move Strips, Automatically begin translating strips with the mouse after adding them to the timeline (optional)
-   :type move_strips: bool
+   :param move_strips_after_add: Move Strips After Add, Automatically begin translating strips with the mouse after adding them to the timeline (optional)
+   :type move_strips_after_add: bool
    :param frame_start: Start Frame, Start frame of the strip (in [-inf, inf], optional)
    :type frame_start: int
-   :param length: Length, Length of the strip in frames, or the length of each strip if multiple are added (in [-inf, inf], optional)
+   :param length: Length, Length of the strip in frames, or the length of each strip if multiple are added (in [1, inf], optional)
    :type length: int
    :param channel: Channel, Channel to place this strip into (in [1, 128], optional)
    :type channel: int
@@ -326,8 +336,8 @@ Sequencer Operators
    :type replace_sel: bool
    :param overlap: Allow Overlap, Don't correct overlap on new strips (optional)
    :type overlap: bool
-   :param overlap_shuffle_override: Override Overlap Shuffle Behavior, Use the overlap_mode tool settings to determine how to shuffle overlapping strips (optional)
-   :type overlap_shuffle_override: bool
+   :param overlap_mode: Overlap Mode, How to resolve overlap with existing strips. If unset, fallback to the overlap mode from the tool settings, but shuffle vertically instead of horizontally (optional)
+   :type overlap_mode: Literal[:ref:`rna_enum_strip_overlap_mode_items`]
    :param skip_locked_or_muted_channels: Skip Locked/Muted Channels, Make strips occupy nearest unmuted and unlocked channels (optional)
    :type skip_locked_or_muted_channels: bool
    :param width: Width, Width of the color strip in pixels (in [1, inf], optional)
@@ -437,7 +447,7 @@ Sequencer Operators
    :type type: Literal['IN_OUT', 'IN', 'OUT', 'CURSOR_FROM', 'CURSOR_TO']
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/sequencer.py\:216 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/sequencer.py#L216>`__
+   :File: `startup\bl_operators\sequencer.py\:217 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\sequencer.py#L217>`__
 
 
 .. function:: fades_clear()
@@ -446,7 +456,7 @@ Sequencer Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/sequencer.py\:152 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/sequencer.py#L152>`__
+   :File: `startup\bl_operators\sequencer.py\:151 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\sequencer.py#L151>`__
 
 .. function:: gap_insert(*, frames=10)
 
@@ -466,14 +476,14 @@ Sequencer Operators
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
-.. function:: image_strip_add(*, directory="", files=None, check_existing=False, filter_blender=False, filter_backup=False, filter_image=True, filter_movie=False, filter_python=False, filter_font=False, filter_sound=False, filter_text=False, filter_archive=False, filter_btx=False, filter_alembic=False, filter_usd=False, filter_obj=False, filter_volume=False, filter_folder=True, filter_blenlib=False, filemode=9, relative_path=True, show_multiview=False, use_multiview=False, display_type='DEFAULT', sort_method='', move_strips=True, frame_start=0, length=0, channel=1, replace_sel=True, overlap=False, overlap_shuffle_override=False, skip_locked_or_muted_channels=True, fit_method='FIT', set_view_transform=True, image_import_type='DETECT', use_sequence_detection=True, use_placeholders=False)
+.. function:: image_strip_add(*, directory="", files=(), check_existing=False, filter_blender=False, filter_backup=False, filter_image=True, filter_movie=False, filter_python=False, filter_font=False, filter_sound=False, filter_text=False, filter_archive=False, filter_btx=False, filter_alembic=False, filter_usd=False, filter_obj=False, filter_volume=False, filter_folder=True, filter_blenlib=False, filemode=9, relative_path=True, show_multiview=False, use_multiview=False, display_type='DEFAULT', sort_method='', move_strips_after_add=True, frame_start=0, length=0, channel=1, replace_sel=True, overlap=False, overlap_mode='SHUFFLE', skip_locked_or_muted_channels=True, fit_method='FIT', set_view_transform=True, image_import_type='DETECT', use_sequence_detection=True, use_placeholders=False)
 
    Add an image or image sequence to the sequencer
 
    :param directory: Directory, Directory of the file (optional, never None)
    :type directory: str
-   :param files: Files, (optional)
-   :type files: :class:`bpy_prop_collection`\ [:class:`OperatorFileListElement`] | None
+   :param files: Files, (optional, :class:`bpy.types.OperatorFileListElement` properties)
+   :type files: Sequence[dict[str, Any]]
    :param check_existing: Check Existing, Check and warn on overwriting existing files (optional)
    :type check_existing: bool
    :param filter_blender: Filter .blend files, (optional)
@@ -542,11 +552,11 @@ Sequencer Operators
       - ``ASSET_CATALOG``
         Asset Catalog -- Sort the asset list so that assets in the same catalog are kept together. Within a single catalog, assets are ordered by name. The catalogs are in order of the flattened catalog hierarchy..
    :type sort_method: Literal['', 'DEFAULT', 'FILE_SORT_ALPHA', 'FILE_SORT_EXTENSION', 'FILE_SORT_TIME', 'FILE_SORT_SIZE', 'ASSET_CATALOG']
-   :param move_strips: Move Strips, Automatically begin translating strips with the mouse after adding them to the timeline (optional)
-   :type move_strips: bool
+   :param move_strips_after_add: Move Strips After Add, Automatically begin translating strips with the mouse after adding them to the timeline (optional)
+   :type move_strips_after_add: bool
    :param frame_start: Start Frame, Start frame of the strip (in [-inf, inf], optional)
    :type frame_start: int
-   :param length: Length, Length of the strip in frames, or the length of each strip if multiple are added (in [-inf, inf], optional)
+   :param length: Length, Length of the strip in frames, or the length of each strip if multiple are added (in [1, inf], optional)
    :type length: int
    :param channel: Channel, Channel to place this strip into (in [1, 128], optional)
    :type channel: int
@@ -554,8 +564,8 @@ Sequencer Operators
    :type replace_sel: bool
    :param overlap: Allow Overlap, Don't correct overlap on new strips (optional)
    :type overlap: bool
-   :param overlap_shuffle_override: Override Overlap Shuffle Behavior, Use the overlap_mode tool settings to determine how to shuffle overlapping strips (optional)
-   :type overlap_shuffle_override: bool
+   :param overlap_mode: Overlap Mode, How to resolve overlap with existing strips. If unset, fallback to the overlap mode from the tool settings, but shuffle vertically instead of horizontally (optional)
+   :type overlap_mode: Literal[:ref:`rna_enum_strip_overlap_mode_items`]
    :param skip_locked_or_muted_channels: Skip Locked/Muted Channels, Make strips occupy nearest unmuted and unlocked channels (optional)
    :type skip_locked_or_muted_channels: bool
    :param fit_method: Fit Method, Mode for fitting the image to the canvas (optional)
@@ -593,12 +603,12 @@ Sequencer Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-.. function:: mask_strip_add(*, move_strips=True, frame_start=0, channel=1, replace_sel=True, overlap=False, overlap_shuffle_override=False, skip_locked_or_muted_channels=True, mask='')
+.. function:: mask_strip_add(*, move_strips_after_add=True, frame_start=0, channel=1, replace_sel=True, overlap=False, overlap_mode='SHUFFLE', skip_locked_or_muted_channels=True, mask='')
 
    Add a mask strip to the sequencer
 
-   :param move_strips: Move Strips, Automatically begin translating strips with the mouse after adding them to the timeline (optional)
-   :type move_strips: bool
+   :param move_strips_after_add: Move Strips After Add, Automatically begin translating strips with the mouse after adding them to the timeline (optional)
+   :type move_strips_after_add: bool
    :param frame_start: Start Frame, Start frame of the strip (in [-inf, inf], optional)
    :type frame_start: int
    :param channel: Channel, Channel to place this strip into (in [1, 128], optional)
@@ -607,8 +617,8 @@ Sequencer Operators
    :type replace_sel: bool
    :param overlap: Allow Overlap, Don't correct overlap on new strips (optional)
    :type overlap: bool
-   :param overlap_shuffle_override: Override Overlap Shuffle Behavior, Use the overlap_mode tool settings to determine how to shuffle overlapping strips (optional)
-   :type overlap_shuffle_override: bool
+   :param overlap_mode: Overlap Mode, How to resolve overlap with existing strips. If unset, fallback to the overlap mode from the tool settings, but shuffle vertically instead of horizontally (optional)
+   :type overlap_mode: Literal[:ref:`rna_enum_strip_overlap_mode_items`]
    :param skip_locked_or_muted_channels: Skip Locked/Muted Channels, Make strips occupy nearest unmuted and unlocked channels (optional)
    :type skip_locked_or_muted_channels: bool
    :param mask: Mask, Mask to add as a strip (optional)
@@ -634,7 +644,7 @@ Sequencer Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-.. function:: movie_strip_add(*, filepath="", directory="", files=None, check_existing=False, filter_blender=False, filter_backup=False, filter_image=False, filter_movie=True, filter_python=False, filter_font=False, filter_sound=False, filter_text=False, filter_archive=False, filter_btx=False, filter_alembic=False, filter_usd=False, filter_obj=False, filter_volume=False, filter_folder=True, filter_blenlib=False, filemode=9, relative_path=True, show_multiview=False, use_multiview=False, display_type='DEFAULT', sort_method='', move_strips=True, frame_start=0, channel=1, replace_sel=True, overlap=False, overlap_shuffle_override=False, skip_locked_or_muted_channels=True, fit_method='FIT', set_view_transform=True, adjust_playback_rate=True, sound=True, use_framerate=True)
+.. function:: movie_strip_add(*, filepath="", directory="", files=(), check_existing=False, filter_blender=False, filter_backup=False, filter_image=False, filter_movie=True, filter_python=False, filter_font=False, filter_sound=False, filter_text=False, filter_archive=False, filter_btx=False, filter_alembic=False, filter_usd=False, filter_obj=False, filter_volume=False, filter_folder=True, filter_blenlib=False, filemode=9, relative_path=True, show_multiview=False, use_multiview=False, display_type='DEFAULT', sort_method='', move_strips_after_add=True, frame_start=0, channel=1, replace_sel=True, overlap=False, overlap_mode='SHUFFLE', skip_locked_or_muted_channels=True, fit_method='FIT', set_view_transform=True, adjust_playback_rate=True, sound=True, use_framerate=True)
 
    Add a movie strip to the sequencer
 
@@ -642,8 +652,8 @@ Sequencer Operators
    :type filepath: str
    :param directory: Directory, Directory of the file (optional, never None)
    :type directory: str
-   :param files: Files, (optional)
-   :type files: :class:`bpy_prop_collection`\ [:class:`OperatorFileListElement`] | None
+   :param files: Files, (optional, :class:`bpy.types.OperatorFileListElement` properties)
+   :type files: Sequence[dict[str, Any]]
    :param check_existing: Check Existing, Check and warn on overwriting existing files (optional)
    :type check_existing: bool
    :param filter_blender: Filter .blend files, (optional)
@@ -712,8 +722,8 @@ Sequencer Operators
       - ``ASSET_CATALOG``
         Asset Catalog -- Sort the asset list so that assets in the same catalog are kept together. Within a single catalog, assets are ordered by name. The catalogs are in order of the flattened catalog hierarchy..
    :type sort_method: Literal['', 'DEFAULT', 'FILE_SORT_ALPHA', 'FILE_SORT_EXTENSION', 'FILE_SORT_TIME', 'FILE_SORT_SIZE', 'ASSET_CATALOG']
-   :param move_strips: Move Strips, Automatically begin translating strips with the mouse after adding them to the timeline (optional)
-   :type move_strips: bool
+   :param move_strips_after_add: Move Strips After Add, Automatically begin translating strips with the mouse after adding them to the timeline (optional)
+   :type move_strips_after_add: bool
    :param frame_start: Start Frame, Start frame of the strip (in [-inf, inf], optional)
    :type frame_start: int
    :param channel: Channel, Channel to place this strip into (in [1, 128], optional)
@@ -722,8 +732,8 @@ Sequencer Operators
    :type replace_sel: bool
    :param overlap: Allow Overlap, Don't correct overlap on new strips (optional)
    :type overlap: bool
-   :param overlap_shuffle_override: Override Overlap Shuffle Behavior, Use the overlap_mode tool settings to determine how to shuffle overlapping strips (optional)
-   :type overlap_shuffle_override: bool
+   :param overlap_mode: Overlap Mode, How to resolve overlap with existing strips. If unset, fallback to the overlap mode from the tool settings, but shuffle vertically instead of horizontally (optional)
+   :type overlap_mode: Literal[:ref:`rna_enum_strip_overlap_mode_items`]
    :param skip_locked_or_muted_channels: Skip Locked/Muted Channels, Make strips occupy nearest unmuted and unlocked channels (optional)
    :type skip_locked_or_muted_channels: bool
    :param fit_method: Fit Method, Mode for fitting the image to the canvas (optional)
@@ -739,12 +749,12 @@ Sequencer Operators
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
-.. function:: movieclip_strip_add(*, move_strips=True, frame_start=0, channel=1, replace_sel=True, overlap=False, overlap_shuffle_override=False, skip_locked_or_muted_channels=True, clip='')
+.. function:: movieclip_strip_add(*, move_strips_after_add=True, frame_start=0, channel=1, replace_sel=True, overlap=False, overlap_mode='SHUFFLE', skip_locked_or_muted_channels=True, clip='')
 
    Add a movieclip strip to the sequencer
 
-   :param move_strips: Move Strips, Automatically begin translating strips with the mouse after adding them to the timeline (optional)
-   :type move_strips: bool
+   :param move_strips_after_add: Move Strips After Add, Automatically begin translating strips with the mouse after adding them to the timeline (optional)
+   :type move_strips_after_add: bool
    :param frame_start: Start Frame, Start frame of the strip (in [-inf, inf], optional)
    :type frame_start: int
    :param channel: Channel, Channel to place this strip into (in [1, 128], optional)
@@ -753,8 +763,8 @@ Sequencer Operators
    :type replace_sel: bool
    :param overlap: Allow Overlap, Don't correct overlap on new strips (optional)
    :type overlap: bool
-   :param overlap_shuffle_override: Override Overlap Shuffle Behavior, Use the overlap_mode tool settings to determine how to shuffle overlapping strips (optional)
-   :type overlap_shuffle_override: bool
+   :param overlap_mode: Overlap Mode, How to resolve overlap with existing strips. If unset, fallback to the overlap mode from the tool settings, but shuffle vertically instead of horizontally (optional)
+   :type overlap_mode: Literal[:ref:`rna_enum_strip_overlap_mode_items`]
    :param skip_locked_or_muted_channels: Skip Locked/Muted Channels, Make strips occupy nearest unmuted and unlocked channels (optional)
    :type skip_locked_or_muted_channels: bool
    :param clip: Clip, Movie clip to add as a strip (optional)
@@ -922,8 +932,36 @@ Sequencer Operators
 
    Add smooth transition between 2 retimed segments
 
-   :param duration: Duration, Duration of freeze frame segment (in [0, inf], optional)
+   :param duration: Duration, Duration of speed transition segment (in [0, inf], optional)
    :type duration: int
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+
+.. function:: ripple_delete(*, all_channels=True, markers=True, clear_ranges=True)
+
+   Delete selected strips and close the gaps left behind
+
+   :param all_channels: All Channels, Ripple strips on other channels too, else only strips on the same channels as the edited strips (optional)
+   :type all_channels: bool
+   :param markers: Markers, Ripple markers along with strips (optional)
+   :type markers: bool
+   :param clear_ranges: Clear Ranges, Delete strip contents inside the removed ranges on rippled channels so later strips close the full gap, else ripple later strips only as far as they can (optional)
+   :type clear_ranges: bool
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+
+.. function:: ripple_trim(*, side='LEFT', all_channels=True, markers=True, clear_ranges=True)
+
+   Trim strips to the current frame and close the gaps left behind
+
+   :param side: Side, The side of the strips to trim to the current frame (optional)
+   :type side: Literal['LEFT', 'RIGHT']
+   :param all_channels: All Channels, Ripple strips on other channels too, else only strips on the same channels as the edited strips (optional)
+   :type all_channels: bool
+   :param markers: Markers, Ripple markers along with strips (optional)
+   :type markers: bool
+   :param clear_ranges: Clear Ranges, Delete strip contents inside the removed ranges on rippled channels so later strips close the full gap, else ripple later strips only as far as they can (optional)
+   :type clear_ranges: bool
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
@@ -938,16 +976,16 @@ Sequencer Operators
 
 .. function:: scene_frame_range_update()
 
-   Update frame range of scene strip
+   Update frame range of scene strip. Deprecated. Has no effect, will be removed in 6.0.
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-.. function:: scene_strip_add(*, move_strips=True, frame_start=0, channel=1, replace_sel=True, overlap=False, overlap_shuffle_override=False, skip_locked_or_muted_channels=True, scene='')
+.. function:: scene_strip_add(*, move_strips_after_add=True, frame_start=0, channel=1, replace_sel=True, overlap=False, overlap_mode='SHUFFLE', skip_locked_or_muted_channels=True, scene='')
 
    Add a strip re-using this scene as the source
 
-   :param move_strips: Move Strips, Automatically begin translating strips with the mouse after adding them to the timeline (optional)
-   :type move_strips: bool
+   :param move_strips_after_add: Move Strips After Add, Automatically begin translating strips with the mouse after adding them to the timeline (optional)
+   :type move_strips_after_add: bool
    :param frame_start: Start Frame, Start frame of the strip (in [-inf, inf], optional)
    :type frame_start: int
    :param channel: Channel, Channel to place this strip into (in [1, 128], optional)
@@ -956,8 +994,8 @@ Sequencer Operators
    :type replace_sel: bool
    :param overlap: Allow Overlap, Don't correct overlap on new strips (optional)
    :type overlap: bool
-   :param overlap_shuffle_override: Override Overlap Shuffle Behavior, Use the overlap_mode tool settings to determine how to shuffle overlapping strips (optional)
-   :type overlap_shuffle_override: bool
+   :param overlap_mode: Overlap Mode, How to resolve overlap with existing strips. If unset, fallback to the overlap mode from the tool settings, but shuffle vertically instead of horizontally (optional)
+   :type overlap_mode: Literal[:ref:`rna_enum_strip_overlap_mode_items`]
    :param skip_locked_or_muted_channels: Skip Locked/Muted Channels, Make strips occupy nearest unmuted and unlocked channels (optional)
    :type skip_locked_or_muted_channels: bool
    :param scene: Scene, Scene to add as a strip (optional)
@@ -965,12 +1003,12 @@ Sequencer Operators
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
-.. function:: scene_strip_add_new(*, move_strips=True, frame_start=0, channel=1, replace_sel=True, overlap=False, overlap_shuffle_override=False, skip_locked_or_muted_channels=True, type='NEW')
+.. function:: scene_strip_add_new(*, move_strips_after_add=True, frame_start=0, channel=1, replace_sel=True, overlap=False, overlap_mode='SHUFFLE', skip_locked_or_muted_channels=True, type='NEW')
 
    Add a strip using a new scene as the source
 
-   :param move_strips: Move Strips, Automatically begin translating strips with the mouse after adding them to the timeline (optional)
-   :type move_strips: bool
+   :param move_strips_after_add: Move Strips After Add, Automatically begin translating strips with the mouse after adding them to the timeline (optional)
+   :type move_strips_after_add: bool
    :param frame_start: Start Frame, Start frame of the strip (in [-inf, inf], optional)
    :type frame_start: int
    :param channel: Channel, Channel to place this strip into (in [1, 128], optional)
@@ -979,8 +1017,8 @@ Sequencer Operators
    :type replace_sel: bool
    :param overlap: Allow Overlap, Don't correct overlap on new strips (optional)
    :type overlap: bool
-   :param overlap_shuffle_override: Override Overlap Shuffle Behavior, Use the overlap_mode tool settings to determine how to shuffle overlapping strips (optional)
-   :type overlap_shuffle_override: bool
+   :param overlap_mode: Overlap Mode, How to resolve overlap with existing strips. If unset, fallback to the overlap mode from the tool settings, but shuffle vertically instead of horizontally (optional)
+   :type overlap_mode: Literal[:ref:`rna_enum_strip_overlap_mode_items`]
    :param skip_locked_or_muted_channels: Skip Locked/Muted Channels, Make strips occupy nearest unmuted and unlocked channels (optional)
    :type skip_locked_or_muted_channels: bool
    :param type: Type, Method for creating the new scene (optional)
@@ -1082,6 +1120,44 @@ Sequencer Operators
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
+.. function:: select_by_type(*, type='IMAGE', extend=False, use_active_channel=False)
+
+   Select all strips that are of a type
+
+   :param type: Type, (optional)
+
+      - ``SCENE``
+        Scene.
+      - ``MOVIECLIP``
+        Clip.
+      - ``MASK``
+        Mask.
+      - ``MOVIE``
+        Movie.
+      - ``SOUND``
+        Sound.
+      - ``IMAGE``
+        Image.
+      - ``COLOR``
+        Color.
+      - ``TEXT``
+        Text.
+      - ``ADJUSTMENT``
+        Adjustment Layer.
+      - ``COMPOSITOR``
+        Compositor.
+      - ``EFFECT``
+        Effect.
+      - ``VISUAL``
+        Visual -- All strips that can produce an image in the preview, which includes everything but sound strips.
+   :type type: Literal['SCENE', 'MOVIECLIP', 'MASK', 'MOVIE', 'SOUND', 'IMAGE', 'COLOR', 'TEXT', 'ADJUSTMENT', 'COMPOSITOR', 'EFFECT', 'VISUAL']
+   :param extend: Extend, Extend selection instead of deselecting everything first (optional)
+   :type extend: bool
+   :param use_active_channel: Same Channel, If selecting from the timeline, only consider strips on the same channel as the active strip (optional)
+   :type use_active_channel: bool
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+
 .. function:: select_circle(*, x=0, y=0, radius=25, wait_for_input=True, mode='SET', ignore_connections=False)
 
    Select strips using circle selection
@@ -1115,23 +1191,19 @@ Sequencer Operators
    :param type: Type, (optional)
 
       - ``TYPE``
-        Type -- Shared strip type.
-      - ``TYPE_BASIC``
-        Global Type -- All strips of same basic type (graphical or sound).
-      - ``TYPE_EFFECT``
-        Effect Type -- Shared strip effect type (if active strip is not an effect one, select all non-effect strips).
+        Type -- Select all strips of the same specific type as the active strip.
       - ``DATA``
-        Data -- Shared data (scene, image, sound, etc.).
-      - ``EFFECT``
-        Effect -- Shared effects.
-      - ``EFFECT_LINK``
-        Effect/Linked -- Other strips affected by the active one (sharing some time, and below or effect-assigned).
-      - ``OVERLAP``
-        Overlap -- Overlapping time.
-   :type type: Literal['TYPE', 'TYPE_BASIC', 'TYPE_EFFECT', 'DATA', 'EFFECT', 'EFFECT_LINK', 'OVERLAP']
+        Data -- Select strips referencing the same source data as the active strip, with matching file directory, scene, clip, or mask.
+      - ``STRIPS_UNDER_EFFECT``
+        Strips Under Effect -- Select strips that are inputs to the same effect type as the active strip.
+      - ``TIME_OVERLAP``
+        Time Overlap -- Select strips on any channel whose time range overlaps the active strip.
+      - ``VISUAL_OVERLAP``
+        Visual Overlap -- Select strips on channels below the active strip's channel whose time range overlaps, plus their full effect chains.
+   :type type: Literal['TYPE', 'DATA', 'STRIPS_UNDER_EFFECT', 'TIME_OVERLAP', 'VISUAL_OVERLAP']
    :param extend: Extend, Extend selection instead of deselecting everything first (optional)
    :type extend: bool
-   :param use_active_channel: Same Channel, Only consider strips on the same channel as the active one (optional)
+   :param use_active_channel: Same Channel, If selecting from the timeline, only consider strips on the same channel as the active strip (optional)
    :type use_active_channel: bool
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
@@ -1162,12 +1234,12 @@ Sequencer Operators
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
-.. function:: select_lasso(*, path=None, use_smooth_stroke=False, smooth_stroke_factor=0.75, smooth_stroke_radius=35, mode='SET')
+.. function:: select_lasso(*, path=(), use_smooth_stroke=False, smooth_stroke_factor=0.75, smooth_stroke_radius=35, mode='SET')
 
    Select strips using lasso selection
 
-   :param path: Path, (optional)
-   :type path: :class:`bpy_prop_collection`\ [:class:`OperatorMousePath`] | None
+   :param path: Path, (optional, :class:`bpy.types.OperatorMousePath` properties)
+   :type path: Sequence[dict[str, Any]]
    :param use_smooth_stroke: Stabilize Stroke, Selection lags behind mouse and follows a smoother path (optional)
    :type use_smooth_stroke: bool
    :param smooth_stroke_factor: Smooth Stroke Factor, Higher values give a smoother stroke (in [0.5, 0.99], optional)
@@ -1277,7 +1349,7 @@ Sequencer Operators
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
-.. function:: sound_strip_add(*, filepath="", directory="", files=None, check_existing=False, filter_blender=False, filter_backup=False, filter_image=False, filter_movie=False, filter_python=False, filter_font=False, filter_sound=True, filter_text=False, filter_archive=False, filter_btx=False, filter_alembic=False, filter_usd=False, filter_obj=False, filter_volume=False, filter_folder=True, filter_blenlib=False, filemode=9, relative_path=True, display_type='DEFAULT', sort_method='', move_strips=True, frame_start=0, channel=1, replace_sel=True, overlap=False, overlap_shuffle_override=False, skip_locked_or_muted_channels=True, cache=False, mono=False)
+.. function:: sound_strip_add(*, filepath="", directory="", files=(), check_existing=False, filter_blender=False, filter_backup=False, filter_image=False, filter_movie=False, filter_python=False, filter_font=False, filter_sound=True, filter_text=False, filter_archive=False, filter_btx=False, filter_alembic=False, filter_usd=False, filter_obj=False, filter_volume=False, filter_folder=True, filter_blenlib=False, filemode=9, relative_path=True, display_type='DEFAULT', sort_method='', move_strips_after_add=True, frame_start=0, channel=1, replace_sel=True, overlap=False, overlap_mode='SHUFFLE', skip_locked_or_muted_channels=True, cache=False, mono=False)
 
    Add a sound strip to the sequencer
 
@@ -1285,8 +1357,8 @@ Sequencer Operators
    :type filepath: str
    :param directory: Directory, Directory of the file (optional, never None)
    :type directory: str
-   :param files: Files, (optional)
-   :type files: :class:`bpy_prop_collection`\ [:class:`OperatorFileListElement`] | None
+   :param files: Files, (optional, :class:`bpy.types.OperatorFileListElement` properties)
+   :type files: Sequence[dict[str, Any]]
    :param check_existing: Check Existing, Check and warn on overwriting existing files (optional)
    :type check_existing: bool
    :param filter_blender: Filter .blend files, (optional)
@@ -1351,8 +1423,8 @@ Sequencer Operators
       - ``ASSET_CATALOG``
         Asset Catalog -- Sort the asset list so that assets in the same catalog are kept together. Within a single catalog, assets are ordered by name. The catalogs are in order of the flattened catalog hierarchy..
    :type sort_method: Literal['', 'DEFAULT', 'FILE_SORT_ALPHA', 'FILE_SORT_EXTENSION', 'FILE_SORT_TIME', 'FILE_SORT_SIZE', 'ASSET_CATALOG']
-   :param move_strips: Move Strips, Automatically begin translating strips with the mouse after adding them to the timeline (optional)
-   :type move_strips: bool
+   :param move_strips_after_add: Move Strips After Add, Automatically begin translating strips with the mouse after adding them to the timeline (optional)
+   :type move_strips_after_add: bool
    :param frame_start: Start Frame, Start frame of the strip (in [-inf, inf], optional)
    :type frame_start: int
    :param channel: Channel, Channel to place this strip into (in [1, 128], optional)
@@ -1361,8 +1433,8 @@ Sequencer Operators
    :type replace_sel: bool
    :param overlap: Allow Overlap, Don't correct overlap on new strips (optional)
    :type overlap: bool
-   :param overlap_shuffle_override: Override Overlap Shuffle Behavior, Use the overlap_mode tool settings to determine how to shuffle overlapping strips (optional)
-   :type overlap_shuffle_override: bool
+   :param overlap_mode: Overlap Mode, How to resolve overlap with existing strips. If unset, fallback to the overlap mode from the tool settings, but shuffle vertically instead of horizontally (optional)
+   :type overlap_mode: Literal[:ref:`rna_enum_strip_overlap_mode_items`]
    :param skip_locked_or_muted_channels: Skip Locked/Muted Channels, Make strips occupy nearest unmuted and unlocked channels (optional)
    :type skip_locked_or_muted_channels: bool
    :param cache: Cache, Cache the sound in memory (optional)
@@ -1372,22 +1444,26 @@ Sequencer Operators
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
-.. function:: split(*, frame=0, channel=0, type='SOFT', use_cursor_position=False, side='MOUSE', ignore_selection=False, ignore_connections=False)
+.. function:: split(*, frame=0, channel=0, type='SOFT', use_cursor_position=False, all_channels=False, only_selected=False, ignore_selection=False, side='MOUSE', ignore_connections=False)
 
    Split the selected strips in two
 
    :param frame: Frame, Frame where selected strips will be split (in [-inf, inf], optional)
    :type frame: int
-   :param channel: Channel, Channel in which strip will be cut (in [-inf, inf], optional)
+   :param channel: Channel, Initial channel used for the split, which may propagate to channels of effects, connections, or all other channels (in [-inf, inf], optional)
    :type channel: int
    :param type: Type, The type of split operation to perform on strips (optional)
    :type type: Literal['SOFT', 'HARD']
-   :param use_cursor_position: Use Cursor Position, Split at position of the cursor instead of current frame (optional)
+   :param use_cursor_position: Split at Cursor, Split at the position of the mouse cursor instead of the current frame (optional)
    :type use_cursor_position: bool
+   :param all_channels: All Channels, Split strips in all channels at the split frame, not only the one under the cursor (optional)
+   :type all_channels: bool
+   :param only_selected: Only Selected, Only split selected strips (optional)
+   :type only_selected: bool
+   :param ignore_selection: Ignore Selection, Deprecated, will be removed in 6.0. Use only_selected instead (optional)
+   :type ignore_selection: bool
    :param side: Side, The side that remains selected after splitting (optional)
    :type side: Literal['MOUSE', 'LEFT', 'RIGHT', 'BOTH', 'NO_CHANGE']
-   :param ignore_selection: Ignore Selection, Make cut even if strip is not selected preserving selection state after cut (optional)
-   :type ignore_selection: bool
    :param ignore_connections: Ignore Connections, Don't propagate split to connected strips (optional)
    :type ignore_connections: bool
    :return: Result of the operator call.
@@ -1401,7 +1477,7 @@ Sequencer Operators
    :type camera: int
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/sequencer.py\:96 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/sequencer.py#L96>`__
+   :File: `startup\bl_operators\sequencer.py\:96 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\sequencer.py#L96>`__
 
 
 .. function:: strip_color_tag_set(*, color='NONE')
@@ -1664,6 +1740,103 @@ Sequencer Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+.. function:: text_strip_add(*, filepath="", directory="", files=(), hide_props_region=True, check_existing=False, filter_blender=False, filter_backup=False, filter_image=False, filter_movie=False, filter_python=False, filter_font=False, filter_sound=False, filter_text=True, filter_archive=False, filter_btx=False, filter_alembic=False, filter_usd=False, filter_obj=False, filter_volume=False, filter_folder=True, filter_blenlib=False, filemode=9, relative_path=True, display_type='DEFAULT', sort_method='', move_strips_after_add=True, frame_start=0, length=0, channel=1, replace_sel=True, overlap=False, overlap_mode='SHUFFLE', skip_locked_or_muted_channels=True, text="")
+
+   Add a text strip to the sequencer
+
+   :param filepath: File Path, Path to file (optional, never None)
+   :type filepath: str
+   :param directory: Directory, Directory of the file (optional, never None)
+   :type directory: str
+   :param files: Files, (optional, :class:`bpy.types.OperatorFileListElement` properties)
+   :type files: Sequence[dict[str, Any]]
+   :param hide_props_region: Hide Operator Properties, Collapse the region displaying the operator settings (optional)
+   :type hide_props_region: bool
+   :param check_existing: Check Existing, Check and warn on overwriting existing files (optional)
+   :type check_existing: bool
+   :param filter_blender: Filter .blend files, (optional)
+   :type filter_blender: bool
+   :param filter_backup: Filter backup .blend files, (optional)
+   :type filter_backup: bool
+   :param filter_image: Filter image files, (optional)
+   :type filter_image: bool
+   :param filter_movie: Filter movie files, (optional)
+   :type filter_movie: bool
+   :param filter_python: Filter Python files, (optional)
+   :type filter_python: bool
+   :param filter_font: Filter font files, (optional)
+   :type filter_font: bool
+   :param filter_sound: Filter sound files, (optional)
+   :type filter_sound: bool
+   :param filter_text: Filter text files, (optional)
+   :type filter_text: bool
+   :param filter_archive: Filter archive files, (optional)
+   :type filter_archive: bool
+   :param filter_btx: Filter btx files, (optional)
+   :type filter_btx: bool
+   :param filter_alembic: Filter Alembic files, (optional)
+   :type filter_alembic: bool
+   :param filter_usd: Filter USD files, (optional)
+   :type filter_usd: bool
+   :param filter_obj: Filter OBJ files, (optional)
+   :type filter_obj: bool
+   :param filter_volume: Filter OpenVDB volume files, (optional)
+   :type filter_volume: bool
+   :param filter_folder: Filter folders, (optional)
+   :type filter_folder: bool
+   :param filter_blenlib: Filter Blender IDs, (optional)
+   :type filter_blenlib: bool
+   :param filemode: File Browser Mode, The setting for the file browser mode to load a .blend file, a library or a special file (in [1, 9], optional)
+   :type filemode: int
+   :param relative_path: Relative Path, Select the file relative to the blend file (optional)
+   :type relative_path: bool
+   :param display_type: Display Type, (optional)
+
+      - ``DEFAULT``
+        Default -- Automatically determine display type for files.
+      - ``LIST_VERTICAL``
+        Short List -- Display files as short list.
+      - ``LIST_HORIZONTAL``
+        Long List -- Display files as a detailed list.
+      - ``THUMBNAIL``
+        Thumbnails -- Display files as thumbnails.
+   :type display_type: Literal['DEFAULT', 'LIST_VERTICAL', 'LIST_HORIZONTAL', 'THUMBNAIL']
+   :param sort_method: File sorting mode, (optional)
+
+      - ``DEFAULT``
+        Default -- Automatically determine sort method for files.
+      - ``FILE_SORT_ALPHA``
+        Name -- Sort the file list alphabetically.
+      - ``FILE_SORT_EXTENSION``
+        Extension -- Sort the file list by extension/type.
+      - ``FILE_SORT_TIME``
+        Modified Date -- Sort files by modification time.
+      - ``FILE_SORT_SIZE``
+        Size -- Sort files by size.
+      - ``ASSET_CATALOG``
+        Asset Catalog -- Sort the asset list so that assets in the same catalog are kept together. Within a single catalog, assets are ordered by name. The catalogs are in order of the flattened catalog hierarchy..
+   :type sort_method: Literal['', 'DEFAULT', 'FILE_SORT_ALPHA', 'FILE_SORT_EXTENSION', 'FILE_SORT_TIME', 'FILE_SORT_SIZE', 'ASSET_CATALOG']
+   :param move_strips_after_add: Move Strips After Add, Automatically begin translating strips with the mouse after adding them to the timeline (optional)
+   :type move_strips_after_add: bool
+   :param frame_start: Start Frame, Start frame of the strip (in [-inf, inf], optional)
+   :type frame_start: int
+   :param length: Length, Length of the strip in frames, or the length of each strip if multiple are added (in [1, inf], optional)
+   :type length: int
+   :param channel: Channel, Channel to place this strip into (in [1, 128], optional)
+   :type channel: int
+   :param replace_sel: Replace Selection, Deselect previously selected strips after add operation completes (optional)
+   :type replace_sel: bool
+   :param overlap: Allow Overlap, Don't correct overlap on new strips (optional)
+   :type overlap: bool
+   :param overlap_mode: Overlap Mode, How to resolve overlap with existing strips. If unset, fallback to the overlap mode from the tool settings, but shuffle vertically instead of horizontally (optional)
+   :type overlap_mode: Literal[:ref:`rna_enum_strip_overlap_mode_items`]
+   :param skip_locked_or_muted_channels: Skip Locked/Muted Channels, Make strips occupy nearest unmuted and unlocked channels (optional)
+   :type skip_locked_or_muted_channels: bool
+   :param text: Text, Initialize the strip with this text (optional, never None)
+   :type text: str
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+
 .. function:: text_strip_style_preset_add(*, name="", remove_name=False, remove_active=False)
 
    Add or remove a text strip style and layout preset
@@ -1676,7 +1849,7 @@ Sequencer Operators
    :type remove_active: bool
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/presets.py\:119 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/presets.py#L119>`__
+   :File: `startup\bl_operators\presets.py\:119 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\presets.py#L119>`__
 
 
 .. function:: unlock()

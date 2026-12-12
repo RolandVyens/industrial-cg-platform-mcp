@@ -23,7 +23,7 @@ base class --- :class:`bpy_prop_collection`
 
       :param name: Mask, Name of new mask data-block (never None)
       :type name: str
-      :return: New mask data-block
+      :return: New mask data-block (never None)
       :rtype: :class:`Mask`
 
    .. method:: remove(mask, *, do_unlink=True, do_id_user=True, do_ui_user=True)
@@ -31,7 +31,7 @@ base class --- :class:`bpy_prop_collection`
       Remove a mask from the current blendfile
 
       :param mask: Mask to remove (never None)
-      :type mask: :class:`Mask` | None
+      :type mask: :class:`Mask`
       :param do_unlink: Unlink all usages of this mask before deleting it (optional)
       :type do_unlink: bool
       :param do_id_user: Decrement user counter of all data-blocks used by this mask (optional)

@@ -339,7 +339,7 @@ base class --- :class:`bpy_struct`
 
    .. attribute:: view_scale
 
-      Scaling factor applied to the VR view for fine adjustements. Modifying this value will keep the viewer at the same world relative position (in [1e-06, inf], default 1.0)
+      Scaling factor applied to the VR view for fine adjustments. Modifying this value will keep the viewer at the same world relative position (in [1e-06, inf], default 1.0)
 
       :type: float
 

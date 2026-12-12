@@ -3,7 +3,7 @@ Gpencil Operators
 
 .. module:: bpy.ops.gpencil
 
-.. function:: annotate(*, mode='DRAW', arrowstyle_start='NONE', arrowstyle_end='NONE', use_stabilizer=False, stabilizer_factor=0.75, stabilizer_radius=35, stroke=None, wait_for_input=True)
+.. function:: annotate(*, mode='DRAW', arrowstyle_start='NONE', arrowstyle_end='NONE', use_stabilizer=False, stabilizer_factor=0.75, stabilizer_radius=35, stroke=(), wait_for_input=True)
 
    Make annotations on the active data
 
@@ -50,8 +50,8 @@ Gpencil Operators
    :type stabilizer_factor: float
    :param stabilizer_radius: Stabilizer Stroke Radius, Minimum distance from last point before stroke continues (in [0, 200], optional)
    :type stabilizer_radius: int
-   :param stroke: Stroke, (optional)
-   :type stroke: :class:`bpy_prop_collection`\ [:class:`OperatorStrokeElement`] | None
+   :param stroke: Stroke, (optional, :class:`bpy.types.OperatorStrokeElement` properties)
+   :type stroke: Sequence[dict[str, Any]]
    :param wait_for_input: Wait for Input, Wait for first click instead of painting immediately (optional)
    :type wait_for_input: bool
    :return: Result of the operator call.

@@ -72,7 +72,7 @@ base classes --- :class:`bpy_struct`, :class:`GreasePencilTreeNode`
 
    .. attribute:: pass_index
 
-      Index number for the "Layer Index" pass (in [0, inf], default 0)
+      Identifier that can be used with some modifiers to restrict their influence to only certain layers (in [0, inf], default 0)
 
       :type: int
 
@@ -137,13 +137,13 @@ base classes --- :class:`bpy_struct`, :class:`GreasePencilTreeNode`
       :param frame_number: Frame Number, (in [-1048574, 1048574])
       :type frame_number: int
       :return: Frame
-      :rtype: :class:`GreasePencilFrame`
+      :rtype: :class:`GreasePencilFrame` | None
 
    .. method:: current_frame()
 
       The Grease Pencil frame at the current scene time on this layer
 
-      :rtype: :class:`GreasePencilFrame`
+      :rtype: :class:`GreasePencilFrame` | None
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

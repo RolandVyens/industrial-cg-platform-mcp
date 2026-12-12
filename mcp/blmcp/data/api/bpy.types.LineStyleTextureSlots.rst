@@ -14,7 +14,7 @@ base class --- :class:`bpy_prop_collection`
 
       add
 
-      :return: The newly initialized mtex
+      :return: The newly initialized mtex (never None)
       :rtype: :class:`LineStyleTextureSlot`
 
    .. classmethod:: create(index)
@@ -23,7 +23,7 @@ base class --- :class:`bpy_prop_collection`
 
       :param index: Index, Slot index to initialize (in [0, inf])
       :type index: int
-      :return: The newly initialized mtex
+      :return: The newly initialized mtex (never None)
       :rtype: :class:`LineStyleTextureSlot`
 
    .. classmethod:: clear(index)

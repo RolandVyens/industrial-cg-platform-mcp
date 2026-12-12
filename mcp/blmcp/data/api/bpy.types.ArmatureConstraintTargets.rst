@@ -14,7 +14,7 @@ base class --- :class:`bpy_prop_collection`
 
       Add a new target to the constraint
 
-      :return: New target bone
+      :return: New target bone (never None)
       :rtype: :class:`ConstraintTargetBone`
 
    .. method:: remove(target)
@@ -22,7 +22,7 @@ base class --- :class:`bpy_prop_collection`
       Delete target from the constraint
 
       :param target: Target to remove (never None)
-      :type target: :class:`ConstraintTargetBone` | None
+      :type target: :class:`ConstraintTargetBone`
 
    .. method:: clear()
 

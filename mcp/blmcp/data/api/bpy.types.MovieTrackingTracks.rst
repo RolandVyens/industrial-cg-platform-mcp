@@ -24,7 +24,7 @@ base class --- :class:`bpy_prop_collection`
       :type name: str
       :param frame: Frame, Frame number to add track on (in [0, 1048574], optional)
       :type frame: int
-      :return: Newly created track
+      :return: Newly created track (never None)
       :rtype: :class:`MovieTrackingTrack`
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)

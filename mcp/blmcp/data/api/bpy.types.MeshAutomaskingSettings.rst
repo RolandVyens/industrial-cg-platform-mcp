@@ -18,7 +18,7 @@ base class --- :class:`bpy_struct`
 
    .. attribute:: cavity_blur_steps
 
-      The number of times the cavity mask is blurred (in [0, 25], default 0)
+      The number of times the cavity mask is blurred (in [0, 25], default 2)
 
       :type: int
 
@@ -36,7 +36,7 @@ base class --- :class:`bpy_struct`
 
    .. attribute:: cavity_factor
 
-      The contrast of the cavity mask (in [0, 5], default 1.0)
+      The contrast of the cavity mask (in [0, 5], default 0.5)
 
       :type: float
 

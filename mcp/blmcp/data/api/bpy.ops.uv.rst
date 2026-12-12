@@ -60,7 +60,7 @@ Uv Operators
    :type correct_aspect: bool
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/uvcalc_transform.py\:360 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/uvcalc_transform.py#L360>`__
+   :File: `startup\bl_operators\uvcalc_transform.py\:360 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\uvcalc_transform.py#L360>`__
 
 
 .. function:: arrange_islands(*, initial_position='BOUNDING_BOX', axis='Y', align='MIN', order='LARGE_TO_SMALL', margin=0.05)
@@ -257,7 +257,7 @@ Uv Operators
    :type check_existing: bool
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `addons_core/io_mesh_uv_layout/__init__.py\:139 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core/io_mesh_uv_layout/__init__.py#L139>`__
+   :File: `addons_core\io_mesh_uv_layout\__init__.py\:139 <https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core\io_mesh_uv_layout\__init__.py#L139>`__
 
 
 .. function:: follow_active_quads(*, mode='LENGTH_AVERAGE')
@@ -275,7 +275,7 @@ Uv Operators
    :type mode: Literal['EVEN', 'LENGTH', 'LENGTH_AVERAGE']
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/uvcalc_follow_active.py\:302 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/uvcalc_follow_active.py#L302>`__
+   :File: `startup\bl_operators\uvcalc_follow_active.py\:302 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\uvcalc_follow_active.py#L302>`__
 
 
 .. function:: hide(*, unselected=False)
@@ -308,7 +308,7 @@ Uv Operators
    :type PREF_MARGIN_DIV: float
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/uvcalc_lightmap.py\:664 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/uvcalc_lightmap.py#L664>`__
+   :File: `startup\bl_operators\uvcalc_lightmap.py\:664 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\uvcalc_lightmap.py#L664>`__
 
 
 .. function:: mark_seam(*, clear=False)
@@ -484,7 +484,7 @@ Uv Operators
    :type scale: Sequence[float]
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/uvcalc_transform.py\:536 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/uvcalc_transform.py#L536>`__
+   :File: `startup\bl_operators\uvcalc_transform.py\:536 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\uvcalc_transform.py#L536>`__
 
 
 .. function:: remove_doubles(*, threshold=0.02, use_unselected=False, use_shared_vertex=False)
@@ -663,12 +663,12 @@ Uv Operators
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
-.. function:: select_lasso(*, path=None, use_smooth_stroke=False, smooth_stroke_factor=0.75, smooth_stroke_radius=35, mode='SET')
+.. function:: select_lasso(*, path=(), use_smooth_stroke=False, smooth_stroke_factor=0.75, smooth_stroke_radius=35, mode='SET')
 
    Select UVs using lasso selection
 
-   :param path: Path, (optional)
-   :type path: :class:`bpy_prop_collection`\ [:class:`OperatorMousePath`] | None
+   :param path: Path, (optional, :class:`bpy.types.OperatorMousePath` properties)
+   :type path: Sequence[dict[str, Any]]
    :param use_smooth_stroke: Stabilize Stroke, Selection lags behind mouse and follows a smoother path (optional)
    :type use_smooth_stroke: bool
    :param smooth_stroke_factor: Smooth Stroke Factor, Higher values give a smoother stroke (in [0.5, 0.99], optional)
@@ -956,7 +956,7 @@ Uv Operators
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
-.. function:: stitch(*, use_limit=False, snap_islands=True, limit=0.01, static_island=0, active_object_index=0, midpoint_snap=False, clear_seams=True, mode='VERTEX', stored_mode='VERTEX', selection=None, objects_selection_count=(0, 0, 0, 0, 0, 0))
+.. function:: stitch(*, use_limit=False, snap_islands=True, limit=0.01, static_island=0, active_object_index=0, midpoint_snap=False, clear_seams=True, mode='VERTEX', stored_mode='VERTEX', selection=(), objects_selection_count=(0, 0, 0, 0, 0, 0))
 
    Stitch selected UV vertices by proximity
 
@@ -978,8 +978,8 @@ Uv Operators
    :type mode: Literal['VERTEX', 'EDGE']
    :param stored_mode: Stored Operation Mode, Use vertex or edge stitching (optional)
    :type stored_mode: Literal['VERTEX', 'EDGE']
-   :param selection: Selection, (optional)
-   :type selection: :class:`bpy_prop_collection`\ [:class:`SelectedUvElement`] | None
+   :param selection: Selection, (optional, :class:`bpy.types.SelectedUvElement` properties)
+   :type selection: Sequence[dict[str, Any]]
    :param objects_selection_count: Objects Selection Count, (array of 6 items, in [0, inf], optional)
    :type objects_selection_count: Sequence[int]
    :return: Result of the operator call.

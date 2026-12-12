@@ -26,7 +26,7 @@ base class --- :class:`bpy_prop_collection`
       :type set_active: bool
       :param layer_group: The layer group the new layer will be created in (use None for the main stack) (optional)
       :type layer_group: :class:`GreasePencilLayerGroup` | None
-      :return: The newly created layer
+      :return: The newly created layer (never None)
       :rtype: :class:`GreasePencilLayer`
 
    .. method:: remove(layer)
@@ -34,14 +34,14 @@ base class --- :class:`bpy_prop_collection`
       Remove a Grease Pencil layer
 
       :param layer: The layer to remove (never None)
-      :type layer: :class:`GreasePencilLayer` | None
+      :type layer: :class:`GreasePencilLayer`
 
    .. method:: move(layer, type)
 
       Move a Grease Pencil layer in the layer group or main stack
 
       :param layer: The layer to move (never None)
-      :type layer: :class:`GreasePencilLayer` | None
+      :type layer: :class:`GreasePencilLayer`
       :param type: Direction of movement
       :type type: Literal['DOWN', 'UP']
 
@@ -50,21 +50,21 @@ base class --- :class:`bpy_prop_collection`
       Move a Grease Pencil layer to the top of the layer group or main stack
 
       :param layer: The layer to move (never None)
-      :type layer: :class:`GreasePencilLayer` | None
+      :type layer: :class:`GreasePencilLayer`
 
    .. method:: move_bottom(layer)
 
       Move a Grease Pencil layer to the bottom of the layer group or main stack
 
       :param layer: The layer to move (never None)
-      :type layer: :class:`GreasePencilLayer` | None
+      :type layer: :class:`GreasePencilLayer`
 
    .. method:: move_to_layer_group(layer, layer_group)
 
       Move a Grease Pencil layer into a layer group
 
       :param layer: The layer to move (never None)
-      :type layer: :class:`GreasePencilLayer` | None
+      :type layer: :class:`GreasePencilLayer`
       :param layer_group: The layer group the layer will be moved into (use None for the main stack)
       :type layer_group: :class:`GreasePencilLayerGroup` | None
 

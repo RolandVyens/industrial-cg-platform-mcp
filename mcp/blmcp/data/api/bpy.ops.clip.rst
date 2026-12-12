@@ -64,7 +64,7 @@ Clip Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/clip.py\:292 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/clip.py#L292>`__
+   :File: `startup\bl_operators\clip.py\:292 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\clip.py#L292>`__
 
 .. function:: camera_preset_add(*, name="", remove_name=False, remove_active=False, use_focal_length=True)
 
@@ -80,7 +80,7 @@ Clip Operators
    :type use_focal_length: bool
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/presets.py\:119 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/presets.py#L119>`__
+   :File: `startup\bl_operators\presets.py\:119 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\presets.py#L119>`__
 
 
 .. function:: change_frame(*, frame=0)
@@ -142,7 +142,7 @@ Clip Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/clip.py\:520 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/clip.py#L520>`__
+   :File: `startup\bl_operators\clip.py\:520 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\clip.py#L520>`__
 
 .. function:: copy_tracks()
 
@@ -180,7 +180,7 @@ Clip Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/clip.py\:359 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/clip.py#L359>`__
+   :File: `startup\bl_operators\clip.py\:359 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\clip.py#L359>`__
 
 .. function:: delete_track(*, confirm=True)
 
@@ -254,7 +254,7 @@ Clip Operators
    :type track_threshold: float
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/clip.py\:206 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/clip.py#L206>`__
+   :File: `startup\bl_operators\clip.py\:206 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\clip.py#L206>`__
 
 
 .. function:: frame_jump(*, position='PATHSTART')
@@ -438,14 +438,14 @@ Clip Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-.. function:: open(*, directory="", files=None, hide_props_region=True, check_existing=False, filter_blender=False, filter_backup=False, filter_image=True, filter_movie=True, filter_python=False, filter_font=False, filter_sound=False, filter_text=False, filter_archive=False, filter_btx=False, filter_alembic=False, filter_usd=False, filter_obj=False, filter_volume=False, filter_folder=True, filter_blenlib=False, filemode=9, relative_path=True, show_multiview=False, use_multiview=False, display_type='DEFAULT', sort_method='')
+.. function:: open(*, directory="", files=(), hide_props_region=True, check_existing=False, filter_blender=False, filter_backup=False, filter_image=True, filter_movie=True, filter_python=False, filter_font=False, filter_sound=False, filter_text=False, filter_archive=False, filter_btx=False, filter_alembic=False, filter_usd=False, filter_obj=False, filter_volume=False, filter_folder=True, filter_blenlib=False, filemode=9, relative_path=True, show_multiview=False, use_multiview=False, display_type='DEFAULT', sort_method='')
 
    Load a sequence of frames or a movie file
 
    :param directory: Directory, Directory of the file (optional, never None)
    :type directory: str
-   :param files: Files, (optional)
-   :type files: :class:`bpy_prop_collection`\ [:class:`OperatorFileListElement`] | None
+   :param files: Files, (optional, :class:`bpy.types.OperatorFileListElement` properties)
+   :type files: Sequence[dict[str, Any]]
    :param hide_props_region: Hide Operator Properties, Collapse the region displaying the operator settings (optional)
    :type hide_props_region: bool
    :param check_existing: Check Existing, Check and warn on overwriting existing files (optional)
@@ -657,12 +657,12 @@ Clip Operators
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
-.. function:: select_lasso(*, path=None, use_smooth_stroke=False, smooth_stroke_factor=0.75, smooth_stroke_radius=35, mode='SET')
+.. function:: select_lasso(*, path=(), use_smooth_stroke=False, smooth_stroke_factor=0.75, smooth_stroke_radius=35, mode='SET')
 
    Select markers using lasso selection
 
-   :param path: Path, (optional)
-   :type path: :class:`bpy_prop_collection`\ [:class:`OperatorMousePath`] | None
+   :param path: Path, (optional, :class:`bpy.types.OperatorMousePath` properties)
+   :type path: Sequence[dict[str, Any]]
    :param use_smooth_stroke: Stabilize Stroke, Selection lags behind mouse and follows a smoother path (optional)
    :type use_smooth_stroke: bool
    :param smooth_stroke_factor: Smooth Stroke Factor, Higher values give a smoother stroke (in [0.5, 0.99], optional)
@@ -687,7 +687,7 @@ Clip Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/clip.py\:221 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/clip.py#L221>`__
+   :File: `startup\bl_operators\clip.py\:221 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\clip.py#L221>`__
 
 .. function:: set_axis(*, axis='X')
 
@@ -765,7 +765,7 @@ Clip Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/clip.py\:410 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/clip.py#L410>`__
+   :File: `startup\bl_operators\clip.py\:410 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\clip.py#L410>`__
 
 .. function:: setup_tracking_scene()
 
@@ -773,7 +773,7 @@ Clip Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/clip.py\:926 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/clip.py#L926>`__
+   :File: `startup\bl_operators\clip.py\:926 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\clip.py#L926>`__
 
 .. function:: slide_marker(*, offset=(0.0, 0.0))
 
@@ -844,7 +844,7 @@ Clip Operators
    :type remove_active: bool
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/presets.py\:119 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/presets.py#L119>`__
+   :File: `startup\bl_operators\presets.py\:119 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\presets.py#L119>`__
 
 
 .. function:: track_copy_color()
@@ -870,7 +870,7 @@ Clip Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/clip.py\:955 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/clip.py#L955>`__
+   :File: `startup\bl_operators\clip.py\:955 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\clip.py#L955>`__
 
 .. function:: track_settings_to_track()
 
@@ -878,7 +878,7 @@ Clip Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/clip.py\:1004 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/clip.py#L1004>`__
+   :File: `startup\bl_operators\clip.py\:1004 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\clip.py#L1004>`__
 
 .. function:: track_to_empty()
 
@@ -886,7 +886,7 @@ Clip Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/clip.py\:268 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/clip.py#L268>`__
+   :File: `startup\bl_operators\clip.py\:268 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\clip.py#L268>`__
 
 .. function:: tracking_object_new()
 
@@ -912,7 +912,7 @@ Clip Operators
    :type remove_active: bool
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/presets.py\:119 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/presets.py#L119>`__
+   :File: `startup\bl_operators\presets.py\:119 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\presets.py#L119>`__
 
 
 .. function:: update_image_from_plane_marker()

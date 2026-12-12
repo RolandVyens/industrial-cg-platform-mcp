@@ -142,7 +142,7 @@ base class --- :class:`bpy_struct`
 
       :param resolution: Resolution, Spline resolution to be used, 0 defaults to the resolution_u (in [0, 1024], optional)
       :type resolution: int
-      :return: Length, Length of the polygonaly approximated spline (in [0, inf])
+      :return: Length, Length of the polygonally approximated spline (in [0, inf])
       :rtype: float
 
    .. method:: valid_message(direction)

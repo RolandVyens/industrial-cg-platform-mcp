@@ -3,12 +3,12 @@ Sculpt Operators
 
 .. module:: bpy.ops.sculpt
 
-.. function:: brush_stroke(*, stroke=None, mode='NORMAL', brush_toggle='None', pen_flip=False, override_location=False, ignore_background_click=False)
+.. function:: brush_stroke(*, stroke=(), mode='NORMAL', brush_toggle='None', pen_flip=False, override_location=False, ignore_background_click=False)
 
    Sculpt a stroke into the geometry
 
-   :param stroke: Stroke, (optional)
-   :type stroke: :class:`bpy_prop_collection`\ [:class:`OperatorStrokeElement`] | None
+   :param stroke: Stroke, (optional, :class:`bpy.types.OperatorStrokeElement` properties)
+   :type stroke: Sequence[dict[str, Any]]
    :param mode: Stroke Mode, Action taken when a paint stroke is made (optional)
 
       - ``NORMAL``
@@ -36,7 +36,7 @@ Sculpt Operators
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
-.. function:: cloth_filter(*, start_mouse=(0, 0), area_normal_radius=0.25, strength=1.0, iteration_count=1, event_history=None, type='GRAVITY', force_axis={'X', 'Y', 'Z'}, orientation='LOCAL', cloth_mass=1.0, cloth_damping=0.0, use_face_sets=False, use_collisions=False)
+.. function:: cloth_filter(*, start_mouse=(0, 0), area_normal_radius=0.25, strength=1.0, iteration_count=1, event_history=(), type='GRAVITY', force_axis={'X', 'Y', 'Z'}, orientation='LOCAL', cloth_mass=1.0, cloth_damping=0.0, use_face_sets=False, use_collisions=False)
 
    Applies a cloth simulation deformation to the entire mesh
 
@@ -48,8 +48,8 @@ Sculpt Operators
    :type strength: float
    :param iteration_count: Repeat, How many times to repeat the filter (in [1, 10000], optional)
    :type iteration_count: int
-   :param event_history: (optional)
-   :type event_history: :class:`bpy_prop_collection`\ [:class:`OperatorStrokeElement`] | None
+   :param event_history: (optional, :class:`bpy.types.OperatorStrokeElement` properties)
+   :type event_history: Sequence[dict[str, Any]]
    :param type: Filter Type, Operation that is going to be applied to the mesh (optional)
 
       - ``GRAVITY``
@@ -92,7 +92,7 @@ Sculpt Operators
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
-.. function:: color_filter(*, start_mouse=(0, 0), area_normal_radius=0.25, strength=1.0, iteration_count=1, event_history=None, type='FILL', fill_color=(1.0, 1.0, 1.0), use_immediate=False, use_secondary_color=False)
+.. function:: color_filter(*, start_mouse=(0, 0), area_normal_radius=0.25, strength=1.0, iteration_count=1, event_history=(), type='FILL', fill_color=(1.0, 1.0, 1.0), use_immediate=False, use_secondary_color=False)
 
    Applies a filter to modify the active color attribute
 
@@ -104,8 +104,8 @@ Sculpt Operators
    :type strength: float
    :param iteration_count: Repeat, How many times to repeat the filter (in [1, 10000], optional)
    :type iteration_count: int
-   :param event_history: (optional)
-   :type event_history: :class:`bpy_prop_collection`\ [:class:`OperatorStrokeElement`] | None
+   :param event_history: (optional, :class:`bpy.types.OperatorStrokeElement` properties)
+   :type event_history: Sequence[dict[str, Any]]
    :param type: Filter Type, (optional)
 
       - ``FILL``
@@ -261,12 +261,12 @@ Sculpt Operators
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
-.. function:: face_set_lasso_gesture(*, path=None, use_smooth_stroke=False, smooth_stroke_factor=0.75, smooth_stroke_radius=35, use_front_faces_only=False)
+.. function:: face_set_lasso_gesture(*, path=(), use_smooth_stroke=False, smooth_stroke_factor=0.75, smooth_stroke_radius=35, use_front_faces_only=False)
 
    Add a face set in a shape defined by the cursor
 
-   :param path: Path, (optional)
-   :type path: :class:`bpy_prop_collection`\ [:class:`OperatorMousePath`] | None
+   :param path: Path, (optional, :class:`bpy.types.OperatorMousePath` properties)
+   :type path: Sequence[dict[str, Any]]
    :param use_smooth_stroke: Stabilize Stroke, Selection lags behind mouse and follows a smoother path (optional)
    :type use_smooth_stroke: bool
    :param smooth_stroke_factor: Smooth Stroke Factor, Higher values give a smoother stroke (in [0.5, 0.99], optional)
@@ -301,12 +301,12 @@ Sculpt Operators
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
-.. function:: face_set_polyline_gesture(*, path=None, use_front_faces_only=False)
+.. function:: face_set_polyline_gesture(*, path=(), use_front_faces_only=False)
 
    Add a face set in a shape defined by the cursor
 
-   :param path: Path, (optional)
-   :type path: :class:`bpy_prop_collection`\ [:class:`OperatorMousePath`] | None
+   :param path: Path, (optional, :class:`bpy.types.OperatorMousePath` properties)
+   :type path: Sequence[dict[str, Any]]
    :param use_front_faces_only: Front Faces Only, Affect only faces facing towards the view (optional)
    :type use_front_faces_only: bool
    :return: Result of the operator call.
@@ -460,7 +460,7 @@ Sculpt Operators
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
-.. function:: mesh_filter(*, start_mouse=(0, 0), area_normal_radius=0.25, strength=1.0, iteration_count=1, event_history=None, type='INFLATE', deform_axis={'X', 'Y', 'Z'}, orientation='LOCAL', surface_smooth_shape_preservation=0.5, surface_smooth_current_vertex=0.5, sharpen_smooth_ratio=0.35, sharpen_intensify_detail_strength=0.0, sharpen_curvature_smooth_iterations=0)
+.. function:: mesh_filter(*, start_mouse=(0, 0), area_normal_radius=0.25, strength=1.0, iteration_count=1, event_history=(), type='INFLATE', deform_axis={'X', 'Y', 'Z'}, orientation='LOCAL', surface_smooth_shape_preservation=0.5, surface_smooth_current_vertex=0.5, sharpen_smooth_ratio=0.35, sharpen_intensify_detail_strength=0.0, sharpen_curvature_smooth_iterations=0)
 
    Applies a filter to modify the current mesh
 
@@ -472,8 +472,8 @@ Sculpt Operators
    :type strength: float
    :param iteration_count: Repeat, How many times to repeat the filter (in [1, 10000], optional)
    :type iteration_count: int
-   :param event_history: (optional)
-   :type event_history: :class:`bpy_prop_collection`\ [:class:`OperatorStrokeElement`] | None
+   :param event_history: (optional, :class:`bpy.types.OperatorStrokeElement` properties)
+   :type event_history: Sequence[dict[str, Any]]
    :param type: Filter Type, Operation that is going to be applied to the mesh (optional)
 
       - ``SMOOTH``
@@ -705,12 +705,12 @@ Sculpt Operators
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
-.. function:: trim_lasso_gesture(*, path=None, use_smooth_stroke=False, smooth_stroke_factor=0.75, smooth_stroke_radius=35, use_front_faces_only=False, location=(0, 0), trim_mode='DIFFERENCE', use_cursor_depth=False, trim_orientation='VIEW', trim_extrude_mode='FIXED', trim_solver='MANIFOLD')
+.. function:: trim_lasso_gesture(*, path=(), use_smooth_stroke=False, smooth_stroke_factor=0.75, smooth_stroke_radius=35, use_front_faces_only=False, location=(0, 0), trim_mode='DIFFERENCE', use_cursor_depth=False, trim_orientation='VIEW', trim_extrude_mode='FIXED', trim_solver='MANIFOLD')
 
    Execute a boolean operation on the mesh and a shape defined by the cursor
 
-   :param path: Path, (optional)
-   :type path: :class:`bpy_prop_collection`\ [:class:`OperatorMousePath`] | None
+   :param path: Path, (optional, :class:`bpy.types.OperatorMousePath` properties)
+   :type path: Sequence[dict[str, Any]]
    :param use_smooth_stroke: Stabilize Stroke, Selection lags behind mouse and follows a smoother path (optional)
    :type use_smooth_stroke: bool
    :param smooth_stroke_factor: Smooth Stroke Factor, Higher values give a smoother stroke (in [0.5, 0.99], optional)
@@ -817,12 +817,12 @@ Sculpt Operators
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
-.. function:: trim_polyline_gesture(*, path=None, use_front_faces_only=False, location=(0, 0), trim_mode='DIFFERENCE', use_cursor_depth=False, trim_orientation='VIEW', trim_extrude_mode='FIXED', trim_solver='MANIFOLD')
+.. function:: trim_polyline_gesture(*, path=(), use_front_faces_only=False, location=(0, 0), trim_mode='DIFFERENCE', use_cursor_depth=False, trim_orientation='VIEW', trim_extrude_mode='FIXED', trim_solver='MANIFOLD')
 
    Execute a boolean operation on the mesh and a polygonal shape defined by the cursor
 
-   :param path: Path, (optional)
-   :type path: :class:`bpy_prop_collection`\ [:class:`OperatorMousePath`] | None
+   :param path: Path, (optional, :class:`bpy.types.OperatorMousePath` properties)
+   :type path: Sequence[dict[str, Any]]
    :param use_front_faces_only: Front Faces Only, Affect only faces facing towards the view (optional)
    :type use_front_faces_only: bool
    :param location: Location, Mouse location (array of 2 items, in [-inf, inf], optional)

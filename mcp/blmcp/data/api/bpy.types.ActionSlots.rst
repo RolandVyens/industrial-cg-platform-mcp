@@ -24,15 +24,15 @@ base class --- :class:`bpy_prop_collection`
       :type id_type: Literal[:ref:`rna_enum_id_type_items`]
       :param name: Name, Name of the slot. This will be made unique within the Action among slots of the same type (never None)
       :type name: str
-      :return: Newly created action slot
+      :return: Newly created action slot (never None)
       :rtype: :class:`ActionSlot`
 
    .. method:: remove(action_slot)
 
       Remove the slot from the Action, including all animation that is associated with that slot
 
-      :param action_slot: Action Slot, The slot to remove
-      :type action_slot: :class:`ActionSlot` | None
+      :param action_slot: Action Slot, The slot to remove (never None)
+      :type action_slot: :class:`ActionSlot`
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

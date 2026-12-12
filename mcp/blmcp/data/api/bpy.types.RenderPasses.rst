@@ -19,7 +19,7 @@ base class --- :class:`bpy_prop_collection`
       :param view: View, Render view to get pass from (never None)
       :type view: str
       :return: The matching render pass
-      :rtype: :class:`RenderPass`
+      :rtype: :class:`RenderPass` | None
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

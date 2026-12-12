@@ -51,6 +51,12 @@ base class --- :class:`bpy_struct`
 
       :type: :class:`Palette` | None
 
+   .. attribute:: show_auto_smooth_curve
+
+      (default False)
+
+      :type: bool
+
    .. attribute:: show_brush
 
       (default True)
@@ -69,6 +75,12 @@ base class --- :class:`bpy_struct`
 
       :type: bool
 
+   .. attribute:: show_hardness_curve
+
+      (default False)
+
+      :type: bool
+
    .. attribute:: show_jitter_curve
 
       (default False)
@@ -82,6 +94,12 @@ base class --- :class:`bpy_struct`
       :type: bool
 
    .. attribute:: show_size_curve
+
+      (default False)
+
+      :type: bool
+
+   .. attribute:: show_spacing_curve
 
       (default False)
 

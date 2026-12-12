@@ -54,18 +54,53 @@ Collection Operators
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
-.. function:: importer_add(*, name="")
+.. function:: importer_add(*, name="", filepath="", filter_glob="", relative_path=True)
 
    Add Importer
 
    :param name: Name, FileHandler idname (optional, never None)
    :type name: str
+   :param filepath: Filepath, Filepath for the collection import (optional, never None)
+   :type filepath: str
+   :param filter_glob: File Extension, 'Glob' file type extension(s), as defined by the selected file handler (optional, never None)
+   :type filter_glob: str
+   :param relative_path: Relative Path, Select the file relative to the blend file (optional)
+   :type relative_path: bool
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+
+.. function:: importer_clear()
+
+   Clear the importer data
+
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+.. function:: importer_import()
+
+   Invoke the import operation
+
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+.. function:: importer_make_local()
+
+   Make the importer data local
+
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+.. function:: importer_reload(*, COLLECTION_OT_importer_clear={}, COLLECTION_OT_importer_import={})
+
+   Clear and reload the importer data
+
+   :param COLLECTION_OT_importer_clear: Clear Importer, Clear the importer data (optional, :func:`bpy.ops.collection.importer_clear` keyword arguments)
+   :type COLLECTION_OT_importer_clear: dict[str, Any]
+   :param COLLECTION_OT_importer_import: Import, Invoke the import operation (optional, :func:`bpy.ops.collection.importer_import` keyword arguments)
+   :type COLLECTION_OT_importer_import: dict[str, Any]
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
 .. function:: importer_remove()
 
-   Remove Importer
+   Remove Collection Importer and delete its imported data
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]

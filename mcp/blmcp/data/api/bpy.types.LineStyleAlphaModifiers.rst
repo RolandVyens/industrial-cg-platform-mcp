@@ -18,7 +18,7 @@ base class --- :class:`bpy_prop_collection`
       :type name: str
       :param type: Alpha modifier type to add
       :type type: Literal[:ref:`rna_enum_linestyle_alpha_modifier_type_items`]
-      :return: Newly added alpha modifier
+      :return: Newly added alpha modifier (never None)
       :rtype: :class:`LineStyleAlphaModifier`
 
    .. method:: remove(modifier)
@@ -26,7 +26,7 @@ base class --- :class:`bpy_prop_collection`
       Remove a alpha modifier from line style
 
       :param modifier: Alpha modifier to remove (never None)
-      :type modifier: :class:`LineStyleAlphaModifier` | None
+      :type modifier: :class:`LineStyleAlphaModifier`
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

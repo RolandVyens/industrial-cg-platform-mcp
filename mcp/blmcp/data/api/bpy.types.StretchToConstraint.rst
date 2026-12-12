@@ -12,19 +12,19 @@ base classes --- :class:`bpy_struct`, :class:`Constraint`
 
    .. attribute:: bulge
 
-      Factor between volume variation and stretching (in [0, 100], default 0.0)
+      Factor between volume variation and stretching (in [0, 100], default 1.0)
 
       :type: float
 
    .. attribute:: bulge_max
 
-      Maximum volume stretching factor (in [1, 100], default 0.0)
+      Maximum volume stretching factor (in [1, 100], default 1.0)
 
       :type: float
 
    .. attribute:: bulge_min
 
-      Minimum volume stretching factor (in [0, 1], default 0.0)
+      Minimum volume stretching factor (in [0, 1], default 1.0)
 
       :type: float
 
@@ -42,7 +42,7 @@ base classes --- :class:`bpy_struct`, :class:`Constraint`
 
    .. attribute:: keep_axis
 
-      The rotation type and axis order to use (default ``'PLANE_X'``)
+      The rotation type and axis order to use (default ``'SWING_Y'``)
 
       - ``PLANE_X``
         XZ -- Rotate around local X, then Z.

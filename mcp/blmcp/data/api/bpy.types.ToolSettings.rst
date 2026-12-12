@@ -351,6 +351,8 @@ base class --- :class:`bpy_struct`
         Increment -- Snap to increments.
       - ``GRID``
         Grid -- Snap to grid.
+      - ``ORIGIN``
+        Origin -- Snap to origins.
       - ``VERTEX``
         Vertex -- Snap to vertices.
       - ``EDGE``
@@ -366,7 +368,7 @@ base class --- :class:`bpy_struct`
       - ``FACE_MIDPOINT``
         Face Center -- Snap to the middle of faces.
 
-      :type: set[Literal['INCREMENT', 'GRID', 'VERTEX', 'EDGE', 'FACE', 'VOLUME', 'EDGE_MIDPOINT', 'EDGE_PERPENDICULAR', 'FACE_MIDPOINT']]
+      :type: set[Literal['INCREMENT', 'GRID', 'ORIGIN', 'VERTEX', 'EDGE', 'FACE', 'VOLUME', 'EDGE_MIDPOINT', 'EDGE_PERPENDICULAR', 'FACE_MIDPOINT']]
 
    .. attribute:: snap_elements_individual
 
@@ -481,7 +483,7 @@ base class --- :class:`bpy_struct`
 
    .. attribute:: use_auto_normalize
 
-      Ensure all bone-deforming vertex groups add up to 1.0 while weight painting or assigning to vertices (default False)
+      Ensure all bone-deforming vertex groups add up to 1.0 while weight painting or assigning to vertices (default True)
 
       :type: bool
 
@@ -607,7 +609,7 @@ base class --- :class:`bpy_struct`
 
    .. attribute:: use_multipaint
 
-      Paint across the weights of all selected bones, maintaining their relative influence (default False)
+      Paint across the weights of all selected bones, maintaining their relative influence (default True)
 
       :type: bool
 
@@ -800,6 +802,12 @@ base class --- :class:`bpy_struct`
    .. attribute:: use_transform_data_origin
 
       Transform object origins, while leaving the shape in place (default False)
+
+      :type: bool
+
+   .. attribute:: use_transform_data_pivot
+
+      Transform sculpt pivot, while leaving the shape in place (default False)
 
       :type: bool
 

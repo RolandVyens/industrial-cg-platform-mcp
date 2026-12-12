@@ -22,6 +22,12 @@ base classes --- :class:`bpy_struct`, :class:`ID`, :class:`Light`
 
       :type: float
 
+   .. attribute:: shadow_color
+
+      Tint shadows cast by this light (array of 3 items, in [0, 1], default (0.0, 0.0, 0.0))
+
+      :type: :class:`mathutils.Color`
+
    .. attribute:: shadow_filter_radius
 
       Blur shadow aliasing using Percentage Closer Filtering (in [0, inf], default 1.0)
@@ -113,6 +119,7 @@ Inherited Properties
    - :class:`ID.name_full`
    - :class:`ID.id_type`
    - :class:`ID.session_uid`
+   - :class:`ID.deep_hash`
    - :class:`ID.is_evaluated`
    - :class:`ID.original`
    - :class:`ID.users`

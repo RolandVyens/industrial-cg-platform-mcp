@@ -57,6 +57,7 @@ base class --- :class:`bpy_struct`
    bpy.types.PHYSICS_UL_dynapaint_surfaces.rst
    bpy.types.POINTCLOUD_UL_attributes.rst
    bpy.types.POSE_UL_selection_set.rst
+   bpy.types.PROJECT_UL_variables.rst
    bpy.types.RENDER_UL_renderviews.rst
    bpy.types.SCENE_UL_gltf2_filter_action.rst
    bpy.types.SCENE_UL_keying_set_paths.rst
@@ -65,6 +66,7 @@ base class --- :class:`bpy_struct`
    bpy.types.UI_UL_list.rst
    bpy.types.USERPREF_UL_extension_repos.rst
    bpy.types.VIEWLAYER_UL_aov.rst
+   bpy.types.VIEWLAYER_UL_linesets.rst
    bpy.types.VOLUME_UL_grids.rst
    bpy.types.WORKSPACE_UL_addons_items.rst
 
@@ -145,7 +147,7 @@ base class --- :class:`bpy_struct`
       :param do_create: Ensure that system properties are created if they do not exist yet (optional)
       :type do_create: bool
       :return: The system properties root container, or None if there are no system properties stored in this data yet, and its creation was not requested
-      :rtype: :class:`PropertyGroup`
+      :rtype: :class:`PropertyGroup` | None
 
    .. method:: draw_item(context, layout, data, item, icon, active_data, active_property, index, flt_flag)
 
@@ -154,7 +156,7 @@ base class --- :class:`bpy_struct`
       :param context: The context
       :type context: :class:`Context` | None
       :param layout: Layout to draw the item (never None)
-      :type layout: :class:`UILayout` | None
+      :type layout: :class:`UILayout`
       :param data: Data from which to take Collection property
       :type data: :class:`AnyType` | None
       :param item: Item of the collection property
@@ -162,7 +164,7 @@ base class --- :class:`bpy_struct`
       :param icon: Icon of the item in the collection (in [0, inf])
       :type icon: int
       :param active_data: Data from which to take property for the active element (never None)
-      :type active_data: :class:`AnyType` | None
+      :type active_data: :class:`AnyType`
       :param active_property: Identifier of property in active_data, for the active element (optional for registration, never None)
       :type active_property: str
       :param index: Index of the item in the collection (in [0, inf])
@@ -177,7 +179,7 @@ base class --- :class:`bpy_struct`
       :param context: The context
       :type context: :class:`Context` | None
       :param layout: Layout to draw the item (never None)
-      :type layout: :class:`UILayout` | None
+      :type layout: :class:`UILayout`
 
    .. method:: filter_items(context, data, property)
 
@@ -198,8 +200,11 @@ base class --- :class:`bpy_struct`
 
    .. classmethod:: append(draw_func)
 
-      Append a draw function to this menu,
-      takes the same arguments as the menus draw function
+      Append a draw function to this UI element.
+      
+      The function is called after the :meth:`draw` of the element.
+      It must have two arguments: the element instance
+      and the current context.
       
       :param draw_func: Draw function to append.
       :type draw_func: Callable[[Self, :class:`Context`], None]
@@ -213,15 +218,18 @@ base class --- :class:`bpy_struct`
 
    .. classmethod:: prepend(draw_func)
 
-      Prepend a draw function to this menu, takes the same arguments as
-      the menus draw function
+      Prepend a draw function to this UI element.
+      
+      The function is called before the :meth:`draw` of the element.
+      It must have two arguments: the element instance
+      and the current context.
       
       :param draw_func: Draw function to prepend.
       :type draw_func: Callable[[Self, :class:`Context`], None]
 
    .. classmethod:: remove(draw_func)
 
-      Remove a draw function that has been added to this menu.
+      Remove a draw function that has been added to this UI element.
       
       :param draw_func: Draw function previously registered via :meth:`append` or :meth:`prepend`.
       :type draw_func: Callable[[Self, :class:`Context`], None]

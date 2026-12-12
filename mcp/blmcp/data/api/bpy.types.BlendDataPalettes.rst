@@ -16,7 +16,7 @@ base class --- :class:`bpy_prop_collection`
 
       :param name: New name for the data-block (never None)
       :type name: str
-      :return: New palette data-block
+      :return: New palette data-block (never None)
       :rtype: :class:`Palette`
 
    .. method:: remove(palette, *, do_unlink=True, do_id_user=True, do_ui_user=True)
@@ -24,7 +24,7 @@ base class --- :class:`bpy_prop_collection`
       Remove a palette from the current blendfile
 
       :param palette: Palette to remove (never None)
-      :type palette: :class:`Palette` | None
+      :type palette: :class:`Palette`
       :param do_unlink: Unlink all usages of this palette before deleting it (optional)
       :type do_unlink: bool
       :param do_id_user: Decrement user counter of all data-blocks used by this palette (optional)

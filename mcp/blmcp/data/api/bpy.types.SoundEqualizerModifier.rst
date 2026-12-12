@@ -25,7 +25,7 @@ base classes --- :class:`bpy_struct`, :class:`StripModifier`
       :param max_freq: Maximum Frequency, Maximum Frequency (in [0, 20000])
       :type max_freq: float
       :return: Newly created graphical Equalizer definition
-      :rtype: :class:`EQCurveMappingData`
+      :rtype: :class:`EQCurveMappingData` | None
 
    .. method:: clear_soundeqs()
 

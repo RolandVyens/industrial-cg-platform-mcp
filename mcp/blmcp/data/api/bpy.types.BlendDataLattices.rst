@@ -16,7 +16,7 @@ base class --- :class:`bpy_prop_collection`
 
       :param name: New name for the data-block (never None)
       :type name: str
-      :return: New lattice data-block
+      :return: New lattice data-block (never None)
       :rtype: :class:`Lattice`
 
    .. method:: remove(lattice, *, do_unlink=True, do_id_user=True, do_ui_user=True)
@@ -24,7 +24,7 @@ base class --- :class:`bpy_prop_collection`
       Remove a lattice from the current blendfile
 
       :param lattice: Lattice to remove (never None)
-      :type lattice: :class:`Lattice` | None
+      :type lattice: :class:`Lattice`
       :param do_unlink: Unlink all usages of this lattice before deleting it (WARNING: will also delete objects instancing that lattice data) (optional)
       :type do_unlink: bool
       :param do_id_user: Decrement user counter of all data-blocks used by this lattice data (optional)

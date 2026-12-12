@@ -34,6 +34,12 @@ base classes --- :class:`bpy_struct`, :class:`Strip`, :class:`EffectStrip`
 
       :type: :class:`NodeTree` | None
 
+   .. data:: properties
+
+      (readonly)
+
+      :type: :class:`SequencerCompositorEffectProperties` | None
+
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    
       :param id: The RNA type identifier.

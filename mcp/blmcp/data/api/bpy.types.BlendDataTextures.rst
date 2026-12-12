@@ -18,7 +18,7 @@ base class --- :class:`bpy_prop_collection`
       :type name: str
       :param type: Type, The type of texture to add
       :type type: Literal[:ref:`rna_enum_texture_type_items`]
-      :return: New texture data-block
+      :return: New texture data-block (never None)
       :rtype: :class:`Texture`
 
    .. method:: remove(texture, *, do_unlink=True, do_id_user=True, do_ui_user=True)
@@ -26,7 +26,7 @@ base class --- :class:`bpy_prop_collection`
       Remove a texture from the current blendfile
 
       :param texture: Texture to remove (never None)
-      :type texture: :class:`Texture` | None
+      :type texture: :class:`Texture`
       :param do_unlink: Unlink all usages of this texture before deleting it (optional)
       :type do_unlink: bool
       :param do_id_user: Decrement user counter of all data-blocks used by this texture (optional)

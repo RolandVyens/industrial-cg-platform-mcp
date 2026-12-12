@@ -73,6 +73,7 @@ Inherited Functions
    - :class:`bpy_struct.type_recast`
    - :class:`bpy_struct.values`
    - :class:`FileHandler.poll_drop`
+   - :class:`FileHandler.label_with_extensions`
    - :class:`FileHandler.bl_rna_get_subclass`
    - :class:`FileHandler.bl_rna_get_subclass_py`
 

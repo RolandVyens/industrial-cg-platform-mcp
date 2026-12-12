@@ -1,15 +1,15 @@
 {
   "manifest_version": "0.4",
-  "name": "Blender",
+  "name": "Blender Industrial CG Platform",
   "version": "1.0.2",
-  "description": "Natural language interface with the Python API and documentation",
-  "long_description": "Blender MCP offers a natural language interface with Blender's Python API, improving access to documentation, and allowing users to explore and understand complex setups. \n\nAn add-on is required to use the MCP Server, please follow the [instructions](https://lab.blender.org/mcp-server/#addon).",
+  "description": "Natural language interface with Blender Industrial CG Platform's Python API and documentation",
+  "long_description": "ICP Blender MCP (derived from Blender Lab blender_mcp) offers a natural language interface with Blender Industrial CG Platform's Python API, including Deep EXR, EXR Overscan, Atmosphere Volume, Light Motion Blur, Shadow Color, and Lightgroup Lobe Passes.\n\nThe bridge add-on is bundled with Industrial CG Platform 5.2.5 / 5.3.1 releases or can be installed from addon/blender_mcp_addon/.",
   "author": {
-    "name": "Blender Lab",
-    "url": "https://www.blender.org/lab/"
+    "name": "Industrial CG Platform (derived from Blender Lab)",
+    "url": "https://github.com/RolandVyens/industrial-cg-platform"
   },
-  "homepage": "https://www.blender.org/lab/mcp-server/",
-  "support": "https://projects.blender.org/lab/blender_mcp/issues/",
+  "homepage": "https://github.com/RolandVyens/industrial-cg-platform-mcp",
+  "support": "https://github.com/RolandVyens/industrial-cg-platform-mcp/issues",
   "icon": "blender_icon.png",
   "server": {
     "type": "uv",
@@ -18,7 +18,7 @@
       "command": "uv",
       "args": [
         "run",
-        "blender-mcp"
+        "icp-blender-mcp"
       ]
     }
   },
@@ -33,6 +33,6 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://projects.blender.org/lab/blender_mcp"
+    "url": "https://github.com/RolandVyens/industrial-cg-platform-mcp"
   }
 }

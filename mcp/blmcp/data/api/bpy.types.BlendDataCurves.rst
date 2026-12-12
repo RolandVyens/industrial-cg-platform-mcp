@@ -18,7 +18,7 @@ base class --- :class:`bpy_prop_collection`
       :type name: str
       :param type: Type, The type of curve to add
       :type type: Literal[:ref:`rna_enum_object_type_curve_items`]
-      :return: New curve data-block
+      :return: New curve data-block (never None)
       :rtype: :class:`Curve`
 
    .. method:: remove(curve, *, do_unlink=True, do_id_user=True, do_ui_user=True)
@@ -26,7 +26,7 @@ base class --- :class:`bpy_prop_collection`
       Remove a curve from the current blendfile
 
       :param curve: Curve to remove (never None)
-      :type curve: :class:`Curve` | None
+      :type curve: :class:`Curve`
       :param do_unlink: Unlink all usages of this curve before deleting it (WARNING: will also delete objects instancing that curve data) (optional)
       :type do_unlink: bool
       :param do_id_user: Decrement user counter of all data-blocks used by this curve data (optional)

@@ -1,26 +1,22 @@
-# Blender MCP
+# Industrial CG Platform Blender MCP (`icp-blender-mcp`)
 
 ## Overview
 
-A lightweight MCP (Model Context Protocol) server for Blender.
-It offers a natural language interface with Blender's Python API,
-improving access to documentation, and allowing users to explore
-and understand complex setups.
+A lightweight MCP (Model Context Protocol) server dedicated to **Blender Industrial CG Platform** (5.2.5 LTS / 5.3.1), derived from the official Blender Lab [blender_mcp](https://projects.blender.org/lab/blender_mcp) project under GPL-3.0-or-later.
 
-Read the documentation at [blender.org/lab/mcp-server](https://www.blender.org/lab/mcp-server/)
+It bundles the full Industrial CG Platform Python API reference (including Deep EXR, EXR Overscan, Atmosphere Volume / World Environment Fog, Light Motion Blur, Shadow Color, and Lightgroup Lobe Passes), ICP-specific LLM instructions (`prompts.yml`), and the `get_icp_environment_info` diagnostic tool.
 
 ----
 
 The project is deliberately small, maintainable, and does no more than
 necessary. It has two components that communicate over a TCP socket:
 
-- A **Blender add-on** that runs inside Blender and executes requests.
-- An **MCP server** that runs as a separate process, launched by the
-  MCP client (e.g. [Llama.cpp](https://projects.blender.org/lab/blender_mcp/wiki/Llama.cpp)).
+- A **Blender add-on** (`addon/blender_mcp_addon/`) that runs inside Blender Industrial CG Platform and executes requests (bundled with ICP 5.2.5 / 5.3.1 releases).
+- An **MCP server** (`icp-blender-mcp`) that runs as a separate process, launched by the MCP client.
 
 The data flow is:
 ```
-MCP Client  ⇐ MCP/stdio ⇒  blender-mcp  ⇐ TCP socket ⇒  Blender Add-on
+MCP Client  <= MCP/stdio =>  icp-blender-mcp  <= TCP socket =>  Blender ICP Add-on
 ```
 
 

@@ -16,12 +16,6 @@ base class --- :class:`bpy_struct`
 
       :type: :class:`bpy_prop_array`\ [float]
 
-   .. attribute:: selected_file
-
-      (array of 3 items, in [0, 1], default (0.0, 0.0, 0.0))
-
-      :type: :class:`mathutils.Color`
-
    .. data:: space
 
       Settings for space (readonly, never None)

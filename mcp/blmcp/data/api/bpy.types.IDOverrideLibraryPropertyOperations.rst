@@ -47,7 +47,7 @@ base class --- :class:`bpy_prop_collection`
       :type subitem_reference_index: int
       :param subitem_local_index: Subitem Local Index, Used to handle insertions or ID replacements into collection (in [-1, inf], optional)
       :type subitem_local_index: int
-      :return: New Operation, Created operation
+      :return: New Operation, Created operation (never None)
       :rtype: :class:`IDOverrideLibraryPropertyOperation`
 
    .. method:: remove(operation)

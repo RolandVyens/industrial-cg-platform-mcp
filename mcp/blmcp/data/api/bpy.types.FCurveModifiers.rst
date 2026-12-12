@@ -23,14 +23,14 @@ base class --- :class:`bpy_prop_collection`
       :param type: Constraint type to add
       :type type: Literal[:ref:`rna_enum_fmodifier_type_items`]
       :return: New fmodifier
-      :rtype: :class:`FModifier`
+      :rtype: :class:`FModifier` | None
 
    .. method:: remove(modifier)
 
       Remove a modifier from this F-Curve
 
       :param modifier: Removed modifier (never None)
-      :type modifier: :class:`FModifier` | None
+      :type modifier: :class:`FModifier`
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

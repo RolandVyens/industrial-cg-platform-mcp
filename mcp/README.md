@@ -1,20 +1,25 @@
-# Blender MCPB Extension
+# Industrial CG Platform Blender MCP (`icp-blender-mcp`)
 
 ## Description
-A lightweight MCP (Model Context Protocol) server for Blender.
+A lightweight MCP (Model Context Protocol) server dedicated to **Blender Industrial CG Platform** (5.2.5 LTS / 5.3.1), derived from Blender Lab's official `blender_mcp` under GPL-3.0-or-later.
 
-Allows LLM assistants to interact with a running Blender instance – inspecting scenes, executing Python code, rendering, and navigating the interface.
-
-## Features
-It supports running arbitrary Python code within Blender. This allows for advanced scene analysis and debugging. It also contains the complete API and user manual as resources, helping the LLM to access the latest version of both documentations.
+Allows LLM assistants to interact with a running Blender Industrial CG Platform instance - inspecting scenes, checking ICP capabilities (`get_icp_environment_info`), querying bundled ICP Python API docs, executing Python code, rendering, and navigating the interface.
 
 ## Installation
 
-The MCP Server can be installed via: `pip install git+https://projects.blender.org/lab/blender_mcp.git#subdirectory=mcp`. It requires an add-on in Blender for this to work.
+Install the MCP Server package:
+
+```sh
+pip install ./mcp
+# or from GitHub once published:
+pip install git+https://github.com/RolandVyens/industrial-cg-platform-mcp.git#subdirectory=mcp
+```
+
+Set `BLENDER_PATH` to your Industrial CG Platform `blender` executable if you use `*_for_cli` background tools.
 
 ### Add-on
-* Install the Blender Lab [Extensions repository](https://docs.blender.org/manual/en/latest/editors/preferences/extensions.html#repositories): `https://lab.blender.org/`
-* Find the MCP add-on, install and enable it.
+* Bundled with Industrial CG Platform 5.2.5 / 5.3.1 releases, or installable from `addon/blender_mcp_addon/`.
+* Enable the add-on in Blender Preferences (ensure Online Access is permitted or start with `--online-mode`).
 
 ## Examples
 

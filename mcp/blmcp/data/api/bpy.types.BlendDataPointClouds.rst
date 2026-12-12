@@ -16,7 +16,7 @@ base class --- :class:`bpy_prop_collection`
 
       :param name: New name for the data-block (never None)
       :type name: str
-      :return: New point cloud data-block
+      :return: New point cloud data-block (never None)
       :rtype: :class:`PointCloud`
 
    .. method:: remove(pointcloud, *, do_unlink=True, do_id_user=True, do_ui_user=True)
@@ -24,7 +24,7 @@ base class --- :class:`bpy_prop_collection`
       Remove a point cloud from the current blendfile
 
       :param pointcloud: Point cloud to remove (never None)
-      :type pointcloud: :class:`PointCloud` | None
+      :type pointcloud: :class:`PointCloud`
       :param do_unlink: Unlink all usages of this point cloud before deleting it (WARNING: will also delete objects instancing that point cloud data) (optional)
       :type do_unlink: bool
       :param do_id_user: Decrement user counter of all data-blocks used by this point cloud data (optional)

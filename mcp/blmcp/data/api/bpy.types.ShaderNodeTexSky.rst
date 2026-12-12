@@ -42,7 +42,7 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`, :cla
 
    .. attribute:: ground_albedo
 
-      Ground color that is subtly reflected in the sky (in [0, 1], default 0.0)
+      Ground color that is subtly reflected in the sky (in [0, 1], default 0.3)
 
       :type: float
 
@@ -57,7 +57,7 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`, :cla
 
    .. attribute:: sky_type
 
-      Which sky model should be used (default ``'PREETHAM'``)
+      Which sky model should be used (default ``'MULTIPLE_SCATTERING'``)
 
       - ``SINGLE_SCATTERING``
         Single Scattering -- Single scattering sky model.
@@ -114,7 +114,7 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`, :cla
 
    .. attribute:: turbidity
 
-      Atmospheric turbidity (in [1, 10], default 0.0)
+      Atmospheric turbidity (in [1, 10], default 2.2)
 
       :type: float
 
@@ -132,7 +132,7 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`, :cla
       :param index: Index, (in [0, inf])
       :type index: int
       :return: result
-      :rtype: :class:`NodeInternalSocketTemplate`
+      :rtype: :class:`NodeInternalSocketTemplate` | None
 
    .. classmethod:: output_template(index)
 
@@ -141,7 +141,7 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`, :cla
       :param index: Index, (in [0, inf])
       :type index: int
       :return: result
-      :rtype: :class:`NodeInternalSocketTemplate`
+      :rtype: :class:`NodeInternalSocketTemplate` | None
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

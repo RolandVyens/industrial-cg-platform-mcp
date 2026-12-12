@@ -16,7 +16,7 @@ base class --- :class:`bpy_prop_collection`
 
       :param name: New name for the data-block (never None)
       :type name: str
-      :return: New mesh data-block
+      :return: New mesh data-block (never None)
       :rtype: :class:`Mesh`
 
    .. method:: new_from_object(object, *, preserve_all_data_layers=False, depsgraph=None)
@@ -24,12 +24,12 @@ base class --- :class:`bpy_prop_collection`
       Add a new mesh created from given object (undeformed geometry if object is original, and final evaluated geometry, with all modifiers etc., if object is evaluated)
 
       :param object: Object to create mesh from (never None)
-      :type object: :class:`Object` | None
+      :type object: :class:`Object`
       :param preserve_all_data_layers: Preserve all data layers in the mesh, like UV maps and vertex groups. By default Blender only computes the subset of data layers needed for viewport display and rendering, for better performance. (optional)
       :type preserve_all_data_layers: bool
       :param depsgraph: Dependency Graph, Evaluated dependency graph which is required when preserve_all_data_layers is true (optional)
       :type depsgraph: :class:`Depsgraph` | None
-      :return: Mesh created from object, remove it if it is only used for export
+      :return: Mesh created from object, remove it if it is only used for export (never None)
       :rtype: :class:`Mesh`
 
    .. method:: remove(mesh, *, do_unlink=True, do_id_user=True, do_ui_user=True)
@@ -37,7 +37,7 @@ base class --- :class:`bpy_prop_collection`
       Remove a mesh from the current blendfile
 
       :param mesh: Mesh to remove (never None)
-      :type mesh: :class:`Mesh` | None
+      :type mesh: :class:`Mesh`
       :param do_unlink: Unlink all usages of this mesh before deleting it (WARNING: will also delete objects instancing that mesh data) (optional)
       :type do_unlink: bool
       :param do_id_user: Decrement user counter of all data-blocks used by this mesh data (optional)

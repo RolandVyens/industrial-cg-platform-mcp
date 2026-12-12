@@ -218,6 +218,12 @@ base classes --- :class:`bpy_struct`, :class:`ID`
 
       :type: int
 
+   .. data:: curve_auto_smooth
+
+      Curve used to map pressure to brush auto-smooth (readonly)
+
+      :type: :class:`CurveMapping` | None
+
    .. data:: curve_distance_falloff
 
       Editable falloff curve (readonly, never None)
@@ -229,6 +235,12 @@ base classes --- :class:`bpy_struct`, :class:`ID`
       (default ``'CUSTOM'``)
 
       :type: Literal[:ref:`rna_enum_brush_curve_preset_items`]
+
+   .. data:: curve_hardness
+
+      Curve used to map pressure to brush hardness (readonly)
+
+      :type: :class:`CurveMapping` | None
 
    .. data:: curve_jitter
 
@@ -257,6 +269,12 @@ base classes --- :class:`bpy_struct`, :class:`ID`
    .. data:: curve_size
 
       Curve used to map pressure to brush size (readonly)
+
+      :type: :class:`CurveMapping` | None
+
+   .. data:: curve_spacing
+
+      Curve used to map pressure to brush spacing (readonly)
 
       :type: :class:`CurveMapping` | None
 
@@ -339,6 +357,10 @@ base classes --- :class:`bpy_struct`, :class:`ID`
    .. attribute:: falloff_angle
 
       Paint most on faces pointing towards the view according to this angle (in [0, 1.5708], default 0.0)
+
+      .. deprecated:: 5.3 removal planned in version 6.0
+
+         Automasking 'View Normal' should be used instead
 
       :type: float
 
@@ -476,6 +498,10 @@ base classes --- :class:`bpy_struct`, :class:`ID`
    .. attribute:: invert_hardness_pressure
 
       Invert the modulation of pressure in hardness (default False)
+
+      .. deprecated:: 5.3 removal planned in version 6.0
+
+         Replaced by pressure curves.
 
       :type: bool
 
@@ -1000,6 +1026,10 @@ base classes --- :class:`bpy_struct`, :class:`ID`
 
       Blend brush influence by how much they face the front (default False)
 
+      .. deprecated:: 5.3 removal planned in version 6.0
+
+         Automasking 'View Normal' should be used instead
+
       :type: bool
 
    .. attribute:: use_grab_active_vertex
@@ -1017,12 +1047,6 @@ base classes --- :class:`bpy_struct`, :class:`ID`
    .. attribute:: use_hardness_pressure
 
       Use pressure to modulate hardness (default False)
-
-      :type: bool
-
-   .. attribute:: use_inverse_smooth_pressure
-
-      Lighter pressure causes more smoothing to be applied (default False)
 
       :type: bool
 
@@ -1222,6 +1246,12 @@ base classes --- :class:`bpy_struct`, :class:`ID`
 
       :type: bool
 
+   .. attribute:: use_smooth_pressure
+
+      Use pressure to modulate auto-smoothing. (default False)
+
+      :type: bool
+
    .. attribute:: use_smooth_stroke
 
       Brush lags behind mouse and follows a smoother path (default False)
@@ -1249,6 +1279,36 @@ base classes --- :class:`bpy_struct`, :class:`ID`
    .. attribute:: use_stroke_random_val
 
       Use randomness at stroke level (default False)
+
+      :type: bool
+
+   .. attribute:: use_unified_color
+
+      Use shared color for this brush (default True)
+
+      :type: bool
+
+   .. attribute:: use_unified_input_samples
+
+      Use shared input samples for this brush (default False)
+
+      :type: bool
+
+   .. attribute:: use_unified_size
+
+      Use shared size for this brush (default True)
+
+      :type: bool
+
+   .. attribute:: use_unified_strength
+
+      Use shared strength for this brush (default False)
+
+      :type: bool
+
+   .. attribute:: use_unified_weight
+
+      Use shared weight for this brush (default False)
 
       :type: bool
 
@@ -1355,6 +1415,7 @@ Inherited Properties
    - :class:`ID.name_full`
    - :class:`ID.id_type`
    - :class:`ID.session_uid`
+   - :class:`ID.deep_hash`
    - :class:`ID.is_evaluated`
    - :class:`ID.original`
    - :class:`ID.users`

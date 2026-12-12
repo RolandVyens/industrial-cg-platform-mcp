@@ -407,6 +407,12 @@ base class --- :class:`bpy_struct`
 
       :type: bool
 
+   .. attribute:: use_cyclic_stroke
+
+      Create a cyclic stroke (default False)
+
+      :type: bool
+
    .. attribute:: use_edit_position
 
       The brush affects the position of the point (default False)
@@ -471,6 +477,10 @@ base class --- :class:`bpy_struct`
 
       Use pressure to modulate randomness (default False)
 
+      .. deprecated:: 5.3 removal planned in version 6.0
+
+         Deprecated, use brush.use_random_press_hue
+
       :type: bool
 
    .. attribute:: use_random_press_radius
@@ -482,6 +492,10 @@ base class --- :class:`bpy_struct`
    .. attribute:: use_random_press_sat
 
       Use pressure to modulate randomness (default False)
+
+      .. deprecated:: 5.3 removal planned in version 6.0
+
+         Deprecated, use brush.use_random_press_sat
 
       :type: bool
 
@@ -500,6 +514,10 @@ base class --- :class:`bpy_struct`
    .. attribute:: use_random_press_val
 
       Use pressure to modulate randomness (default False)
+
+      .. deprecated:: 5.3 removal planned in version 6.0
+
+         Deprecated, use brush.use_random_press_val
 
       :type: bool
 
@@ -537,6 +555,10 @@ base class --- :class:`bpy_struct`
 
       Use randomness at stroke level (default False)
 
+      .. deprecated:: 5.3 removal planned in version 6.0
+
+         Deprecated, use brush.use_stroke_random_hue
+
       :type: bool
 
    .. attribute:: use_stroke_random_radius
@@ -548,6 +570,10 @@ base class --- :class:`bpy_struct`
    .. attribute:: use_stroke_random_sat
 
       Use randomness at stroke level (default False)
+
+      .. deprecated:: 5.3 removal planned in version 6.0
+
+         Deprecated, use brush.use_stroke_random_sat
 
       :type: bool
 
@@ -566,6 +592,10 @@ base class --- :class:`bpy_struct`
    .. attribute:: use_stroke_random_val
 
       Use randomness at stroke level (default False)
+
+      .. deprecated:: 5.3 removal planned in version 6.0
+
+         Deprecated, use brush.use_stroke_random_val
 
       :type: bool
 

@@ -101,6 +101,12 @@ base class --- :class:`bpy_struct`
 
       :type: bool
 
+   .. attribute:: bl_write_viewport_depth
+
+      The render engine writes depth to the viewport framebuffer which should be used as is instead of doing an internal depth pass (default False)
+
+      :type: bool
+
    .. data:: camera_override
 
       (readonly)
@@ -221,6 +227,20 @@ base class --- :class:`bpy_struct`
       :param depsgraph: Evaluated dependency graph
       :type depsgraph: :class:`Depsgraph` | None
 
+   .. method:: view_pause(context)
+
+      Pause viewport render
+
+      :param context: The context
+      :type context: :class:`Context` | None
+
+   .. method:: view_resume(context)
+
+      Resume viewport render
+
+      :param context: The context
+      :type context: :class:`Context` | None
+
    .. method:: update_script_node(*, node=None)
 
       Compile shader script node
@@ -271,7 +291,7 @@ base class --- :class:`bpy_struct`
       :param view: View, Single view to get render result for (optional, never None)
       :type view: str
       :return: Result
-      :rtype: :class:`RenderResult`
+      :rtype: :class:`RenderResult` | None
 
    .. method:: update_result(result)
 
@@ -311,7 +331,7 @@ base class --- :class:`bpy_struct`
       Get final result for non-pixel operations
 
       :return: Result
-      :rtype: :class:`RenderResult`
+      :rtype: :class:`RenderResult` | None
 
    .. method:: test_break()
 
@@ -329,7 +349,7 @@ base class --- :class:`bpy_struct`
       :param index: Index, Index of pass to get (in [0, inf])
       :type index: int
       :return: Index, Index of pass to get
-      :rtype: :class:`RenderPass`
+      :rtype: :class:`RenderPass` | None
 
    .. method:: active_view_get()
 

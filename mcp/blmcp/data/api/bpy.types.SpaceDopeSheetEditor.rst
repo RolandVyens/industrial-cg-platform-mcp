@@ -16,6 +16,12 @@ base classes --- :class:`bpy_struct`, :class:`Space`
 
       :type: bool
 
+   .. attribute:: cache_compositor
+
+      Show the interactive compositor playback cache (default False)
+
+      :type: bool
+
    .. attribute:: cache_dynamicpaint
 
       Show the active object's Dynamic Paint cache (default False)

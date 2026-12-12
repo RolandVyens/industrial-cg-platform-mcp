@@ -61,6 +61,10 @@ base class --- :class:`bpy_struct`
 
       Flip filling colors (default False)
 
+      .. deprecated:: 5.3 removal planned in version 6.0
+
+         Unused but kept for compatibility with older versions of Blender.
+
       :type: bool
 
    .. attribute:: ghost
@@ -68,6 +72,12 @@ base class --- :class:`bpy_struct`
       Display strokes using this color when showing onion skins (default False)
 
       :type: bool
+
+   .. data:: gradient
+
+      (readonly)
+
+      :type: :class:`ColorRamp` | None
 
    .. attribute:: gradient_type
 
@@ -108,6 +118,10 @@ base class --- :class:`bpy_struct`
 
       Color for mixing with primary filling color (array of 4 items, in [0, inf], default (0.0, 0.0, 0.0, 0.0))
 
+      .. deprecated:: 5.3 removal planned in version 6.0
+
+         Unused but kept for compatibility with older versions of Blender.
+
       :type: :class:`bpy_prop_array`\ [float]
 
    .. attribute:: mix_factor
@@ -137,7 +151,7 @@ base class --- :class:`bpy_struct`
 
    .. attribute:: pass_index
 
-      Index number for the "Color Index" pass (in [0, 32767], default 0)
+      Identifier that can be used with some modifiers to restrict their influence to only certain materials (in [0, 32767], default 0)
 
       :type: int
 
@@ -224,7 +238,7 @@ base class --- :class:`bpy_struct`
 
       Show stroke fills of this material (default False)
 
-      .. deprecated:: 5.10 removal planned in version 6.0
+      .. deprecated:: 5.1 removal planned in version 6.0
 
          Unused but kept for compatibility with older versions of Blender.
 
@@ -234,7 +248,7 @@ base class --- :class:`bpy_struct`
 
       Show stroke lines of this material (default False)
 
-      .. deprecated:: 5.10 removal planned in version 6.0
+      .. deprecated:: 5.1 removal planned in version 6.0
 
          Unused but kept for compatibility with older versions of Blender.
 

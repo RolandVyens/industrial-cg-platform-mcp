@@ -22,7 +22,7 @@ base class --- :class:`bpy_prop_collection`
 
       :param name: Name, Name of new layer (optional, never None)
       :type name: str
-      :return: New mask layer
+      :return: New mask layer (never None)
       :rtype: :class:`MaskLayer`
 
    .. method:: remove(layer)
@@ -30,7 +30,7 @@ base class --- :class:`bpy_prop_collection`
       Remove layer from this mask
 
       :param layer: Shape to be removed (never None)
-      :type layer: :class:`MaskLayer` | None
+      :type layer: :class:`MaskLayer`
 
    .. method:: clear()
 

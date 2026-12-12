@@ -28,6 +28,12 @@ base class --- :class:`bpy_struct`
 
       :type: bool
 
+   .. attribute:: use_3d_texture_paint
+
+      Use experimental 3D texture painting (default False)
+
+      :type: bool
+
    .. attribute:: use_all_linked_data_direct
 
       Forces all linked data to be considered as directly linked. Workaround for current issues/limitations in BAT (Blender studio pipeline tool) (default False)
@@ -37,12 +43,6 @@ base class --- :class:`bpy_struct`
    .. attribute:: use_asset_indexing
 
       Disable the asset indexer, to force every asset library refresh to completely reread assets from disk (default False)
-
-      :type: bool
-
-   .. attribute:: use_collection_importer
-
-      Enables a file importer to be configured on a Collection (default False)
 
       :type: bool
 
@@ -94,12 +94,6 @@ base class --- :class:`bpy_struct`
 
       :type: bool
 
-   .. attribute:: use_sculpt_texture_paint
-
-      Use texture painting in Sculpt Mode (default False)
-
-      :type: bool
-
    .. attribute:: use_shader_node_previews
 
       Enables previews in the shader node editor (default False)
@@ -109,6 +103,12 @@ base class --- :class:`bpy_struct`
    .. attribute:: use_undo_legacy
 
       Use legacy undo (slower than the new default one, but may be more stable in some cases) (default False)
+
+      :type: bool
+
+   .. attribute:: use_video_decoding_debug
+
+      Enable video decoding debugging options for developers (default False)
 
       :type: bool
 

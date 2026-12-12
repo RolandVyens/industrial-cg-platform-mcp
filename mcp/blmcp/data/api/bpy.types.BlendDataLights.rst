@@ -18,7 +18,7 @@ base class --- :class:`bpy_prop_collection`
       :type name: str
       :param type: Type, The type of light to add
       :type type: Literal[:ref:`rna_enum_light_type_items`]
-      :return: New light data-block
+      :return: New light data-block (never None)
       :rtype: :class:`Light`
 
    .. method:: remove(light, *, do_unlink=True, do_id_user=True, do_ui_user=True)
@@ -26,7 +26,7 @@ base class --- :class:`bpy_prop_collection`
       Remove a light from the current blendfile
 
       :param light: Light to remove (never None)
-      :type light: :class:`Light` | None
+      :type light: :class:`Light`
       :param do_unlink: Unlink all usages of this light before deleting it (WARNING: will also delete objects instancing that light data) (optional)
       :type do_unlink: bool
       :param do_id_user: Decrement user counter of all data-blocks used by this light data (optional)

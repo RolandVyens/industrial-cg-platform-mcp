@@ -35,7 +35,7 @@ base classes --- :class:`bpy_struct`, :class:`Modifier`
 
    .. attribute:: edge_weight
 
-      Attribute name for edge weight (default "bevel_weight_edge", never None)
+      Attribute name for edge weight (default "", never None)
 
       :type: str
 
@@ -189,7 +189,7 @@ base classes --- :class:`bpy_struct`, :class:`Modifier`
 
    .. attribute:: vertex_weight
 
-      Attribute name for vertex weight (default "bevel_weight_vert", never None)
+      Attribute name for vertex weight (default "", never None)
 
       :type: str
 

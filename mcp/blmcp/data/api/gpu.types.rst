@@ -84,8 +84,8 @@ GPU Types (gpu.types)
    .. method:: draw_instanced(program, *, instance_start=0, instance_count=0)
    
       Draw multiple instances of the drawing program with the parameters assigned
-      to the batch. In the vertex shader, ``gl_InstanceID`` will contain the instance
-      number being drawn.
+      to the batch. In the vertex shader, ``gpu_InstanceIndex`` will contain the instance
+      number being drawn including the ``instance_start``.
    
       :param program: Program that performs the drawing operations.
       :type program: :class:`gpu.types.GPUShader`
@@ -459,6 +459,16 @@ GPU Types (gpu.types)
       :type texture: :class:`gpu.types.GPUTexture`
 
 
+   .. method:: storage_block(name, ssbo)
+   
+      Specify the value of a storage buffer object variable for the current GPUShader.
+   
+      :param name: Name of the storage block variable whose SSBO is to be specified.
+      :type name: str
+      :param ssbo: Storage Buffer to attach.
+      :type ssbo: :class:`gpu.types.GPUStorageBuf`
+
+
    .. method:: uniform_block(name, ubo)
    
       Specify the value of a uniform buffer object variable for the current GPUShader.
@@ -725,6 +735,20 @@ GPU Types (gpu.types)
       :type name: str
 
 
+   .. method:: storage_buf(slot, type_name, name, *, qualifiers={'READ', 'WRITE'})
+   
+      Specify a storage buffer variable whose type can be one of those declared in :meth:`gpu.types.GPUShaderCreateInfo.typedef_source`.
+   
+      :param slot: The storage buffer variable index.
+      :type slot: int
+      :param type_name: Name of the data type. It can be a struct type defined in the source passed through the :meth:`gpu.types.GPUShaderCreateInfo.typedef_source`.
+      :type type_name: str
+      :param name: The storage buffer variable name.
+      :type name: str
+      :param qualifiers: Set containing values that describe how the storage buffer is to be read or written.
+      :type qualifiers: set[Literal['NO_RESTRICT', 'READ', 'WRITE']]
+
+
    .. method:: typedef_source(source)
    
       Source code included before resource declaration. Useful for defining structs used by Uniform Buffers.
@@ -833,6 +857,39 @@ GPU Types (gpu.types)
       Name of the interface block.
       
       :type: str
+
+
+
+
+.. class:: GPUStorageBuf
+
+   This object gives access to storage buffers.
+
+   .. method:: __init__(data)
+
+      :param data: Data to fill the buffer.
+      :type data: Buffer
+
+   .. method:: clear_to_zero()
+   
+      Clear the storage buffer data to zero.
+
+
+   .. method:: read()
+   
+      Read back the contents of the storage buffer.
+      This waits until all GPU operations are finished, performing the necessary synchronization.
+   
+      :return: The Buffer with the read data.
+      :rtype: :class:`gpu.types.Buffer`
+
+
+   .. method:: update(data)
+   
+      Update the data of the storage buffer object.
+   
+      :param data: Data to fill the buffer.
+      :type data: Buffer
 
 
 
@@ -986,7 +1043,7 @@ GPU Types (gpu.types)
       :param id: Either the name or the id of the attribute.
       :type id: int | str
       :param data: Buffer or sequence of data that should be stored in the buffer
-      :type data: Buffer | Sequence[float] | Sequence[int] | Sequence[Sequence[float]] | Sequence[Sequence[int]]
+      :type data: collections.abc.Buffer | Sequence[float] | Sequence[int] | Sequence[Sequence[float]] | Sequence[Sequence[int]]
 
 
 

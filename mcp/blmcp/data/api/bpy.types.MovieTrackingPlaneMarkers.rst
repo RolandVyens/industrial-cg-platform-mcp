@@ -19,7 +19,7 @@ base class --- :class:`bpy_prop_collection`
       :param exact: Exact, Get plane marker at exact frame number rather than get estimated marker (optional)
       :type exact: bool
       :return: Plane marker for specified frame
-      :rtype: :class:`MovieTrackingPlaneMarker`
+      :rtype: :class:`MovieTrackingPlaneMarker` | None
 
    .. method:: insert_frame(frame)
 
@@ -27,7 +27,7 @@ base class --- :class:`bpy_prop_collection`
 
       :param frame: Frame, Frame number to insert marker to (in [0, 1048574])
       :type frame: int
-      :return: Newly created plane marker
+      :return: Newly created plane marker (never None)
       :rtype: :class:`MovieTrackingPlaneMarker`
 
    .. method:: delete_frame(frame)

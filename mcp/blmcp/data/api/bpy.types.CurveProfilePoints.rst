@@ -19,14 +19,14 @@ base class --- :class:`bpy_prop_collection`
       :param y: Y Position, Y Position for new point (in [-inf, inf])
       :type y: float
       :return: New point
-      :rtype: :class:`CurveProfilePoint`
+      :rtype: :class:`CurveProfilePoint` | None
 
    .. method:: remove(point)
 
       Delete point from the profile
 
       :param point: Point to remove (never None)
-      :type point: :class:`CurveProfilePoint` | None
+      :type point: :class:`CurveProfilePoint`
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

@@ -176,14 +176,14 @@ base classes --- :class:`bpy_struct`, :class:`ID`
       Updated node group interface
 
       :param context: (never None)
-      :type context: :class:`Context` | None
+      :type context: :class:`Context`
 
    .. method:: contains_tree(sub_tree)
 
       Check if the node tree contains another. Used to avoid creating recursive node groups.
 
       :param sub_tree: Node Tree, Node tree for recursive check (never None)
-      :type sub_tree: :class:`NodeTree` | None
+      :type sub_tree: :class:`NodeTree`
       :return: contained
       :rtype: bool
 
@@ -192,7 +192,7 @@ base classes --- :class:`bpy_struct`, :class:`ID`
       Check visibility in the editor
 
       :param context: (never None)
-      :type context: :class:`Context` | None
+      :type context: :class:`Context`
       :rtype: bool
 
    .. method:: update()
@@ -205,15 +205,15 @@ base classes --- :class:`bpy_struct`, :class:`ID`
       Get a node tree from the context
 
       :param context: (never None)
-      :type context: :class:`Context` | None
+      :type context: :class:`Context`
       :return:
-         ``result_1``, Active node tree from context, :class:`NodeTree`
+         ``result_1``, Active node tree from context, :class:`NodeTree` | None
 
-         ``result_2``, ID data-block that owns the node tree, :class:`ID`
+         ``result_2``, ID data-block that owns the node tree, :class:`ID` | None
 
-         ``result_3``, Original ID data-block selected from the context, :class:`ID`
+         ``result_3``, Original ID data-block selected from the context, :class:`ID` | None
 
-      :rtype: tuple[:class:`NodeTree`, :class:`ID`, :class:`ID`]
+      :rtype: tuple[:class:`NodeTree` | None, :class:`ID` | None, :class:`ID` | None]
 
    .. classmethod:: valid_socket_type(idname)
 
@@ -261,6 +261,7 @@ Inherited Properties
    - :class:`ID.name_full`
    - :class:`ID.id_type`
    - :class:`ID.session_uid`
+   - :class:`ID.deep_hash`
    - :class:`ID.is_evaluated`
    - :class:`ID.original`
    - :class:`ID.users`
@@ -358,6 +359,7 @@ References
    - :class:`NodeTreePath.node_tree`
    - :class:`NodesModifier.node_group`
    - :class:`Scene.compositing_node_group`
+   - :class:`SceneCompositorEffect.node_group`
    - :class:`SequencerCompositorModifierData.node_group`
    - :class:`ShaderNodeCustomGroup.node_tree`
    - :class:`ShaderNodeGroup.node_tree`

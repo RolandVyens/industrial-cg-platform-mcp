@@ -24,7 +24,7 @@ base classes --- :class:`bpy_struct`, :class:`Constraint`
 
    .. attribute:: from_max_x_scale
 
-      Top range of X axis source motion (in [-inf, inf], default 0.0)
+      Top range of X axis source motion (in [-inf, inf], default 1.0)
 
       :type: float
 
@@ -42,7 +42,7 @@ base classes --- :class:`bpy_struct`, :class:`Constraint`
 
    .. attribute:: from_max_y_scale
 
-      Top range of Y axis source motion (in [-inf, inf], default 0.0)
+      Top range of Y axis source motion (in [-inf, inf], default 1.0)
 
       :type: float
 
@@ -60,7 +60,7 @@ base classes --- :class:`bpy_struct`, :class:`Constraint`
 
    .. attribute:: from_max_z_scale
 
-      Top range of Z axis source motion (in [-inf, inf], default 0.0)
+      Top range of Z axis source motion (in [-inf, inf], default 1.0)
 
       :type: float
 
@@ -78,7 +78,7 @@ base classes --- :class:`bpy_struct`, :class:`Constraint`
 
    .. attribute:: from_min_x_scale
 
-      Bottom range of X axis source motion (in [-inf, inf], default 0.0)
+      Bottom range of X axis source motion (in [-inf, inf], default 1.0)
 
       :type: float
 
@@ -96,7 +96,7 @@ base classes --- :class:`bpy_struct`, :class:`Constraint`
 
    .. attribute:: from_min_y_scale
 
-      Bottom range of Y axis source motion (in [-inf, inf], default 0.0)
+      Bottom range of Y axis source motion (in [-inf, inf], default 1.0)
 
       :type: float
 
@@ -114,7 +114,7 @@ base classes --- :class:`bpy_struct`, :class:`Constraint`
 
    .. attribute:: from_min_z_scale
 
-      Bottom range of Z axis source motion (in [-inf, inf], default 0.0)
+      Bottom range of Z axis source motion (in [-inf, inf], default 1.0)
 
       :type: float
 
@@ -144,13 +144,13 @@ base classes --- :class:`bpy_struct`, :class:`Constraint`
 
    .. attribute:: map_to_y_from
 
-      The source axis constrained object's Y axis uses (default ``'X'``)
+      The source axis constrained object's Y axis uses (default ``'Y'``)
 
       :type: Literal[:ref:`rna_enum_axis_xyz_items`]
 
    .. attribute:: map_to_z_from
 
-      The source axis constrained object's Z axis uses (default ``'X'``)
+      The source axis constrained object's Z axis uses (default ``'Z'``)
 
       :type: Literal[:ref:`rna_enum_axis_xyz_items`]
 
@@ -238,7 +238,7 @@ base classes --- :class:`bpy_struct`, :class:`Constraint`
 
    .. attribute:: to_max_x_scale
 
-      Top range of X axis destination motion (in [-inf, inf], default 0.0)
+      Top range of X axis destination motion (in [-inf, inf], default 1.0)
 
       :type: float
 
@@ -256,7 +256,7 @@ base classes --- :class:`bpy_struct`, :class:`Constraint`
 
    .. attribute:: to_max_y_scale
 
-      Top range of Y axis destination motion (in [-inf, inf], default 0.0)
+      Top range of Y axis destination motion (in [-inf, inf], default 1.0)
 
       :type: float
 
@@ -274,7 +274,7 @@ base classes --- :class:`bpy_struct`, :class:`Constraint`
 
    .. attribute:: to_max_z_scale
 
-      Top range of Z axis destination motion (in [-inf, inf], default 0.0)
+      Top range of Z axis destination motion (in [-inf, inf], default 1.0)
 
       :type: float
 
@@ -292,7 +292,7 @@ base classes --- :class:`bpy_struct`, :class:`Constraint`
 
    .. attribute:: to_min_x_scale
 
-      Bottom range of X axis destination motion (in [-inf, inf], default 0.0)
+      Bottom range of X axis destination motion (in [-inf, inf], default 1.0)
 
       :type: float
 
@@ -310,7 +310,7 @@ base classes --- :class:`bpy_struct`, :class:`Constraint`
 
    .. attribute:: to_min_y_scale
 
-      Bottom range of Y axis destination motion (in [-inf, inf], default 0.0)
+      Bottom range of Y axis destination motion (in [-inf, inf], default 1.0)
 
       :type: float
 
@@ -328,7 +328,7 @@ base classes --- :class:`bpy_struct`, :class:`Constraint`
 
    .. attribute:: to_min_z_scale
 
-      Bottom range of Z axis destination motion (in [-inf, inf], default 0.0)
+      Bottom range of Z axis destination motion (in [-inf, inf], default 1.0)
 
       :type: float
 

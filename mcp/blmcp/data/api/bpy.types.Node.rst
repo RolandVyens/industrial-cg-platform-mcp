@@ -157,7 +157,7 @@ base class --- :class:`bpy_struct`
 
       Internal input-to-output connections for muting (default None, readonly)
 
-      :type: :class:`bpy_prop_collection`\ [:class:`NodeLink`]
+      :type: :class:`bpy_prop_collection`\ [:class:`NodeInternalLink`]
 
    .. attribute:: label
 
@@ -271,14 +271,14 @@ base class --- :class:`bpy_struct`
       :param do_create: Ensure that system properties are created if they do not exist yet (optional)
       :type do_create: bool
       :return: The system properties root container, or None if there are no system properties stored in this data yet, and its creation was not requested
-      :rtype: :class:`PropertyGroup`
+      :rtype: :class:`PropertyGroup` | None
 
    .. method:: socket_value_update(context)
 
       Update after property changes
 
       :param context: (never None)
-      :type context: :class:`Context` | None
+      :type context: :class:`Context`
 
    .. classmethod:: is_registered_node_type()
 
@@ -313,21 +313,21 @@ base class --- :class:`bpy_struct`
       Handle creation of a link to or from the node
 
       :param link: Link, Node link that will be inserted (never None)
-      :type link: :class:`NodeLink` | None
+      :type link: :class:`NodeLink`
 
    .. method:: init(context)
 
       Initialize a new instance of this node
 
       :param context: (never None)
-      :type context: :class:`Context` | None
+      :type context: :class:`Context`
 
    .. method:: copy(node)
 
       Initialize a new instance of this node from an existing node
 
       :param node: Node, Existing node to copy (never None)
-      :type node: :class:`Node` | None
+      :type node: :class:`Node`
 
    .. method:: free()
 
@@ -339,18 +339,18 @@ base class --- :class:`bpy_struct`
       Draw node buttons
 
       :param context: (never None)
-      :type context: :class:`Context` | None
+      :type context: :class:`Context`
       :param layout: Layout, Layout in the UI (never None)
-      :type layout: :class:`UILayout` | None
+      :type layout: :class:`UILayout`
 
    .. method:: draw_buttons_ext(context, layout)
 
       Draw node buttons in the sidebar
 
       :param context: (never None)
-      :type context: :class:`Context` | None
+      :type context: :class:`Context`
       :param layout: Layout, Layout in the UI (never None)
-      :type layout: :class:`UILayout` | None
+      :type layout: :class:`UILayout`
 
    .. method:: draw_label()
 

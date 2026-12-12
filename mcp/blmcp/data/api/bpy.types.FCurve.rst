@@ -152,7 +152,7 @@ base class --- :class:`bpy_struct`
       Update FCurve flags set automatically from affected property (currently, integer/discrete flags set when the property is not a float)
 
       :param data: Data, Data containing the property controlled by given FCurve (never None)
-      :type data: :class:`AnyType` | None
+      :type data: :class:`AnyType`
 
    .. method:: convert_to_samples(start, end)
 

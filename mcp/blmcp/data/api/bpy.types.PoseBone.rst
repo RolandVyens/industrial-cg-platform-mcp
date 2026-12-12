@@ -162,37 +162,37 @@ base class --- :class:`bpy_struct`
 
    .. attribute:: ik_max_x
 
-      Maximum angles for IK Limit (in [0, 3.14159], default 0.0)
+      Maximum angles for IK Limit (in [0, 3.14159], default 3.14159)
 
       :type: float
 
    .. attribute:: ik_max_y
 
-      Maximum angles for IK Limit (in [0, 3.14159], default 0.0)
+      Maximum angles for IK Limit (in [0, 3.14159], default 3.14159)
 
       :type: float
 
    .. attribute:: ik_max_z
 
-      Maximum angles for IK Limit (in [0, 3.14159], default 0.0)
+      Maximum angles for IK Limit (in [0, 3.14159], default 3.14159)
 
       :type: float
 
    .. attribute:: ik_min_x
 
-      Minimum angles for IK Limit (in [-3.14159, 0], default 0.0)
+      Minimum angles for IK Limit (in [-3.14159, 0], default -3.14159)
 
       :type: float
 
    .. attribute:: ik_min_y
 
-      Minimum angles for IK Limit (in [-3.14159, 0], default 0.0)
+      Minimum angles for IK Limit (in [-3.14159, 0], default -3.14159)
 
       :type: float
 
    .. attribute:: ik_min_z
 
-      Minimum angles for IK Limit (in [-3.14159, 0], default 0.0)
+      Minimum angles for IK Limit (in [-3.14159, 0], default -3.14159)
 
       :type: float
 
@@ -492,7 +492,16 @@ base class --- :class:`bpy_struct`
       :param do_create: Ensure that system properties are created if they do not exist yet (optional)
       :type do_create: bool
       :return: The system properties root container, or None if there are no system properties stored in this data yet, and its creation was not requested
-      :rtype: :class:`PropertyGroup`
+      :rtype: :class:`PropertyGroup` | None
+
+   .. method:: convert_rotation_mode(rotation_mode, *, bake=False)
+
+      Changes the rotation mode and converts all actions used by that bone to match that new mode
+
+      :param rotation_mode: Rotation Mode, The rotation mode to change to
+      :type rotation_mode: Literal[:ref:`rna_enum_object_rotation_mode_items`]
+      :param bake: Bake, Insert a key on every frame to ensure interpolation is preserved (optional)
+      :type bake: bool
 
    .. method:: evaluate_envelope(point)
 

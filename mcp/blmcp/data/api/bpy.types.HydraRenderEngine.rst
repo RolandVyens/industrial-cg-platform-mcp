@@ -75,6 +75,7 @@ Inherited Properties
    - :class:`RenderEngine.bl_use_shading_nodes_custom`
    - :class:`RenderEngine.bl_use_spherical_stereo`
    - :class:`RenderEngine.bl_use_stereo_viewport`
+   - :class:`RenderEngine.bl_write_viewport_depth`
    - :class:`RenderEngine.bl_use_materialx`
 
 Inherited Functions
@@ -114,6 +115,8 @@ Inherited Functions
    - :class:`RenderEngine.bake`
    - :class:`RenderEngine.view_update`
    - :class:`RenderEngine.view_draw`
+   - :class:`RenderEngine.view_pause`
+   - :class:`RenderEngine.view_resume`
    - :class:`RenderEngine.update_script_node`
    - :class:`RenderEngine.update_render_passes`
    - :class:`RenderEngine.update_custom_camera`

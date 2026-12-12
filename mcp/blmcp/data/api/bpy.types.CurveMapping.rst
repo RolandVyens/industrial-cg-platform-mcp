@@ -95,7 +95,7 @@ base class --- :class:`bpy_struct`
       Evaluate curve at given location
 
       :param curve: curve, Curve to evaluate (never None)
-      :type curve: :class:`CurveMap` | None
+      :type curve: :class:`CurveMap`
       :param position: Position, Position to evaluate curve at (in [-inf, inf])
       :type position: float
       :return: Value, Value of curve at given location (in [-inf, inf])
@@ -166,12 +166,15 @@ References
 .. hlist::
    :columns: 2
 
+   - :class:`Brush.curve_auto_smooth`
    - :class:`Brush.curve_distance_falloff`
+   - :class:`Brush.curve_hardness`
    - :class:`Brush.curve_jitter`
    - :class:`Brush.curve_random_hue`
    - :class:`Brush.curve_random_saturation`
    - :class:`Brush.curve_random_value`
    - :class:`Brush.curve_size`
+   - :class:`Brush.curve_spacing`
    - :class:`Brush.curve_strength`
    - :class:`BrushCurvesSculptSettings.curve_parameter_falloff`
    - :class:`BrushGpencilSettings.curve_jitter`

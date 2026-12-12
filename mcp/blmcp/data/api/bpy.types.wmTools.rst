@@ -17,7 +17,7 @@ base class --- :class:`bpy_prop_collection`
       :type mode: Literal[:ref:`rna_enum_context_mode_items`]
       :param create: Create, (optional)
       :type create: bool
-      :rtype: :class:`WorkSpaceTool`
+      :rtype: :class:`WorkSpaceTool` | None
 
    .. method:: from_space_image_mode(mode, *, create=False)
 
@@ -27,7 +27,7 @@ base class --- :class:`bpy_prop_collection`
       :type mode: Literal[:ref:`rna_enum_space_image_mode_all_items`]
       :param create: Create, (optional)
       :type create: bool
-      :rtype: :class:`WorkSpaceTool`
+      :rtype: :class:`WorkSpaceTool` | None
 
    .. method:: from_space_node(*, create=False)
 
@@ -35,7 +35,7 @@ base class --- :class:`bpy_prop_collection`
 
       :param create: Create, (optional)
       :type create: bool
-      :rtype: :class:`WorkSpaceTool`
+      :rtype: :class:`WorkSpaceTool` | None
 
    .. method:: from_space_sequencer(mode, *, create=False)
 
@@ -45,7 +45,7 @@ base class --- :class:`bpy_prop_collection`
       :type mode: Literal[:ref:`rna_enum_space_sequencer_view_type_items`]
       :param create: Create, (optional)
       :type create: bool
-      :rtype: :class:`WorkSpaceTool`
+      :rtype: :class:`WorkSpaceTool` | None
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

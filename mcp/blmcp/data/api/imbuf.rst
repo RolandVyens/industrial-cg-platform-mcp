@@ -21,7 +21,7 @@ It provides access to image buffers outside of Blender's
    :param buffer: A buffer containing image data.
    :type buffer: collections.abc.Buffer
    :return: The detected file type, or None if unrecognized.
-   :rtype: :class:`ImBufFileType` or None
+   :rtype: :class:`ImBufFileType` | None
 
 
 .. function:: load(filepath)

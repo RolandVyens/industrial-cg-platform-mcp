@@ -44,12 +44,12 @@ Grease Pencil Operators
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
-.. function:: brush_stroke(*, stroke=None, mode='NORMAL', brush_toggle='None', pen_flip=False)
+.. function:: brush_stroke(*, stroke=(), mode='NORMAL', brush_toggle='None', pen_flip=False)
 
    Draw a new stroke in the active Grease Pencil object
 
-   :param stroke: Stroke, (optional)
-   :type stroke: :class:`bpy_prop_collection`\ [:class:`OperatorStrokeElement`] | None
+   :param stroke: Stroke, (optional, :class:`bpy.types.OperatorStrokeElement` properties)
+   :type stroke: Sequence[dict[str, Any]]
    :param mode: Stroke Mode, Action taken when a paint stroke is made (optional)
 
       - ``NORMAL``
@@ -214,12 +214,12 @@ Grease Pencil Operators
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
-.. function:: erase_lasso(*, path=None, use_smooth_stroke=False, smooth_stroke_factor=0.75, smooth_stroke_radius=35)
+.. function:: erase_lasso(*, path=(), use_smooth_stroke=False, smooth_stroke_factor=0.75, smooth_stroke_radius=35)
 
    Erase points in the lasso region
 
-   :param path: Path, (optional)
-   :type path: :class:`bpy_prop_collection`\ [:class:`OperatorMousePath`] | None
+   :param path: Path, (optional, :class:`bpy.types.OperatorMousePath` properties)
+   :type path: Sequence[dict[str, Any]]
    :param use_smooth_stroke: Stabilize Stroke, Selection lags behind mouse and follows a smoother path (optional)
    :type use_smooth_stroke: bool
    :param smooth_stroke_factor: Smooth Stroke Factor, Higher values give a smoother stroke (in [0.5, 0.99], optional)
@@ -281,7 +281,7 @@ Grease Pencil Operators
 
    :param all_layers: All Layers, Insert a blank frame in all editable layers (optional)
    :type all_layers: bool
-   :param duration: Duration, (in [0, 1048574], optional)
+   :param duration: Duration, WARNING: Has no effect currently, always behaves as if its value was `0` (in [0, 1048574], optional)
    :type duration: int
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
@@ -763,7 +763,7 @@ Grease Pencil Operators
    :type mode: Literal['ABOVE', 'BELOW']
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/grease_pencil.py\:39 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/grease_pencil.py#L39>`__
+   :File: `startup\bl_operators\grease_pencil.py\:39 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\grease_pencil.py#L39>`__
 
 
 .. function:: remove_fill_guides(*, mode='ALL_FRAMES')
@@ -816,12 +816,12 @@ Grease Pencil Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-.. function:: sculpt_paint(*, stroke=None, mode='NORMAL', brush_toggle='None', pen_flip=False)
+.. function:: sculpt_paint(*, stroke=(), mode='NORMAL', brush_toggle='None', pen_flip=False)
 
    Sculpt strokes in the active Grease Pencil object
 
-   :param stroke: Stroke, (optional)
-   :type stroke: :class:`bpy_prop_collection`\ [:class:`OperatorStrokeElement`] | None
+   :param stroke: Stroke, (optional, :class:`bpy.types.OperatorStrokeElement` properties)
+   :type stroke: Sequence[dict[str, Any]]
    :param mode: Stroke Mode, Action taken when a paint stroke is made (optional)
 
       - ``NORMAL``
@@ -1115,6 +1115,21 @@ Grease Pencil Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+.. function:: stroke_carver(*, path=(), use_smooth_stroke=False, smooth_stroke_factor=0.75, smooth_stroke_radius=35)
+
+   Cuts stroke point in the intersect lasso
+
+   :param path: Path, (optional, :class:`bpy.types.OperatorMousePath` properties)
+   :type path: Sequence[dict[str, Any]]
+   :param use_smooth_stroke: Stabilize Stroke, Selection lags behind mouse and follows a smoother path (optional)
+   :type use_smooth_stroke: bool
+   :param smooth_stroke_factor: Smooth Stroke Factor, Higher values give a smoother stroke (in [0.5, 0.99], optional)
+   :type smooth_stroke_factor: float
+   :param smooth_stroke_radius: Smooth Stroke Radius, Minimum distance from last point before selection continues (in [10, 200], optional)
+   :type smooth_stroke_radius: int
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+
 .. function:: stroke_material_set(*, material="")
 
    Assign the active material slot to the selected strokes
@@ -1225,12 +1240,12 @@ Grease Pencil Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-.. function:: stroke_trim(*, path=None, use_smooth_stroke=False, smooth_stroke_factor=0.75, smooth_stroke_radius=35)
+.. function:: stroke_trim(*, path=(), use_smooth_stroke=False, smooth_stroke_factor=0.75, smooth_stroke_radius=35)
 
    Delete stroke points in between intersecting strokes
 
-   :param path: Path, (optional)
-   :type path: :class:`bpy_prop_collection`\ [:class:`OperatorMousePath`] | None
+   :param path: Path, (optional, :class:`bpy.types.OperatorMousePath` properties)
+   :type path: Sequence[dict[str, Any]]
    :param use_smooth_stroke: Stabilize Stroke, Selection lags behind mouse and follows a smoother path (optional)
    :type use_smooth_stroke: bool
    :param smooth_stroke_factor: Smooth Stroke Factor, Higher values give a smoother stroke (in [0.5, 0.99], optional)
@@ -1259,12 +1274,51 @@ Grease Pencil Operators
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
-.. function:: vertex_brush_stroke(*, stroke=None, mode='NORMAL', brush_toggle='None', pen_flip=False)
+.. function:: trace_image(*, target='NEW', threshold=0.5, turnpolicy='MINORITY', mode='SINGLE', use_current_frame=True, frame_number=0)
+
+   Extract Grease Pencil strokes from image
+
+   :param target: Target Object, Target Grease Pencil (optional)
+   :type target: Literal['NEW', 'SELECTED']
+   :param threshold: Color Threshold, Determine the lightness threshold above which strokes are generated (in [0, 1], optional)
+   :type threshold: float
+   :param turnpolicy: Turn Policy, Determines how to resolve ambiguities during decomposition of bitmaps into paths (optional)
+
+      - ``FOREGROUND``
+        Foreground -- Prefers to connect foreground components.
+      - ``BACKGROUND``
+        Background -- Prefers to connect background components.
+      - ``LEFT``
+        Left -- Always take a left turn.
+      - ``RIGHT``
+        Right -- Always take a right turn.
+      - ``MINORITY``
+        Minority -- Prefers to connect the color that occurs least frequently in the local neighborhood of the current position.
+      - ``MAJORITY``
+        Majority -- Prefers to connect the color that occurs most frequently in the local neighborhood of the current position.
+      - ``RANDOM``
+        Random -- Choose pseudo-randomly.
+   :type turnpolicy: Literal['FOREGROUND', 'BACKGROUND', 'LEFT', 'RIGHT', 'MINORITY', 'MAJORITY', 'RANDOM']
+   :param mode: Mode, Determines if trace simple image or full sequence (optional)
+
+      - ``SINGLE``
+        Single -- Trace the current frame of the image.
+      - ``SEQUENCE``
+        Sequence -- Trace full sequence.
+   :type mode: Literal['SINGLE', 'SEQUENCE']
+   :param use_current_frame: Start At Current Frame, Trace Image starting in current image frame (optional)
+   :type use_current_frame: bool
+   :param frame_number: Trace Frame, Used to trace only one frame of the image sequence, set to zero to trace all (in [0, 9999], optional)
+   :type frame_number: int
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+
+.. function:: vertex_brush_stroke(*, stroke=(), mode='NORMAL', brush_toggle='None', pen_flip=False)
 
    Draw on vertex colors in the active Grease Pencil object
 
-   :param stroke: Stroke, (optional)
-   :type stroke: :class:`bpy_prop_collection`\ [:class:`OperatorStrokeElement`] | None
+   :param stroke: Stroke, (optional, :class:`bpy.types.OperatorStrokeElement` properties)
+   :type stroke: Sequence[dict[str, Any]]
    :param mode: Stroke Mode, Action taken when a paint stroke is made (optional)
 
       - ``NORMAL``
@@ -1384,12 +1438,12 @@ Grease Pencil Operators
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
-.. function:: weight_brush_stroke(*, stroke=None, mode='NORMAL', brush_toggle='None', pen_flip=False)
+.. function:: weight_brush_stroke(*, stroke=(), mode='NORMAL', brush_toggle='None', pen_flip=False)
 
    Draw weight on stroke points in the active Grease Pencil object
 
-   :param stroke: Stroke, (optional)
-   :type stroke: :class:`bpy_prop_collection`\ [:class:`OperatorStrokeElement`] | None
+   :param stroke: Stroke, (optional, :class:`bpy.types.OperatorStrokeElement` properties)
+   :type stroke: Sequence[dict[str, Any]]
    :param mode: Stroke Mode, Action taken when a paint stroke is made (optional)
 
       - ``NORMAL``

@@ -12,14 +12,13 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`, :cla
 
    .. attribute:: mode
 
-      (default ``'STROKE'``)
+      Set the color and opacity for strokes or fills (default ``'STROKE'``)
 
-      - ``STROKE``
-        Stroke -- Set the color and opacity for the points of the stroke.
-      - ``FILL``
-        Fill -- Set the color and opacity for the stroke fills.
+      .. deprecated:: 5.3 removal planned in version 6.0
 
-      :type: Literal['STROKE', 'FILL']
+         Replaced by '.inputs["Mode"]'.
+
+      :type: Literal[:ref:`rna_enum_node_grease_pencil_stroke_type_items`]
 
    .. classmethod:: is_registered_node_type()
 
@@ -35,7 +34,7 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`, :cla
       :param index: Index, (in [0, inf])
       :type index: int
       :return: result
-      :rtype: :class:`NodeInternalSocketTemplate`
+      :rtype: :class:`NodeInternalSocketTemplate` | None
 
    .. classmethod:: output_template(index)
 
@@ -44,7 +43,7 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`, :cla
       :param index: Index, (in [0, inf])
       :type index: int
       :return: result
-      :rtype: :class:`NodeInternalSocketTemplate`
+      :rtype: :class:`NodeInternalSocketTemplate` | None
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

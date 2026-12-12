@@ -30,7 +30,7 @@ base class --- :class:`bpy_prop_collection`
       :type name: str
       :param do_init: Whether new layer's data should be initialized by copying current active one (optional)
       :type do_init: bool
-      :return: The newly created layer
+      :return: The newly created layer (never None)
       :rtype: :class:`MeshLoopColorLayer`
 
    .. method:: remove(layer)
@@ -38,7 +38,7 @@ base class --- :class:`bpy_prop_collection`
       Remove a vertex color layer
 
       :param layer: The layer to remove (never None)
-      :type layer: :class:`MeshLoopColorLayer` | None
+      :type layer: :class:`MeshLoopColorLayer`
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

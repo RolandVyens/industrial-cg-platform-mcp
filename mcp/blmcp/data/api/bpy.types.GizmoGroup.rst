@@ -84,7 +84,7 @@ base class --- :class:`bpy_struct`
       Test if the gizmo group can be called or not
 
       :param context: (never None)
-      :type context: :class:`Context` | None
+      :type context: :class:`Context`
       :rtype: bool
 
    .. classmethod:: setup_keymap(keyconfig)
@@ -92,7 +92,7 @@ base class --- :class:`bpy_struct`
       Initialize keymaps for this gizmo group, use fallback keymap when not present
 
       :param keyconfig: (never None)
-      :type keyconfig: :class:`KeyConfig` | None
+      :type keyconfig: :class:`KeyConfig`
       :return: (never None)
       :rtype: :class:`KeyMap`
 
@@ -101,30 +101,30 @@ base class --- :class:`bpy_struct`
       Create gizmos function for the gizmo group
 
       :param context: (never None)
-      :type context: :class:`Context` | None
+      :type context: :class:`Context`
 
    .. method:: refresh(context)
 
       Refresh data (called on common state changes such as selection)
 
       :param context: (never None)
-      :type context: :class:`Context` | None
+      :type context: :class:`Context`
 
    .. method:: draw_prepare(context)
 
       Run before each redraw
 
       :param context: (never None)
-      :type context: :class:`Context` | None
+      :type context: :class:`Context`
 
    .. method:: invoke_prepare(context, gizmo)
 
       Run before invoke
 
       :param context: (never None)
-      :type context: :class:`Context` | None
+      :type context: :class:`Context`
       :param gizmo: (never None)
-      :type gizmo: :class:`Gizmo` | None
+      :type gizmo: :class:`Gizmo`
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

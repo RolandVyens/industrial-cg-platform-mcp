@@ -10,6 +10,7 @@ Shared Enum Items
    object_gpencil_type_items
    metaelem_type_items
    color_space_convert_default_items
+   color_space_interop_id_default_items
    proportional_falloff_items
    proportional_falloff_curve_only_items
    snap_source_items
@@ -40,6 +41,7 @@ Shared Enum Items
    strip_video_modifier_type_items
    strip_sound_modifier_type_items
    strip_scale_method_items
+   strip_overlap_mode_items
    object_shaderfx_type_items
    modifier_triangulate_quad_method_items
    modifier_triangulate_ngon_method_items
@@ -185,6 +187,8 @@ Shared Enum Items
    geometry_component_type_items
    node_combsep_color_items
    node_socket_data_type_items
+   node_grease_pencil_stroke_type_items
+   node_grease_pencil_merge_mode_items
    node_geometry_curve_handle_side_items
    node_geometry_mesh_circle_fill_type_items
    volume_grid_data_type_items
@@ -200,6 +204,9 @@ Shared Enum Items
    geometry_nodes_gizmo_color_items
    geometry_nodes_linear_gizmo_draw_style_items
    asset_import_method_items
+   pointcloud_type_items
+   project_variable_type_items
+   project_variable_string_subtype_items
    particle_edit_hair_brush_items
    particle_edit_disconnected_hair_brush_items
    keyframe_paste_offset_items

@@ -251,18 +251,12 @@ Anim Operators
    :type only_unused: bool
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/anim.py\:365 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/anim.py#L365>`__
+   :File: `startup\bl_operators\anim.py\:365 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\anim.py#L365>`__
 
 
 .. function:: copy_driver_button()
 
    Copy the driver for the highlighted button
-
-   :return: Result of the operator call.
-   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-.. function:: debug_channel_list()
-
-   Log the channel list info in the terminal. This operator is only available in debug builds of Blender
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
@@ -432,7 +426,7 @@ Anim Operators
    :type filter_python: bool
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/anim.py\:46 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/anim.py#L46>`__
+   :File: `startup\bl_operators\anim.py\:46 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\anim.py#L46>`__
 
 
 .. function:: keying_set_path_add()
@@ -514,12 +508,32 @@ Anim Operators
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
+.. function:: replace_action_duplicate(*, old_session_uid=0)
+
+   Duplicates the action of the active object and swaps all users of that action to that duplicate
+
+   :param old_session_uid: Old Action, Old Action's session uid to replace (in [-inf, inf], optional)
+   :type old_session_uid: int
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+
 .. function:: replace_action_new(*, old_session_uid=0)
 
    Swap all users of one action to a new action. This ignores the NLA and Action Constraints
 
    :param old_session_uid: Old Action, Old Action's session uid to replace (in [-inf, inf], optional)
    :type old_session_uid: int
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+
+.. function:: rotation_mode_convert(*, mode='QUATERNION', bake=False)
+
+   On all selected, change the rotation mode and convert any existing animation into that new mode
+
+   :param mode: Rotation Mode, The rotation mode to convert the selection to (optional)
+   :type mode: Literal[:ref:`rna_enum_object_rotation_mode_items`]
+   :param bake: Bake, Creates a key on every frame before conversion so interpolation is preserved in the new mode (optional)
+   :type bake: bool
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
@@ -547,7 +561,7 @@ Anim Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/anim.py\:721 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/anim.py#L721>`__
+   :File: `startup\bl_operators\anim.py\:635 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\anim.py#L635>`__
 
 .. function:: slot_unassign_from_constraint()
 
@@ -555,7 +569,7 @@ Anim Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/anim.py\:779 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/anim.py#L779>`__
+   :File: `startup\bl_operators\anim.py\:693 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\anim.py#L693>`__
 
 .. function:: slot_unassign_from_id()
 
@@ -563,7 +577,7 @@ Anim Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/anim.py\:758 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/anim.py#L758>`__
+   :File: `startup\bl_operators\anim.py\:672 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\anim.py#L672>`__
 
 .. function:: slot_unassign_from_nla_strip()
 
@@ -571,7 +585,7 @@ Anim Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/anim.py\:779 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/anim.py#L779>`__
+   :File: `startup\bl_operators\anim.py\:693 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\anim.py#L693>`__
 
 .. function:: start_frame_set()
 
@@ -579,24 +593,13 @@ Anim Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-.. function:: update_animated_transform_constraints(*, use_convert_to_radians=True)
-
-   Update f-curves/drivers affecting Transform constraints (use it with files from 2.70 and earlier)
-
-   :param use_convert_to_radians: Convert to Radians, Convert f-curves/drivers affecting rotations to radians.Warning: Use this only once(optional)
-   :type use_convert_to_radians: bool
-   :return: Result of the operator call.
-   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/anim.py\:402 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/anim.py#L402>`__
-
-
 .. function:: version_bone_hide_property()
 
    Moves any F-Curves for the `hide` property of selected armatures into the action of the object. This will only operate on the first layer and strip of the action
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/anim.py\:842 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/anim.py#L842>`__
+   :File: `startup\bl_operators\anim.py\:756 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\anim.py#L756>`__
 
 .. function:: view_curve_in_graph_editor(*, all=False, isolate=False)
 
@@ -606,6 +609,38 @@ Anim Operators
    :type all: bool
    :param isolate: Isolate, Hides all F-Curves other than the ones being framed (optional)
    :type isolate: bool
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+
+.. function:: world_space_copy(*, range_mode='PLAYBACK', start=0, end=250)
+
+   Copy animation from selected elements to the clipboard
+
+   :param range_mode: Range Mode, Determines which range should be copied (optional)
+
+      - ``CUSTOM``
+        Custom -- Use the range provided in the operator properties.
+      - ``PLAYBACK``
+        Playback Range -- Use the playback range of the scene.
+   :type range_mode: Literal['CUSTOM', 'PLAYBACK']
+   :param start: Start, Start frame to copy from (in [-inf, inf], optional)
+   :type start: int
+   :param end: End, End frame to copy from (in [-inf, inf], optional)
+   :type end: int
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+
+.. function:: world_space_paste(*, offset='NONE')
+
+   Paste the animation from the clipboard to selected elements
+
+   :param offset: Frame Offset, Paste time offset of keys (optional)
+
+      - ``NONE``
+        No Offset -- Paste data to the same frames they were copied from.
+      - ``START``
+        Start at Current Frame -- Paste data starting at current frame.
+   :type offset: Literal['NONE', 'START']
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 

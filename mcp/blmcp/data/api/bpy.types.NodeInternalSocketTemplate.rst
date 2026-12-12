@@ -299,6 +299,8 @@ References
    - :class:`FunctionNodeFloatToInt.output_template`
    - :class:`FunctionNodeFormatString.input_template`
    - :class:`FunctionNodeFormatString.output_template`
+   - :class:`FunctionNodeGetVectorComponent.input_template`
+   - :class:`FunctionNodeGetVectorComponent.output_template`
    - :class:`FunctionNodeHashValue.input_template`
    - :class:`FunctionNodeHashValue.output_template`
    - :class:`FunctionNodeInputBool.input_template`
@@ -411,6 +413,10 @@ References
    - :class:`GeometryNodeCollectionChildren.output_template`
    - :class:`GeometryNodeCollectionInfo.input_template`
    - :class:`GeometryNodeCollectionInfo.output_template`
+   - :class:`GeometryNodeCombineList.input_template`
+   - :class:`GeometryNodeCombineList.output_template`
+   - :class:`GeometryNodeConstructCurves.input_template`
+   - :class:`GeometryNodeConstructCurves.output_template`
    - :class:`GeometryNodeConvexHull.input_template`
    - :class:`GeometryNodeConvexHull.output_template`
    - :class:`GeometryNodeCornersOfEdge.input_template`
@@ -509,6 +515,8 @@ References
    - :class:`GeometryNodeForeachGeometryElementInput.output_template`
    - :class:`GeometryNodeForeachGeometryElementOutput.input_template`
    - :class:`GeometryNodeForeachGeometryElementOutput.output_template`
+   - :class:`GeometryNodeGeometryMaterials.input_template`
+   - :class:`GeometryNodeGeometryMaterials.output_template`
    - :class:`GeometryNodeGeometryToInstance.input_template`
    - :class:`GeometryNodeGeometryToInstance.output_template`
    - :class:`GeometryNodeGetAttributeNames.input_template`
@@ -517,6 +525,8 @@ References
    - :class:`GeometryNodeGetGeometryBundle.output_template`
    - :class:`GeometryNodeGetGeometryComponent.input_template`
    - :class:`GeometryNodeGetGeometryComponent.output_template`
+   - :class:`GeometryNodeGetGridNames.input_template`
+   - :class:`GeometryNodeGetGridNames.output_template`
    - :class:`GeometryNodeGetNamedGrid.input_template`
    - :class:`GeometryNodeGetNamedGrid.output_template`
    - :class:`GeometryNodeGizmoDial.input_template`
@@ -525,6 +535,18 @@ References
    - :class:`GeometryNodeGizmoLinear.output_template`
    - :class:`GeometryNodeGizmoTransform.input_template`
    - :class:`GeometryNodeGizmoTransform.output_template`
+   - :class:`GeometryNodeGreasePencilColor.input_template`
+   - :class:`GeometryNodeGreasePencilColor.output_template`
+   - :class:`GeometryNodeGreasePencilDrawTime.input_template`
+   - :class:`GeometryNodeGreasePencilDrawTime.output_template`
+   - :class:`GeometryNodeGreasePencilFillID.input_template`
+   - :class:`GeometryNodeGreasePencilFillID.output_template`
+   - :class:`GeometryNodeGreasePencilOpacity.input_template`
+   - :class:`GeometryNodeGreasePencilOpacity.output_template`
+   - :class:`GeometryNodeGreasePencilStrokeSoftness.input_template`
+   - :class:`GeometryNodeGreasePencilStrokeSoftness.output_template`
+   - :class:`GeometryNodeGreasePencilStrokeVisibility.input_template`
+   - :class:`GeometryNodeGreasePencilStrokeVisibility.output_template`
    - :class:`GeometryNodeGreasePencilToCurves.input_template`
    - :class:`GeometryNodeGreasePencilToCurves.output_template`
    - :class:`GeometryNodeGridAdvect.input_template`
@@ -533,6 +555,8 @@ References
    - :class:`GeometryNodeGridClip.output_template`
    - :class:`GeometryNodeGridCurl.input_template`
    - :class:`GeometryNodeGridCurl.output_template`
+   - :class:`GeometryNodeGridDeactivateVoxels.input_template`
+   - :class:`GeometryNodeGridDeactivateVoxels.output_template`
    - :class:`GeometryNodeGridDilateAndErode.input_template`
    - :class:`GeometryNodeGridDilateAndErode.output_template`
    - :class:`GeometryNodeGridDivergence.input_template`
@@ -549,10 +573,14 @@ References
    - :class:`GeometryNodeGridMedian.output_template`
    - :class:`GeometryNodeGridPrune.input_template`
    - :class:`GeometryNodeGridPrune.output_template`
+   - :class:`GeometryNodeGridSolvePoisson.input_template`
+   - :class:`GeometryNodeGridSolvePoisson.output_template`
    - :class:`GeometryNodeGridToMesh.input_template`
    - :class:`GeometryNodeGridToMesh.output_template`
    - :class:`GeometryNodeGridToPoints.input_template`
    - :class:`GeometryNodeGridToPoints.output_template`
+   - :class:`GeometryNodeGridTopologyBoolean.input_template`
+   - :class:`GeometryNodeGridTopologyBoolean.output_template`
    - :class:`GeometryNodeGridVoxelize.input_template`
    - :class:`GeometryNodeGridVoxelize.output_template`
    - :class:`GeometryNodeGroup.input_template`
@@ -567,6 +595,8 @@ References
    - :class:`GeometryNodeImportOBJ.output_template`
    - :class:`GeometryNodeImportPLY.input_template`
    - :class:`GeometryNodeImportPLY.output_template`
+   - :class:`GeometryNodeImportSPZ.input_template`
+   - :class:`GeometryNodeImportSPZ.output_template`
    - :class:`GeometryNodeImportSTL.input_template`
    - :class:`GeometryNodeImportSTL.output_template`
    - :class:`GeometryNodeImportText.input_template`
@@ -707,6 +737,10 @@ References
    - :class:`GeometryNodeMeshToVolume.output_template`
    - :class:`GeometryNodeMeshUVSphere.input_template`
    - :class:`GeometryNodeMeshUVSphere.output_template`
+   - :class:`GeometryNodeNURBSOrder.input_template`
+   - :class:`GeometryNodeNURBSOrder.output_template`
+   - :class:`GeometryNodeNURBSWeight.input_template`
+   - :class:`GeometryNodeNURBSWeight.output_template`
    - :class:`GeometryNodeObjectInfo.input_template`
    - :class:`GeometryNodeObjectInfo.output_template`
    - :class:`GeometryNodeOffsetCornerInFace.input_template`
@@ -717,6 +751,8 @@ References
    - :class:`GeometryNodePoints.output_template`
    - :class:`GeometryNodePointsOfCurve.input_template`
    - :class:`GeometryNodePointsOfCurve.output_template`
+   - :class:`GeometryNodePointsSetType.input_template`
+   - :class:`GeometryNodePointsSetType.output_template`
    - :class:`GeometryNodePointsToCurves.input_template`
    - :class:`GeometryNodePointsToCurves.output_template`
    - :class:`GeometryNodePointsToSDFGrid.input_template`
@@ -727,6 +763,8 @@ References
    - :class:`GeometryNodePointsToVolume.output_template`
    - :class:`GeometryNodeProximity.input_template`
    - :class:`GeometryNodeProximity.output_template`
+   - :class:`GeometryNodeRasterizePoints.input_template`
+   - :class:`GeometryNodeRasterizePoints.output_template`
    - :class:`GeometryNodeRaycast.input_template`
    - :class:`GeometryNodeRaycast.output_template`
    - :class:`GeometryNodeRealizeInstances.input_template`
@@ -917,6 +955,8 @@ References
    - :class:`NodeClosureOutput.output_template`
    - :class:`NodeCombineBundle.input_template`
    - :class:`NodeCombineBundle.output_template`
+   - :class:`NodeComment.input_template`
+   - :class:`NodeComment.output_template`
    - :class:`NodeEnableOutput.input_template`
    - :class:`NodeEnableOutput.output_template`
    - :class:`NodeEvaluateClosure.input_template`
@@ -947,6 +987,8 @@ References
    - :class:`ShaderNodeAddShader.output_template`
    - :class:`ShaderNodeAmbientOcclusion.input_template`
    - :class:`ShaderNodeAmbientOcclusion.output_template`
+   - :class:`ShaderNodeAtmosphereVolume.input_template`
+   - :class:`ShaderNodeAtmosphereVolume.output_template`
    - :class:`ShaderNodeAttribute.input_template`
    - :class:`ShaderNodeAttribute.output_template`
    - :class:`ShaderNodeBackground.input_template`
@@ -1017,8 +1059,18 @@ References
    - :class:`ShaderNodeInvert.output_template`
    - :class:`ShaderNodeLayerWeight.input_template`
    - :class:`ShaderNodeLayerWeight.output_template`
+   - :class:`ShaderNodeLightAccumulation.input_template`
+   - :class:`ShaderNodeLightAccumulation.output_template`
+   - :class:`ShaderNodeLightEvaluation.input_template`
+   - :class:`ShaderNodeLightEvaluation.output_template`
    - :class:`ShaderNodeLightFalloff.input_template`
    - :class:`ShaderNodeLightFalloff.output_template`
+   - :class:`ShaderNodeLightInfo.input_template`
+   - :class:`ShaderNodeLightInfo.output_template`
+   - :class:`ShaderNodeLightIterInternalInput.input_template`
+   - :class:`ShaderNodeLightIterInternalInput.output_template`
+   - :class:`ShaderNodeLightIterInternalOutput.input_template`
+   - :class:`ShaderNodeLightIterInternalOutput.output_template`
    - :class:`ShaderNodeLightPath.input_template`
    - :class:`ShaderNodeLightPath.output_template`
    - :class:`ShaderNodeMapRange.input_template`
@@ -1073,6 +1125,8 @@ References
    - :class:`ShaderNodeSeparateXYZ.output_template`
    - :class:`ShaderNodeShaderToRGB.input_template`
    - :class:`ShaderNodeShaderToRGB.output_template`
+   - :class:`ShaderNodeShadowRaycast.input_template`
+   - :class:`ShaderNodeShadowRaycast.output_template`
    - :class:`ShaderNodeSqueeze.input_template`
    - :class:`ShaderNodeSqueeze.output_template`
    - :class:`ShaderNodeSubsurfaceScattering.input_template`

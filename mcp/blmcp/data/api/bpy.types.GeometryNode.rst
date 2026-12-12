@@ -24,6 +24,8 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`
    bpy.types.GeometryNodeClusterByDistance.rst
    bpy.types.GeometryNodeCollectionChildren.rst
    bpy.types.GeometryNodeCollectionInfo.rst
+   bpy.types.GeometryNodeCombineList.rst
+   bpy.types.GeometryNodeConstructCurves.rst
    bpy.types.GeometryNodeConvexHull.rst
    bpy.types.GeometryNodeCornersOfEdge.rst
    bpy.types.GeometryNodeCornersOfFace.rst
@@ -74,18 +76,27 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`
    bpy.types.GeometryNodeFlipFaces.rst
    bpy.types.GeometryNodeForeachGeometryElementInput.rst
    bpy.types.GeometryNodeForeachGeometryElementOutput.rst
+   bpy.types.GeometryNodeGeometryMaterials.rst
    bpy.types.GeometryNodeGeometryToInstance.rst
    bpy.types.GeometryNodeGetAttributeNames.rst
    bpy.types.GeometryNodeGetGeometryBundle.rst
    bpy.types.GeometryNodeGetGeometryComponent.rst
+   bpy.types.GeometryNodeGetGridNames.rst
    bpy.types.GeometryNodeGetNamedGrid.rst
    bpy.types.GeometryNodeGizmoDial.rst
    bpy.types.GeometryNodeGizmoLinear.rst
    bpy.types.GeometryNodeGizmoTransform.rst
+   bpy.types.GeometryNodeGreasePencilColor.rst
+   bpy.types.GeometryNodeGreasePencilDrawTime.rst
+   bpy.types.GeometryNodeGreasePencilFillID.rst
+   bpy.types.GeometryNodeGreasePencilOpacity.rst
+   bpy.types.GeometryNodeGreasePencilStrokeSoftness.rst
+   bpy.types.GeometryNodeGreasePencilStrokeVisibility.rst
    bpy.types.GeometryNodeGreasePencilToCurves.rst
    bpy.types.GeometryNodeGridAdvect.rst
    bpy.types.GeometryNodeGridClip.rst
    bpy.types.GeometryNodeGridCurl.rst
+   bpy.types.GeometryNodeGridDeactivateVoxels.rst
    bpy.types.GeometryNodeGridDilateAndErode.rst
    bpy.types.GeometryNodeGridDivergence.rst
    bpy.types.GeometryNodeGridGradient.rst
@@ -94,8 +105,10 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`
    bpy.types.GeometryNodeGridMean.rst
    bpy.types.GeometryNodeGridMedian.rst
    bpy.types.GeometryNodeGridPrune.rst
+   bpy.types.GeometryNodeGridSolvePoisson.rst
    bpy.types.GeometryNodeGridToMesh.rst
    bpy.types.GeometryNodeGridToPoints.rst
+   bpy.types.GeometryNodeGridTopologyBoolean.rst
    bpy.types.GeometryNodeGridVoxelize.rst
    bpy.types.GeometryNodeGroup.rst
    bpy.types.GeometryNodeImageInfo.rst
@@ -103,6 +116,7 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`
    bpy.types.GeometryNodeImportCSV.rst
    bpy.types.GeometryNodeImportOBJ.rst
    bpy.types.GeometryNodeImportPLY.rst
+   bpy.types.GeometryNodeImportSPZ.rst
    bpy.types.GeometryNodeImportSTL.rst
    bpy.types.GeometryNodeImportText.rst
    bpy.types.GeometryNodeImportVDB.rst
@@ -173,16 +187,20 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`
    bpy.types.GeometryNodeMeshToSDFGrid.rst
    bpy.types.GeometryNodeMeshToVolume.rst
    bpy.types.GeometryNodeMeshUVSphere.rst
+   bpy.types.GeometryNodeNURBSOrder.rst
+   bpy.types.GeometryNodeNURBSWeight.rst
    bpy.types.GeometryNodeObjectInfo.rst
    bpy.types.GeometryNodeOffsetCornerInFace.rst
    bpy.types.GeometryNodeOffsetPointInCurve.rst
    bpy.types.GeometryNodePoints.rst
    bpy.types.GeometryNodePointsOfCurve.rst
+   bpy.types.GeometryNodePointsSetType.rst
    bpy.types.GeometryNodePointsToCurves.rst
    bpy.types.GeometryNodePointsToSDFGrid.rst
    bpy.types.GeometryNodePointsToVertices.rst
    bpy.types.GeometryNodePointsToVolume.rst
    bpy.types.GeometryNodeProximity.rst
+   bpy.types.GeometryNodeRasterizePoints.rst
    bpy.types.GeometryNodeRaycast.rst
    bpy.types.GeometryNodeRealizeInstances.rst
    bpy.types.GeometryNodeRemoveAttribute.rst

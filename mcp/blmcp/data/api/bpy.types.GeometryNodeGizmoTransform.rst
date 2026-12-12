@@ -12,55 +12,55 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`, :cla
 
    .. attribute:: use_rotation_x
 
-      (default False)
+      (default True)
 
       :type: bool
 
    .. attribute:: use_rotation_y
 
-      (default False)
+      (default True)
 
       :type: bool
 
    .. attribute:: use_rotation_z
 
-      (default False)
+      (default True)
 
       :type: bool
 
    .. attribute:: use_scale_x
 
-      (default False)
+      (default True)
 
       :type: bool
 
    .. attribute:: use_scale_y
 
-      (default False)
+      (default True)
 
       :type: bool
 
    .. attribute:: use_scale_z
 
-      (default False)
+      (default True)
 
       :type: bool
 
    .. attribute:: use_translation_x
 
-      (default False)
+      (default True)
 
       :type: bool
 
    .. attribute:: use_translation_y
 
-      (default False)
+      (default True)
 
       :type: bool
 
    .. attribute:: use_translation_z
 
-      (default False)
+      (default True)
 
       :type: bool
 
@@ -78,7 +78,7 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`, :cla
       :param index: Index, (in [0, inf])
       :type index: int
       :return: result
-      :rtype: :class:`NodeInternalSocketTemplate`
+      :rtype: :class:`NodeInternalSocketTemplate` | None
 
    .. classmethod:: output_template(index)
 
@@ -87,7 +87,7 @@ base classes --- :class:`bpy_struct`, :class:`Node`, :class:`NodeInternal`, :cla
       :param index: Index, (in [0, inf])
       :type index: int
       :return: result
-      :rtype: :class:`NodeInternalSocketTemplate`
+      :rtype: :class:`NodeInternalSocketTemplate` | None
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

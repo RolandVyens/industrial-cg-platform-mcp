@@ -337,7 +337,7 @@ base class --- :class:`bpy_struct`
       Return a reference to the asset that should be highlighted as active in the asset shelf
 
       :return: The weak reference to the asset to be highlighted as active, or None
-      :rtype: :class:`AssetWeakReference`
+      :rtype: :class:`AssetWeakReference` | None
 
    .. classmethod:: draw_context_menu(context, asset, layout)
 

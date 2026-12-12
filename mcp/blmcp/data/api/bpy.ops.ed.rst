@@ -123,7 +123,7 @@ Ed Operators
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 .. function:: undo_history(*, item=0)
 
-   Undo or redo specific action in history
+   Undo or redo from the current active step until the specified action in history
 
    :param item: Item, (in [0, inf], optional)
    :type item: int

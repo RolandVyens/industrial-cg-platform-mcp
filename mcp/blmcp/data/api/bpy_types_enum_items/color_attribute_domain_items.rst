@@ -3,7 +3,9 @@
 Color Attribute Domain Items
 ############################
 
-:POINT: Vertex.
+:POINT: Point.
 
+   Vertex or point.
 :CORNER: Face Corner.
 
+   Mesh face corner.

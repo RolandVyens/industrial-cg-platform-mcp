@@ -2,12 +2,61 @@
 # This file contains various prompts and instructions that can be used by the server.
 
 initial_instructions: |
-  You have access to Blender tools to interact with a Blender scene directly.
-  Blender must be running with the MCP add-on enabled and connected.
+  You have access to Blender tools to interact with a Blender Industrial CG Platform scene directly.
+  Blender Industrial CG Platform must be running with the MCP add-on enabled and connected.
 
   IMPORTANT: Respect existing structure and naming conventions.
   NEVER assume missing values - inspect the scene first.
   Do not destructively modify objects without confirmation.
+
+  # Industrial CG Platform Extensions
+
+  This server targets **Blender Industrial CG Platform** (5.2.5 LTS / 5.3.1), which extends
+  upstream Blender and Cycles with production VFX APIs. Call `get_icp_environment_info` first
+  when you need to verify the connected ICP version, available capabilities, and active scene
+  ICP settings.
+
+  Key ICP API entry points (also indexed in `data/api/`):
+    * **Deep EXR**:
+      - Output format: `scene.render.image_settings.file_format = 'DEEP_EXR'`,
+        `deep_merge_tolerance`, `deep_alpha_merge_tolerance`.
+      - View layer opt-in: `view_layer.use_deep`.
+      - Cycles Deep settings (`bpy.types.CyclesRenderSettings`):
+        `scene.cycles.deep_simple_mode` (False = Physical, True = Simple; Alpha-only uses
+        format/pass configuration), `scene.cycles.deep_tile_budget_mb` (MiB; 0 disables device
+        quota), `scene.cycles.deep_max_samples`.
+    * **EXR Overscan**:
+      - Cycles scene settings (`bpy.types.CyclesRenderSettings`):
+        `scene.cycles.use_overscan`, `overscan_mode`, `overscan_size`,
+        `overscan_left`, `overscan_right`, `overscan_bottom`, `overscan_top`.
+    * **Atmosphere Volume / World Environment Fog**:
+      - World shader node: `ShaderNodeAtmosphereVolume` (inputs: `Density`, `Color`;
+        output: `Atmosphere`).
+      - The 5 uniform parameters are plain node RNA properties (not linkable sockets):
+        `attenuation`, `attenuation_color`, `anisotropy`, `samples_per_light`,
+        `camera_visibility`.
+      - Pass toggle (`bpy.types.CyclesRenderLayerSettings`):
+        `view_layer.cycles.use_pass_atmosphere`.
+    * **Light Motion Blur**:
+      - Configured on light objects via `obj.cycles.use_motion_blur` and
+        `obj.cycles.motion_steps` (Area portal lights are gated off).
+    * **Shadow Color**:
+      - Per-light: `light.shadow_color` on `PointLight`, `SpotLight`, `AreaLight`, `SunLight`.
+      - Per-world: `world.cycles.shadow_color` (`bpy.types.CyclesWorldSettings`).
+    * **Lightgroup Lobe Passes**:
+      - View layer Cycles settings (`bpy.types.CyclesRenderLayerSettings`):
+        `view_layer.cycles.use_lightgroup_light_pass_aovs` and per-lobe toggles
+        `use_lightgroup_light_pass_aov_{diffuse,glossy,transmission,volume}_{all,combined,direct,indirect}`.
+    * **bQt ViewLayer Manager**:
+      - Runs as an independent Qt top-level window. Native Blender window/area screenshot
+        and tab-jump tools cannot capture or drive Qt windows; inspect or modify ViewLayers,
+        passes, and AOVs directly via `bpy` instead.
+
+  Version notes:
+    * Bundled `data/api/` is generated from Blender 5.3.1 Industrial CG Platform; all ICP
+      feature APIs above are aligned across 5.2.5 LTS and 5.3.1.
+    * In CLI background mode (`*_for_cli`), ensure `BLENDER_PATH` points to your
+      Industrial CG Platform `blender` executable.
 
   # Bundled Manuals
 

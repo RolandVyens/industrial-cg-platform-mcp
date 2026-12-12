@@ -48,7 +48,7 @@ Curve Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-.. function:: draw(*, error_threshold=0.0, fit_method='REFIT', corner_angle=1.22173, use_cyclic=True, stroke=None, wait_for_input=True)
+.. function:: draw(*, error_threshold=0.0, fit_method='REFIT', corner_angle=1.22173, use_cyclic=True, stroke=(), wait_for_input=True)
 
    Draw a freehand spline
 
@@ -60,8 +60,8 @@ Curve Operators
    :type corner_angle: float
    :param use_cyclic: Cyclic, (optional)
    :type use_cyclic: bool
-   :param stroke: Stroke, (optional)
-   :type stroke: :class:`bpy_prop_collection`\ [:class:`OperatorStrokeElement`] | None
+   :param stroke: Stroke, (optional, :class:`bpy.types.OperatorStrokeElement` properties)
+   :type stroke: Sequence[dict[str, Any]]
    :param wait_for_input: Wait for Input, (optional)
    :type wait_for_input: bool
    :return: Result of the operator call.

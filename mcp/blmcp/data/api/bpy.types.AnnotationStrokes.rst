@@ -14,7 +14,7 @@ base class --- :class:`bpy_prop_collection`
 
       Add a new annotation stroke
 
-      :return: The newly created stroke
+      :return: The newly created stroke (never None)
       :rtype: :class:`AnnotationStroke`
 
    .. method:: remove(stroke)
@@ -22,7 +22,7 @@ base class --- :class:`bpy_prop_collection`
       Remove an annotation stroke
 
       :param stroke: The stroke to remove (never None)
-      :type stroke: :class:`AnnotationStroke` | None
+      :type stroke: :class:`AnnotationStroke`
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

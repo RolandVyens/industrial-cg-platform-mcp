@@ -16,7 +16,7 @@ base class --- :class:`bpy_prop_collection`
 
       :param name: New name for the action group (never None)
       :type name: str
-      :return: Newly created action group
+      :return: Newly created action group (never None)
       :rtype: :class:`ActionGroup`
 
    .. method:: remove(action_group)
@@ -24,7 +24,7 @@ base class --- :class:`bpy_prop_collection`
       Remove action group
 
       :param action_group: Action group to remove (never None)
-      :type action_group: :class:`ActionGroup` | None
+      :type action_group: :class:`ActionGroup`
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

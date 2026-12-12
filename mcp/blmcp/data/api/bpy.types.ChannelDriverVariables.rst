@@ -14,7 +14,7 @@ base class --- :class:`bpy_prop_collection`
 
       Add a new variable for the driver
 
-      :return: Newly created Driver Variable
+      :return: Newly created Driver Variable (never None)
       :rtype: :class:`DriverVariable`
 
    .. method:: remove(variable)
@@ -22,7 +22,7 @@ base class --- :class:`bpy_prop_collection`
       Remove an existing variable from the driver
 
       :param variable: Variable to remove from the driver (never None)
-      :type variable: :class:`DriverVariable` | None
+      :type variable: :class:`DriverVariable`
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

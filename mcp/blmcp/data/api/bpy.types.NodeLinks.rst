@@ -15,22 +15,22 @@ base class --- :class:`bpy_prop_collection`
       Add a node link to this node tree
 
       :param input: The input socket (never None)
-      :type input: :class:`NodeSocket` | None
+      :type input: :class:`NodeSocket`
       :param output: The output socket (never None)
-      :type output: :class:`NodeSocket` | None
+      :type output: :class:`NodeSocket`
       :param verify_limits: Verify Limits, Remove existing links if connection limit is exceeded (optional)
       :type verify_limits: bool
       :param handle_dynamic_sockets: Handle Dynamic Sockets, Handle node specific features like virtual sockets (optional)
       :type handle_dynamic_sockets: bool
       :return: New node link
-      :rtype: :class:`NodeLink`
+      :rtype: :class:`NodeLink` | None
 
    .. method:: remove(link)
 
       remove a node link from the node tree
 
       :param link: The node link to remove (never None)
-      :type link: :class:`NodeLink` | None
+      :type link: :class:`NodeLink`
 
    .. method:: clear()
 

@@ -22,7 +22,7 @@ base class --- :class:`bpy_prop_collection`
 
       :param type: Type, Type of node to add (Warning: should be same as node.bl_idname, not node.type!) (never None)
       :type type: str
-      :return: New node
+      :return: New node (never None)
       :rtype: :class:`Node`
 
    .. method:: remove(node)
@@ -30,7 +30,7 @@ base class --- :class:`bpy_prop_collection`
       Remove a node from this node tree
 
       :param node: The node to remove (never None)
-      :type node: :class:`Node` | None
+      :type node: :class:`Node`
 
    .. method:: clear()
 

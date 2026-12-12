@@ -5,7 +5,7 @@ Attribute Domain Edge Face Items
 
 :EDGE: Edge.
 
-   Attribute on mesh edge.
+   Mesh edge.
 :FACE: Face.
 
-   Attribute on mesh faces.
+   Mesh face.

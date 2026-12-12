@@ -10,6 +10,12 @@ base class --- :class:`bpy_struct`
 
    Input color space settings
 
+   .. attribute:: interop_id
+
+      Identifier of the color space that works across OpenColorIO configurations, as defined by the ASWF Color Interop Forum (default ``'NONE'``)
+
+      :type: Literal[:ref:`rna_enum_color_space_interop_id_default_items`]
+
    .. attribute:: name
 
       Color space that the sequencer operates in (default ``'NONE'``)

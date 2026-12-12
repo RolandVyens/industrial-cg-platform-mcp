@@ -16,6 +16,18 @@ base class --- :class:`bpy_struct`
 
       :type: float
 
+   .. attribute:: denoising_pass_use_albedo_roughness_weighting
+
+      Use roughness-based weighting of the albedo for the denoising feature passes (default True)
+
+      :type: bool
+
+   .. attribute:: denoising_store_passes
+
+      Deliver denoising passes (default False)
+
+      :type: bool
+
    .. attribute:: use_pass_bloom
 
       Deliver bloom pass (deprecated) (default False)

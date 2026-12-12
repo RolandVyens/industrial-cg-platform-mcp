@@ -221,6 +221,18 @@ Ui Operators
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 
+.. function:: region_clear_filter()
+
+   Clear and hide the region search filter
+
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+.. function:: region_start_filter()
+
+   Shows and starts entering region filter text
+
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 .. function:: reloadtranslation()
 
    Force a full reload of UI translation
@@ -275,6 +287,24 @@ Ui Operators
       - ``RIGHT``
         Right -- Uncollapse or walk towards right of the active item.
    :type direction: Literal['UP', 'DOWN', 'LEFT', 'RIGHT']
+   :return: Result of the operator call.
+   :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
+
+.. function:: view_item_page_scroll(*, scroll_direction='UP')
+
+   Scroll the list to the next/previous page
+
+   :param scroll_direction: Scroll Direction, Scroll to next/previous page in the list. (optional)
+
+      - ``UP``
+        Up -- Scroll one page up.
+      - ``DOWN``
+        Down -- Scroll one page down.
+      - ``TOP``
+        Top -- Scroll to the top.
+      - ``BOTTOM``
+        Bottom -- Scroll to the bottom.
+   :type scroll_direction: Literal['UP', 'DOWN', 'TOP', 'BOTTOM']
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
 

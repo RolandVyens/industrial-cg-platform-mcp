@@ -24,7 +24,7 @@ base classes --- :class:`bpy_struct`, :class:`Constraint`
 
    .. attribute:: rotation_range
 
-      Rotation range on which pivoting should occur (default ``'ALWAYS_ACTIVE'``)
+      Rotation range on which pivoting should occur (default ``'NX'``)
 
       - ``ALWAYS_ACTIVE``
         Always -- Use the pivot point in every rotation.

@@ -24,7 +24,7 @@ base classes --- :class:`bpy_struct`, :class:`ID`, :class:`NodeTree`
            Cycles -- Use shaders for Cycles renderer.
       :type target: Literal['ALL', 'EEVEE', 'CYCLES']
       :return: Node
-      :rtype: :class:`ShaderNode`
+      :rtype: :class:`ShaderNode` | None
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    
@@ -57,6 +57,7 @@ Inherited Properties
    - :class:`ID.name_full`
    - :class:`ID.id_type`
    - :class:`ID.session_uid`
+   - :class:`ID.deep_hash`
    - :class:`ID.is_evaluated`
    - :class:`ID.original`
    - :class:`ID.users`

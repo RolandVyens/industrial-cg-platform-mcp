@@ -28,7 +28,7 @@ base class --- :class:`bpy_prop_collection`
 
       :param name: Name, New name for the render slot (optional, never None)
       :type name: str
-      :return: Newly created render layer
+      :return: Newly created render layer (never None)
       :rtype: :class:`RenderSlot`
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)

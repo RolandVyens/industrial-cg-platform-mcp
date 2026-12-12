@@ -126,5 +126,6 @@ References
    - :class:`NodeTreeInterface.move_to_parent`
    - :class:`NodeTreeInterface.new_panel`
    - :class:`NodeTreeInterface.new_socket`
+   - :class:`NodeTreeInterface.root_panel`
    - :class:`NodeTreeInterfaceItem.parent`
 

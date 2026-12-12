@@ -31,7 +31,7 @@ _TRANSPORTS = ("stdio", *(("http",) if _USE_HTTP_SUPPORT else ()))
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="MCP server for Blender.")
+    parser = argparse.ArgumentParser(description="MCP server for Blender Industrial CG Platform.")
     parser.add_argument(
         "--transport", "-t",
         choices=_TRANSPORTS,

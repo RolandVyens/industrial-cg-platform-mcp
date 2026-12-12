@@ -3,12 +3,12 @@ Sculpt Curves Operators
 
 .. module:: bpy.ops.sculpt_curves
 
-.. function:: brush_stroke(*, stroke=None, mode='NORMAL', brush_toggle='None', pen_flip=False)
+.. function:: brush_stroke(*, stroke=(), mode='NORMAL', brush_toggle='None', pen_flip=False)
 
    Sculpt curves using a brush
 
-   :param stroke: Stroke, (optional)
-   :type stroke: :class:`bpy_prop_collection`\ [:class:`OperatorStrokeElement`] | None
+   :param stroke: Stroke, (optional, :class:`bpy.types.OperatorStrokeElement` properties)
+   :type stroke: Sequence[dict[str, Any]]
    :param mode: Stroke Mode, Action taken when a paint stroke is made (optional)
 
       - ``NORMAL``

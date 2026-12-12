@@ -441,3 +441,75 @@ ID Property Access (idprop.types)
 
 
 
+.. class:: IDPropertyUIManager
+
+   Manages the UI data of an ID property, see :meth:`bpy.types.bpy_struct.id_properties_ui`.
+
+   .. method:: as_dict()
+   
+      Return a dictionary of the property's RNA UI data. The fields in the
+      returned dictionary and their types will depend on the property's type.
+   
+      :return: The property's UI data.
+      :rtype: dict[str, Any]
+
+
+   .. method:: clear()
+   
+      Remove the RNA UI data from this IDProperty.
+
+
+   .. method:: update(*, subtype=None, min=None, max=None, soft_min=None, soft_max=None, precision=None, step=None, default=None, id_type=None, items=None, description=None)
+   
+      Update the RNA information of the IDProperty used for interaction and
+      display in the user interface. The required types for many of the keyword
+      arguments depend on the type of the property.
+   
+      :param subtype: Enumerator in :ref:`rna_enum_property_subtype_items`.
+      :type subtype: str | None
+      :param min: Minimum value (int & float properties).
+      :type min: int | float | None
+      :param max: Maximum value (int & float properties).
+      :type max: int | float | None
+      :param soft_min: Soft minimum value (int & float properties).
+      :type soft_min: int | float | None
+      :param soft_max: Soft maximum value (int & float properties).
+      :type soft_max: int | float | None
+      :param precision: Number of digits to display after the decimal point
+         (float properties).
+      :type precision: int | None
+      :param step: Step used when dragging the value (int & float properties).
+      :type step: int | float | None
+      :param default: Default value, may be a sequence for array properties.
+      :type default: Any
+      :param id_type: Enumerator in :ref:`rna_enum_id_type_items` (ID properties).
+      :type id_type: str | None
+      :param items: Enum items (int properties),
+         see :func:`bpy.props.EnumProperty` for the item format.
+      :type items: Iterable[tuple[str, str, str] | tuple[str, str, str, int] | tuple[str, str, str, str | int, int] | None] | None
+      :param description: Tooltip text.
+      :type description: str | None
+
+
+   .. method:: update_from(ui_manager_source, /)
+   
+      Copy UI data from an IDProperty in the source group to a property in this group.
+      If the source property has no UI data, the target UI data will be reset if it exists.
+   
+      :param ui_manager_source: The UI manager to copy from.
+      :type ui_manager_source: :class:`IDPropertyUIManager`
+      :raises TypeError: If the types of the two properties don't match.
+
+
+   .. details:: Special Methods
+
+      .. method:: __hash__()
+
+         :rtype: int
+
+      .. method:: __repr__()
+
+         :rtype: str
+
+
+

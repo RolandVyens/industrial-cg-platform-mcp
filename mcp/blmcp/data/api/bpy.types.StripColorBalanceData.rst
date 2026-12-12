@@ -28,13 +28,13 @@ base class --- :class:`bpy_struct`
 
    .. attribute:: gain
 
-      Color balance gain (highlights) (array of 3 items, in [0, inf], default (0.0, 0.0, 0.0))
+      Color balance gain (highlights) (array of 3 items, in [0, inf], default (1.0, 1.0, 1.0))
 
       :type: :class:`mathutils.Color`
 
    .. attribute:: gamma
 
-      Color balance gamma (midtones) (array of 3 items, in [0, inf], default (0.0, 0.0, 0.0))
+      Color balance gamma (midtones) (array of 3 items, in [0, inf], default (1.0, 1.0, 1.0))
 
       :type: :class:`mathutils.Color`
 
@@ -76,25 +76,25 @@ base class --- :class:`bpy_struct`
 
    .. attribute:: lift
 
-      Color balance lift (shadows) (array of 3 items, in [0, inf], default (0.0, 0.0, 0.0))
+      Color balance lift (shadows) (array of 3 items, in [0, inf], default (1.0, 1.0, 1.0))
 
       :type: :class:`mathutils.Color`
 
    .. attribute:: offset
 
-      Correction for entire tonal range (array of 3 items, in [0, inf], default (0.0, 0.0, 0.0))
+      Correction for entire tonal range (array of 3 items, in [0, inf], default (1.0, 1.0, 1.0))
 
       :type: :class:`mathutils.Color`
 
    .. attribute:: power
 
-      Correction for midtones (array of 3 items, in [0, inf], default (0.0, 0.0, 0.0))
+      Correction for midtones (array of 3 items, in [0, inf], default (1.0, 1.0, 1.0))
 
       :type: :class:`mathutils.Color`
 
    .. attribute:: slope
 
-      Correction for highlights (array of 3 items, in [0, inf], default (0.0, 0.0, 0.0))
+      Correction for highlights (array of 3 items, in [0, inf], default (1.0, 1.0, 1.0))
 
       :type: :class:`mathutils.Color`
 

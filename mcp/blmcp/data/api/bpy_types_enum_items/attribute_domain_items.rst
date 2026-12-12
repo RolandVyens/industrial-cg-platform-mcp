@@ -5,22 +5,20 @@ Attribute Domain Items
 
 :POINT: Point.
 
-   Attribute on point.
+   Vertex or point.
 :EDGE: Edge.
 
-   Attribute on mesh edge.
+   Mesh edge.
 :FACE: Face.
 
-   Attribute on mesh faces.
+   Mesh face.
 :CORNER: Face Corner.
 
-   Attribute on mesh face corner.
+   Mesh face corner.
 :CURVE: Spline.
 
-   Attribute on spline.
 :INSTANCE: Instance.
 
-   Attribute on instance.
 :LAYER: Layer.
 
-   Attribute on Grease Pencil layer.
+   Grease Pencil layer.

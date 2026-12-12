@@ -19,14 +19,14 @@ base class --- :class:`bpy_prop_collection`
       :param type: Effect type to add
       :type type: Literal[:ref:`rna_enum_object_shaderfx_type_items`]
       :return: Newly created effect
-      :rtype: :class:`ShaderFx`
+      :rtype: :class:`ShaderFx` | None
 
    .. method:: remove(shader_fx)
 
       Remove an existing effect from the object
 
       :param shader_fx: Effect to remove (never None)
-      :type shader_fx: :class:`ShaderFx` | None
+      :type shader_fx: :class:`ShaderFx`
 
    .. method:: clear()
 

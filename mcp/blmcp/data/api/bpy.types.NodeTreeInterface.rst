@@ -28,6 +28,12 @@ base class --- :class:`bpy_struct`
 
       :type: :class:`bpy_prop_collection`\ [:class:`NodeTreeInterfaceItem`]
 
+   .. data:: root_panel
+
+      Root panel containing all items not directly parented to another panel (readonly)
+
+      :type: :class:`NodeTreeInterfacePanel` | None
+
    .. method:: new_socket(name, *, description="", in_out='INPUT', socket_type='DEFAULT', parent=None)
 
       Add a new socket to the interface
@@ -47,7 +53,7 @@ base class --- :class:`bpy_struct`
       :type socket_type: Literal['DEFAULT']
       :param parent: Parent, Panel to add the socket in (optional)
       :type parent: :class:`NodeTreeInterfacePanel` | None
-      :return: Socket, New socket
+      :return: Socket, New socket (never None)
       :rtype: :class:`NodeTreeInterfaceSocket`
 
    .. method:: new_panel(name, *, description="", default_closed=False)
@@ -60,7 +66,7 @@ base class --- :class:`bpy_struct`
       :type description: str
       :param default_closed: Default Closed, Panel is closed by default on new nodes (optional)
       :type default_closed: bool
-      :return: Panel, New panel
+      :return: Panel, New panel (never None)
       :rtype: :class:`NodeTreeInterfacePanel`
 
    .. method:: copy(item)
@@ -68,8 +74,8 @@ base class --- :class:`bpy_struct`
       Add a copy of an item to the interface
 
       :param item: Item, Item to copy (never None)
-      :type item: :class:`NodeTreeInterfaceItem` | None
-      :return: Item Copy, Copy of the item
+      :type item: :class:`NodeTreeInterfaceItem`
+      :return: Item Copy, Copy of the item (never None)
       :rtype: :class:`NodeTreeInterfaceItem`
 
    .. method:: remove(item, *, move_content_to_parent=True)
@@ -77,7 +83,7 @@ base class --- :class:`bpy_struct`
       Remove an item from the interface
 
       :param item: Item, The item to remove (never None)
-      :type item: :class:`NodeTreeInterfaceItem` | None
+      :type item: :class:`NodeTreeInterfaceItem`
       :param move_content_to_parent: Move Content, If the item is a panel, move the contents to the parent instead of deleting it (optional)
       :type move_content_to_parent: bool
 
@@ -91,7 +97,7 @@ base class --- :class:`bpy_struct`
       Move an item to another position
 
       :param item: Item, The item to move (never None)
-      :type item: :class:`NodeTreeInterfaceItem` | None
+      :type item: :class:`NodeTreeInterfaceItem`
       :param to_position: To Position, Target position for the item in its current panel (in [0, inf])
       :type to_position: int
 
@@ -100,7 +106,7 @@ base class --- :class:`bpy_struct`
       Move an item to a new panel and/or position.
 
       :param item: Item, The item to move (never None)
-      :type item: :class:`NodeTreeInterfaceItem` | None
+      :type item: :class:`NodeTreeInterfaceItem`
       :param parent: Parent, New parent of the item
       :type parent: :class:`NodeTreeInterfacePanel` | None
       :param to_position: To Position, Target position for the item in the new parent panel (in [0, inf])

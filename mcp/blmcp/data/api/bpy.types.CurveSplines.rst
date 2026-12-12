@@ -22,7 +22,7 @@ base class --- :class:`bpy_prop_collection`
 
       :param type: type for the new spline
       :type type: Literal['POLY', 'BEZIER', 'NURBS']
-      :return: The newly created spline
+      :return: The newly created spline (never None)
       :rtype: :class:`Spline`
 
    .. method:: remove(spline)
@@ -30,7 +30,7 @@ base class --- :class:`bpy_prop_collection`
       Remove a spline from a curve
 
       :param spline: The spline to remove (never None)
-      :type spline: :class:`Spline` | None
+      :type spline: :class:`Spline`
 
    .. method:: clear()
 

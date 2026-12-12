@@ -42,7 +42,7 @@ base class --- :class:`bpy_prop_collection`
       :type name: str
       :param parent: Parent Collection, If not None, the new bone collection becomes a child of this collection (optional)
       :type parent: :class:`BoneCollection` | None
-      :return: Newly created bone collection
+      :return: Newly created bone collection (never None)
       :rtype: :class:`BoneCollection`
 
    .. method:: remove(bone_collection)

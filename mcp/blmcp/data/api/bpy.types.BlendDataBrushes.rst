@@ -18,7 +18,7 @@ base class --- :class:`bpy_prop_collection`
       :type name: str
       :param mode: Paint Mode for the new brush (optional)
       :type mode: Literal[:ref:`rna_enum_object_mode_items`]
-      :return: New brush data-block
+      :return: New brush data-block (never None)
       :rtype: :class:`Brush`
 
    .. method:: remove(brush, *, do_unlink=True, do_id_user=True, do_ui_user=True)
@@ -26,7 +26,7 @@ base class --- :class:`bpy_prop_collection`
       Remove a brush from the current blendfile
 
       :param brush: Brush to remove (never None)
-      :type brush: :class:`Brush` | None
+      :type brush: :class:`Brush`
       :param do_unlink: Unlink all usages of this brush before deleting it (optional)
       :type do_unlink: bool
       :param do_id_user: Decrement user counter of all data-blocks used by this brush (optional)
@@ -46,7 +46,7 @@ base class --- :class:`bpy_prop_collection`
       Add Grease Pencil brush settings
 
       :param brush: Brush (never None)
-      :type brush: :class:`Brush` | None
+      :type brush: :class:`Brush`
 
    .. classmethod:: bl_rna_get_subclass(id, default=None, /)
    

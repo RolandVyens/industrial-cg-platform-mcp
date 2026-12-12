@@ -224,12 +224,8 @@ Copy Off-screen Rendering result back to RAM
 This will create a new image with the given name.
 If it already exists, it will override the existing one.
 
-Currently almost all of the execution time is spent in the last line.
-In the future this will hopefully be solved by implementing the Python buffer protocol
-for :class:`gpu.types.Buffer` and :class:`bpy.types.Image.pixels` (aka ``bpy_prop_array``).
-
 .. literalinclude:: ./examples/gpu.8.py
-   :lines: 12-
+   :lines: 8-
 
 
 Rendering the 3D View into a Texture

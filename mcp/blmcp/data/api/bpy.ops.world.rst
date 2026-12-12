@@ -9,7 +9,7 @@ World Operators
 
    :return: Result of the operator call.
    :rtype: set[Literal[:ref:`rna_enum_operator_return_items`]]
-   :File: `startup/bl_operators/world.py\:26 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/world.py#L26>`__
+   :File: `startup\bl_operators\world.py\:26 <https://projects.blender.org/blender/blender/src/branch/main/scripts/startup\bl_operators\world.py#L26>`__
 
 .. function:: new()
 
