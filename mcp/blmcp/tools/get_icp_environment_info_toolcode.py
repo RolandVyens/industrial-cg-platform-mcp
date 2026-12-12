@@ -33,6 +33,9 @@ def _decode_bytes(val: object) -> str:
 
 def main(params: None) -> Result:
     del params
+    import importlib.util
+    from types import SimpleNamespace
+
     import bpy  # pylint: disable=import-error,no-name-in-module
 
     scene = bpy.context.scene
@@ -58,16 +61,26 @@ def main(params: None) -> Result:
         "shadow_color" in bpy.types.PointLight.bl_rna.properties
         or (world_cycles is not None and hasattr(world_cycles, "shadow_color"))
     )
-    has_light_motion_blur = (
-        has_deep_exr
-        or has_atmosphere_volume
-        or hasattr(bpy.types, "CyclesObjectSettings")
-    )
+    has_light_motion_blur = False
+    try:
+        from cycles import ui as cycles_ui  # pylint: disable=import-error
+
+        # Object motion settings also exist in upstream Blender. Probe the actual
+        # light-panel entry without creating an object or changing the scene.
+        context = SimpleNamespace(
+            engine="CYCLES",
+            object=SimpleNamespace(type="LIGHT", instance_type="NONE", instance_collection=None),
+        )
+        has_light_motion_blur = bool(cycles_ui.CYCLES_OBJECT_PT_motion_blur.poll(context))
+    except Exception:
+        has_light_motion_blur = False
     has_bqt = False
     try:
-        import bqt  # noqa: F401  # pylint: disable=import-error,unused-import
-
-        has_bqt = True
+        # The bundled Qt wheels are loaded lazily by the existing wrapper.
+        # Inspect the wrapper/operator entry instead of importing Qt during a query.
+        if importlib.util.find_spec("blender_vfx_qt") is not None:
+            bpy.ops.wm.blender_vfx_viewlayer_manager_show.get_rna_type()
+            has_bqt = True
     except Exception:
         has_bqt = False
 

@@ -24,6 +24,7 @@ Issues = "https://github.com/RolandVyens/industrial-cg-platform-mcp/issues"
 
 [tool.setuptools.packages.find]
 where = ["."]
+include = ["blmcp", "blmcp.*"]
 
 [tool.setuptools.package-data]
 "blmcp" = [
