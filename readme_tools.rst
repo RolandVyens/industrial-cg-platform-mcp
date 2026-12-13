@@ -101,7 +101,11 @@ The tools exposed by the MCP server.
    overrides settings).
 
 ``render_viewport_to_path``
-   Render the current scene to *output_path* using current render settings.
+   Render the current scene using its render engine, not a viewport
+   capture. The basename of *output_path* is used in a unique scratch
+   directory; the result contains the actual output filename. Temporarily
+   changes render settings and writes a file; restores owned settings when
+   the job ends.
 
 ``search_api_docs``
    Full-text search over the bundled Blender Python API reference.

@@ -6,6 +6,7 @@ import argparse
 import asyncio
 import base64
 import copy
+import contextlib
 import hashlib
 import json
 import os
@@ -24,7 +25,9 @@ CLIENTS = ('claude', 'cursor', 'vscode', 'codex')
 
 
 class ConfigurationConflict(RuntimeError):
-    pass
+    def __init__(self, message, token=None):
+        super().__init__(message)
+        self.token = token
 
 
 def paths(home=None, appdata=None):
@@ -60,12 +63,12 @@ def _unique_pairs(pairs):
 
 
 def _load(path):
+    if path.is_symlink():
+        raise RuntimeError('Choose the real configuration file instead of a symbolic link')
     raw = path.read_bytes() if path.exists() else None
     if raw is None:
         text = ''
     else:
-        if path.is_symlink():
-            raise RuntimeError('Choose the real configuration file instead of a symbolic link')
         text = raw.decode('utf-8-sig')
     if path.suffix == '.toml':
         import tomlkit
@@ -81,12 +84,27 @@ def _load(path):
     if not isinstance(servers, dict):
         raise ValueError(key + ' must be an object/table')
     entry = servers.get(SERVER)
-    if entry is not None and not isinstance(entry, dict):
+    if SERVER in servers and not isinstance(entry, dict):
         raise ValueError('Existing ICP server entry must be an object/table')
+    if entry is not None:
+        _validate_entry(entry)
     return raw, document, key, entry
 
 
+def _validate_entry(entry):
+    if any(k in entry for k in ('url', 'http_headers', 'headers')) or entry.get('type', 'stdio') != 'stdio':
+        raise ValueError('Existing ICP entry uses a different transport; copy the configuration to review it')
+    if not isinstance(entry.get('env', {}), dict):
+        raise ValueError('Existing env must be an object/table')
+
+
 def matches(entry, spec):
+    if not isinstance(entry, dict):
+        return False
+    try:
+        _validate_entry(entry)
+    except ValueError:
+        return False
     if not entry or entry.get('command') != spec['command'] or entry.get('args') != spec['args']:
         return False
     env = entry.get('env', {})
@@ -115,7 +133,11 @@ def _serialize(document, path, bom=False):
 
 
 def _atomic_write(path, original, payload):
-    """Retain the original bytes and never replace a concurrently changed file."""
+    """Retain original bytes, reject observed changes, then atomically replace.
+
+    Callers serialize ICP writers. An uncooperative external writer can still race
+    the final comparison and rename; this is not a filesystem compare-and-swap.
+    """
     path.parent.mkdir(parents=True, exist_ok=True)
     if original is not None and not (path.stat().st_mode & stat.S_IWRITE):
         raise PermissionError('Configuration is read-only')
@@ -133,20 +155,87 @@ def _atomic_write(path, original, payload):
         with backup.open('xb') as stream:
             stream.write(original)
         os.chmod(temp, stat.S_IMODE(path.stat().st_mode))
+    if path.is_symlink() or (path.read_bytes() if path.exists() else None) != original:
+        raise ConfigurationConflict('Configuration changed while preparing the update; retry')
     # Temp/backup are retained if replacement fails; no cleanup deletes user files.
     os.replace(temp, path)
     if path.read_bytes() != payload:
         raise RuntimeError('Configuration readback did not match; the backup is retained')
 
 
+@contextlib.contextmanager
+def _configuration_lock(path):
+    """Non-blocking coordination of ICP workers; no persistent Windows lock file."""
+    if sys.platform == 'win32':
+        import ctypes
+        from ctypes import wintypes
+        api = ctypes.WinDLL('kernel32', use_last_error=True)
+        api.CreateMutexW.argtypes = (ctypes.c_void_p, wintypes.BOOL, wintypes.LPCWSTR)
+        api.CreateMutexW.restype = wintypes.HANDLE
+        api.WaitForSingleObject.argtypes = (wintypes.HANDLE, wintypes.DWORD)
+        api.WaitForSingleObject.restype = wintypes.DWORD
+        api.ReleaseMutex.argtypes = (wintypes.HANDLE,)
+        api.CloseHandle.argtypes = (wintypes.HANDLE,)
+        name = 'Local\\ICP_MCP_CONFIG_' + hashlib.sha256(os.path.normcase(str(path.absolute())).encode()).hexdigest()
+        handle = api.CreateMutexW(None, False, name)
+        if not handle:
+            raise ctypes.WinError(ctypes.get_last_error())
+        acquired = False
+        try:
+            acquired = api.WaitForSingleObject(handle, 0) in (0, 0x80)
+            if not acquired:
+                raise ConfigurationConflict('Configuration is being updated; retry')
+            yield
+        finally:
+            if acquired:
+                api.ReleaseMutex(handle)
+            api.CloseHandle(handle)
+    else:
+        import fcntl
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.with_name(path.name + '.icp-write.lock').open('ab') as stream:
+            try:
+                fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError as ex:
+                raise ConfigurationConflict('Configuration is being updated; retry') from ex
+            try:
+                yield
+            finally:
+                fcntl.flock(stream, fcntl.LOCK_UN)
+
+
+def _confirmation_token(path, raw, spec):
+    identity = None
+    if path.exists():
+        info = path.stat()
+        identity = (info.st_dev, info.st_ino, info.st_mtime_ns, info.st_size)
+    data = [str(path.absolute()), hashlib.sha256(raw or b'').hexdigest(), identity, spec]
+    return hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
+
+
+def _target_description(entry):
+    env = entry.get('env', {})
+    return (str(entry.get('command', '(unset)')) + '\n' + str(entry.get('args', [])) + '\n' +
+            str(env.get('BLENDER_MCP_HOST', 'localhost')) + ':' + str(env.get('BLENDER_MCP_PORT', '9876')))
+
+
 def install(path, spec, client, confirm=False):
     path = Path(path)
+    with _configuration_lock(path):
+        return _install_locked(path, spec, client, confirm)
+
+
+def _install_locked(path, spec, client, confirm):
     original, document, key, entry = _load(path)
     if matches(entry, spec):
         return dict(ok=True, status='unchanged', message='Already configured')
+    token = _confirmation_token(path, original, spec)
+    if confirm and (not isinstance(confirm, str) or confirm != token):
+        raise ConfigurationConflict('Configuration changed since confirmation; retry')
     if entry is not None and not confirm:
-        raise ConfigurationConflict('Update this ICP entry?\nCurrent: ' + str(entry.get('command', '(unset)')) +
-                                    '\nNew: ' + spec['command'] + '\nOther MCP entries and tool policies are kept.')
+        raise ConfigurationConflict('Update this ICP entry?\nCurrent: ' + _target_description(entry) +
+                                    '\nNew: ' + _target_description(spec) +
+                                    '\nOther MCP entries and tool policies are kept.', token)
     updated = copy.deepcopy(dict(entry or {}))
     updated['command'] = spec['command']
     updated['args'] = spec['args']
@@ -234,7 +323,7 @@ def main(directory, manifest):
     parser.add_argument('--client', choices=CLIENTS)
     parser.add_argument('--host', default='localhost')
     parser.add_argument('--port', type=int, default=9876)
-    parser.add_argument('--confirm', action='store_true')
+    parser.add_argument('--confirm-token', default='')
     parser.add_argument('--blender-pid', type=int, default=0)
     args = parser.parse_args()
     try:
@@ -253,11 +342,12 @@ def main(directory, manifest):
         elif args.client == 'cursor':
             result = dict(ok=True, status='install_confirmation', url=cursor_url(spec), message='Complete the installation confirmation in Cursor, then refresh configuration status.')
         elif args.client:
-            result = install(destinations[args.client], spec, args.client, args.confirm)
+            result = install(destinations[args.client], spec, args.client, args.confirm_token)
         else:
             raise ValueError('Select a client')
     except ConfigurationConflict as ex:
-        result = dict(ok=False, status='conflict', confirmation_required=True, message=str(ex))
+        result = dict(ok=False, status='conflict', confirmation_required=bool(ex.token),
+                      confirmation_token=ex.token, message=str(ex))
     except Exception as ex:
         result = dict(ok=False, status='error', message=str(ex))
     print(json.dumps(result, ensure_ascii=True))

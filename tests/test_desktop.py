@@ -37,11 +37,11 @@ class DesktopTests(unittest.TestCase):
         path = self.root / 'mcp.json'
         path.write_text(json.dumps({'mcpServers': {d.SERVER: {'command': 'old', 'disabledTools': ['write'], 'env': {'TOKEN': 'local'}}}}))
         raw = path.read_bytes()
-        with self.assertRaises(d.ConfigurationConflict):
+        with self.assertRaises(d.ConfigurationConflict) as question:
             d.install(path, SPEC, 'claude')
         self.assertEqual(path.read_bytes(), raw)
         self.assertEqual(d.client_status(path, SPEC)['status'], 'needs_update')
-        d.install(path, SPEC, 'claude', True)
+        d.install(path, SPEC, 'claude', question.exception.token)
         entry = json.loads(path.read_text())['mcpServers'][d.SERVER]
         self.assertEqual(entry['disabledTools'], ['write'])
         self.assertEqual(entry['env']['TOKEN'], 'local')
@@ -59,7 +59,9 @@ class DesktopTests(unittest.TestCase):
         path = self.root / 'config.toml'
         raw = '# important\nmodel = "custom" # keep\n[mcp_servers.other]\ncommand="other"\n[mcp_servers.icp-blender-mcp]\ncommand="old" # target note\ndefault_tools_approval_mode="prompt"\n'
         path.write_text(raw)
-        d.install(path, SPEC, 'codex', True)
+        with self.assertRaises(d.ConfigurationConflict) as question:
+            d.install(path, SPEC, 'codex')
+        d.install(path, SPEC, 'codex', question.exception.token)
         text = path.read_text()
         for value in ['# important', '# keep', '# target note', 'default_tools_approval_mode="prompt"', 'mcp_servers.other']:
             self.assertIn(value, text)
@@ -87,6 +89,48 @@ class DesktopTests(unittest.TestCase):
         self.assertEqual(json.loads(base64.b64decode(query['config'][0])), SPEC)
         self.assertEqual(json.loads(d.exported('claude', SPEC))['mcpServers'][d.SERVER], SPEC)
         self.assertIn('[mcp_servers.icp-blender-mcp]', d.exported('codex', SPEC))
+
+    def test_confirmation_does_not_cover_later_file_or_target_changes(self):
+        path = self.root / 'mcp.json'
+        path.write_text(json.dumps({'mcpServers': {d.SERVER: {'command': 'old'}}}))
+        with self.assertRaises(d.ConfigurationConflict) as question:
+            d.install(path, SPEC, 'claude')
+        self.assertIn('localhost:9876', str(question.exception))
+        raw = path.read_bytes()
+        changed_spec = dict(SPEC, env=dict(SPEC['env'], BLENDER_MCP_PORT='12000'))
+        with self.assertRaises(d.ConfigurationConflict):
+            d.install(path, changed_spec, 'claude', question.exception.token)
+        self.assertEqual(path.read_bytes(), raw)
+        path.write_text(json.dumps({'mcpServers': {d.SERVER: {'command': 'another writer'}}}))
+        raw = path.read_bytes()
+        with self.assertRaises(d.ConfigurationConflict):
+            d.install(path, SPEC, 'claude', question.exception.token)
+        self.assertEqual(path.read_bytes(), raw)
+
+    def test_invalid_transport_and_explicit_null_are_errors(self):
+        path = self.root / 'mcp.json'
+        for entry in [None, dict(SPEC, type='http'), dict(SPEC, url='http://elsewhere')]:
+            path.write_text(json.dumps({'mcpServers': {d.SERVER: entry}}))
+            raw = path.read_bytes()
+            self.assertEqual(d.client_status(path, SPEC)['status'], 'error')
+            with self.assertRaises(ValueError):
+                d.install(path, SPEC, 'claude')
+            self.assertEqual(path.read_bytes(), raw)
+
+    def test_link_refused_before_existence_and_late_change_preserved(self):
+        path = self.root / 'mcp.json'
+        with patch.object(Path, 'is_symlink', return_value=True):
+            with self.assertRaises(RuntimeError):
+                d._load(path)
+        path.write_text('{}')
+        chmod = d.os.chmod
+        def late_change(*args):
+            chmod(*args)
+            path.write_text('{"external":true}')
+        with patch.object(d.os, 'chmod', side_effect=late_change):
+            with self.assertRaises(d.ConfigurationConflict):
+                d.install(path, SPEC, 'claude')
+        self.assertEqual(path.read_text(), '{"external":true}')
 
 
 if __name__ == '__main__':

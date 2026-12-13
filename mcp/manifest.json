@@ -1,7 +1,7 @@
 {
   "manifest_version": "0.4",
   "name": "Blender Industrial CG Platform",
-  "version": "1.0.2",
+  "version": "1.0.4",
   "description": "Natural language interface with Blender Industrial CG Platform's Python API and documentation",
   "long_description": "ICP Blender MCP (derived from Blender Lab blender_mcp) offers a natural language interface with Blender Industrial CG Platform's Python API, including Deep EXR, EXR Overscan, Atmosphere Volume, Light Motion Blur, Shadow Color, and Lightgroup Lobe Passes.\n\nThe bridge add-on is bundled with Industrial CG Platform 5.2.5 / 5.3.1 releases or can be installed from addon/blender_mcp_addon/.",
   "author": {

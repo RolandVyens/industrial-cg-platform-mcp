@@ -28,13 +28,13 @@ class Result(NamedTuple):
     age_seconds: float | None = None
     file_size_bytes: int | None = None
     backups: list[dict[str, object]] | None = None
+    input_source: str = 'live'
 
 
-def main(params: None) -> Result:
-    del params
+def main(params: dict | None) -> Result:
     import bpy  # pylint: disable=import-error,no-name-in-module
 
-    filepath = bpy.data.filepath
+    filepath = params['filepath'] if params else bpy.data.filepath
     age = None
     size = None
     backups = None
@@ -60,8 +60,9 @@ def main(params: None) -> Result:
         status="ok",
         filepath=filepath,
         is_saved=bool(filepath),
-        is_dirty=bpy.data.is_dirty,
+        is_dirty=params['is_dirty'] if params else bpy.data.is_dirty,
         age_seconds=age,
         file_size_bytes=size,
         backups=backups,
+        input_source=params['input_source'] if params else 'live',
     )

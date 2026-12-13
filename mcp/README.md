@@ -14,7 +14,7 @@ environment's `icp-blender-mcp` executable in your client configuration.
 ```sh
 pip install ./mcp
 # or from GitHub once published:
-pip install "git+https://github.com/RolandVyens/industrial-cg-platform-mcp.git@icp-blender-mcp-1.0.2#subdirectory=mcp"
+pip install "git+https://github.com/RolandVyens/industrial-cg-platform-mcp.git@icp-blender-mcp-1.0.4#subdirectory=mcp"
 ```
 
 Set `BLENDER_PATH` to your Industrial CG Platform `blender` executable if you use `*_for_cli` background tools.

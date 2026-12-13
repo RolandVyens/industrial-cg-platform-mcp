@@ -24,13 +24,16 @@ _TOOL_CALL = toolcode_wrap_with_calling_convention(toolcode_load_from_filepath(_
 def register(mcp: FastMCP) -> None:
     @mcp.tool(
         annotations=ToolAnnotations(
-            title="Render Viewport to Path",
-            readOnlyHint=True,
+            title="Render Current Scene to File",
+            readOnlyHint=False,
         )
     )
     def render_viewport_to_path(output_path: str) -> dict[str, object]:
         """
-        Render the current scene to *output_path* using current render settings.
+        Render the current scene using its render engine, not a viewport capture.
+        The basename of *output_path* is used in a unique scratch directory;
+        the result contains the actual output filename. Temporarily changes render
+        settings and writes a file; restores owned settings when the job ends.
         """
         p = Params(output_path=output_path)
         code = toolcode_format_call(_TOOL_CALL, p)

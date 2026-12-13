@@ -45,4 +45,8 @@ def register(mcp: FastMCP) -> None:
         Return path info by opening *blend_file* in background Blender.
         """
         with synced_blend_for_cli(blend_file) as synced_path:
-            return run_blender_cli(synced_path, toolcode_format_call(_TOOL_CALL, None))
+            import os
+            snapshot = os.path.normcase(os.path.realpath(synced_path)) != os.path.normcase(os.path.realpath(blend_file))
+            params = dict(filepath=os.path.abspath(blend_file), is_dirty=snapshot,
+                          input_source='saved_snapshot' if snapshot else 'disk')
+            return run_blender_cli(synced_path, toolcode_format_call(_TOOL_CALL, params))

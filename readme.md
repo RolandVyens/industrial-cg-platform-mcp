@@ -63,6 +63,13 @@ uses the same runtime and style as ViewLayer Manager. **Add to AI** supports Cla
 Desktop, Cursor, local VS Code Copilot, and Codex; **Copy Config** supports manual setup.
 No separate Python or pip installation is needed for these complete packages.
 
+Opening Configure enables the bundled extension but cancels its pending startup
+for this session. If Auto Start stays enabled, the bridge can start on the next
+Blender launch; turn it off to keep startup manual. Online Access remains required.
+Closing the configuration window keeps an already running bridge active. Closing
+during client setup cancels that worker; check configuration status afterward,
+because a complete update may already have been saved. Backups remain local.
+
 Client setup preserves other MCP entries and backs up changed configuration files.
 Updates to a conflicting ICP entry require confirmation. Unknown/commented JSON
 formats are left intact; use Copy Config to edit them manually. Codex TOML comments

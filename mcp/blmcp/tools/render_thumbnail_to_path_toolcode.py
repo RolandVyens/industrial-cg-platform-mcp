@@ -12,8 +12,6 @@ __all__ = (
     "main",
 )
 
-import contextlib
-import typing
 from collections.abc import Callable
 from typing import NamedTuple
 
@@ -36,33 +34,14 @@ class Result(NamedTuple):
     message: str | None = None
 
 
-# @include_begin: _template_backup_attrs_and_assign_multi.py
-@contextlib.contextmanager
-def _backup_attrs_and_assign_multi(
-        *obj_attrs: tuple[object, dict[str, object]],
-) -> typing.Generator[None, None, None]:
-    yield
-# @include_end
-
-
-# @include_begin: _template_deferred_tool_check_for_file_output.py
-def _deferred_tool_check_for_file_output(
-        job_type: str,
-        output_path: str,
-        restore_attrs: list[tuple[object, str, object]] | None = None,
-) -> Callable[[], dict[str, object] | None]:
-    return lambda: None
+# @include_begin: _template_render_to_file.py
+def _render_to_file(filename, overrides):
+    return {}
 # @include_end
 
 
 def main(params: Params) -> Result | Callable[[], dict[str, object] | None]:
-    import os
     import bpy  # pylint: disable=import-error,no-name-in-module
-
-    use_deferred = not bpy.app.background
-
-    # Resolve the output path inside the MCP scratch directory.
-    output_path = os.path.join(bpy.app.tempdir, "blender_mcp", os.path.basename(params.output_path))
 
     scene = bpy.context.scene
     rd = scene.render
@@ -77,13 +56,6 @@ def main(params: Params) -> Result | Callable[[], dict[str, object] | None]:
         thumb_y = _THUMB_DIMS_MAX
         thumb_x = max(int(res_x * _THUMB_DIMS_MAX / res_y), 1)
 
-    # NOTE: `filepath` is excluded from `_backup_attrs_and_assign_multi`
-    # because `write_still` reads it after the render completes. With
-    # `INVOKE_DEFAULT` the context manager would restore it before the
-    # file is written. Instead, filepath is saved/restored manually.
-    orig_filepath = rd.filepath
-    rd.filepath = output_path
-
     obj_attrs: list[tuple[object, dict[str, object]]] = [
         (rd, {
             "resolution_x": thumb_x,
@@ -95,22 +67,7 @@ def main(params: Params) -> Result | Callable[[], dict[str, object] | None]:
     ]
     if rd.engine == "CYCLES":
         obj_attrs.append((scene.cycles, {"samples": _THUMB_CYCLES_SAMPLES}))
-    elif rd.engine == "BLENDER_EEVEE_NEXT":
+    elif rd.engine in {"BLENDER_EEVEE", "BLENDER_EEVEE_NEXT"}:
         obj_attrs.append((scene.eevee, {"taa_render_samples": _THUMB_EEVEE_SAMPLES}))
 
-    render_args = ('INVOKE_DEFAULT',) if use_deferred else ()
-
-    with _backup_attrs_and_assign_multi(*obj_attrs):
-        try:
-            bpy.ops.render.render(*render_args, write_still=True)
-        except RuntimeError as ex:
-            rd.filepath = orig_filepath
-            return Result(status="error", message=str(ex))
-
-    if use_deferred:
-        return _deferred_tool_check_for_file_output(
-            'RENDER', output_path, restore_attrs=[(rd, "filepath", orig_filepath)],
-        )
-
-    rd.filepath = orig_filepath
-    return Result(status="ok", filepath=output_path)
+    return _render_to_file(params.output_path, obj_attrs)
