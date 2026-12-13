@@ -16,7 +16,7 @@ import time
 from urllib.parse import urlencode
 import uuid
 
-__all__ = ('ConfigurationConflict', 'paths', 'specification', 'matches', 'client_status',
+__all__ = ('SERVER', 'CLIENTS', 'ConfigurationConflict', 'paths', 'specification', 'matches', 'client_status',
            'install', 'exported', 'cursor_url', 'check', 'main')
 
 SERVER = 'icp-blender-mcp'
