@@ -55,6 +55,30 @@ Connectivity
 
 ## MCP Server
 
+### Bundled ICP releases
+
+New integrated Windows packages include the complete Server and pinned dependencies.
+Use the top **MCP** menu to start the bridge and open **Configure...**. The Qt window
+uses the same runtime and style as ViewLayer Manager. **Add to AI** supports Claude
+Desktop, Cursor, local VS Code Copilot, and Codex; **Copy Config** supports manual setup.
+No separate Python or pip installation is needed for these complete packages.
+
+Client setup preserves other MCP entries and backs up changed configuration files.
+Updates to a conflicting ICP entry require confirmation. Unknown/commented JSON
+formats are left intact; use Copy Config to edit them manually. Codex TOML comments
+and existing tool policies are retained. Cursor uses its native installation prompt.
+VS Code setup targets the current local Copilot user configuration, not the legacy
+editor-managed format or a remote/WSL/container session.
+
+Configured does not mean connected: reload your AI client and complete its trust
+prompts. **Check Connection** checks the bundled Server and the current Blender
+bridge, not the AI application's active session. Moving the Blender folder requires
+**Update** to refresh the absolute paths stored by clients. Closing the Qt window
+leaves the bridge running; use **Stop** to stop it. Online Access remains Blender's
+native permission, and opening configuration does not silently enable it.
+
+The standalone installation below remains available for other setups.
+
 Located in ``mcp/blmcp/``, installed as a Python package with the
 entry point ``icp-blender-mcp``.
 
