@@ -569,7 +569,10 @@ EXPECTED_TOOLS = [
     {
         "name": "render_viewport_to_path",
         "description": "\n"
-"        Render the current scene to *output_path* using current render settings.\n"
+"        Render the current scene using its render engine, not a viewport capture.\n"
+"        The basename of *output_path* is used in a unique scratch directory;\n"
+"        the result contains the actual output filename. Temporarily changes render\n"
+"        settings and writes a file; restores owned settings when the job ends.\n"
 "        ",
         "inputSchema": {
             "properties": {
