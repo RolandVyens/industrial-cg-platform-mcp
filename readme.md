@@ -62,27 +62,22 @@ An MCP client launches this process and communicates with it over
 stdio. The server connects to the add-on's TCP socket to relay
 requests to Blender.
 
-Install from this repository in a dedicated Python virtual environment (the
-command does not require a PyPI release). The fork retains the upstream
-`blmcp` Python module name; the `uvx` configuration below isolates the server
-from an existing official Blender MCP installation.
+Install from a local checkout in a dedicated environment. The upstream module
+is also named `blmcp`, so sharing its interpreter can load the wrong server.
+For example, from the repository root on Windows run
 
-```sh
-pip install "git+https://github.com/RolandVyens/industrial-cg-platform-mcp.git@icp-blender-mcp-1.0.2#subdirectory=mcp"
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install .\mcp
 ```
 
-For MCP clients that support a JSON configuration, `uvx` can launch the server:
+Give the client a distinct entry and replace both paths with your local paths.
 
 ```json
 {
   "mcpServers": {
-    "industrial-cg-platform": {
-      "command": "uvx",
-      "args": [
-        "--from",
-        "git+https://github.com/RolandVyens/industrial-cg-platform-mcp.git@icp-blender-mcp-1.0.2#subdirectory=mcp",
-        "icp-blender-mcp"
-      ],
+    "icp-blender-mcp": {
+      "command": "C:/path/to/industrial-cg-platform-mcp/.venv/Scripts/icp-blender-mcp.exe",
       "env": {
         "BLENDER_PATH": "C:/path/to/industrial-cg-platform/blender.exe"
       }
@@ -95,6 +90,29 @@ Set `BLENDER_PATH` to the actual ICP executable for background tools. The
 interactive bridge defaults to `localhost:9876`; use `BLENDER_MCP_HOST` and
 `BLENDER_MCP_PORT` if you change the extension's Host or Port preferences.
 `get_icp_environment_info` checks the connected runtime and its ICP APIs.
+
+Check that `initialize` returns the name `icp-blender-mcp` and the installed
+project version. The tool list includes `get_icp_environment_info` and
+`get_icp_environment_info_for_cli`. The client entry name can vary.
+Use separate bridge ports when running multiple Blender integrations.
+
+For background tools, a refused bridge connection allows reading the named
+file from disk. A matching open file with unsaved edits uses a temporary copy
+beside the original. A timeout, malformed response or failed save stops the
+request. Check `get_icp_environment_info_for_cli.input_source` for `disk` or
+`live_snapshot`. Synchronization depends on Blender's `bpy.data.is_dirty`.
+Background Python edits can leave that flag unset. Use the connected tools to
+inspect such changes directly or explicitly save a copy before opening it via CLI.
+Synchronous CLI runs have a 120-second limit. A nonzero Blender exit
+is a failure even if the script already printed a result.
+
+See the [DB11 review and validation plan](DB11_MCP_PLAN.zh-CN.md) for scope
+and test coverage.
+
+The offline `search_api_docs` tool accepts complete feature names in English
+and Chinese, including `Light Motion Blur` or `灯光运动模糊`, `Lightgroup Lobe Passes`
+or `灯光组分项`, and `World Environment Fog` or `环境雾`. Searches for RNA names
+still use the original full-text query.
 
 ``mcp/blmcp/data/``
    Data files bundled with the package.

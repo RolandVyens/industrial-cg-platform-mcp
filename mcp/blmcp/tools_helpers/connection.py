@@ -9,6 +9,7 @@ Used by MCP "tools" that send-code to the Blender add-on.
 """
 
 __all__ = (
+    "BlenderUnavailableError",
     "get_connection_params",
     "send_code",
 )
@@ -21,6 +22,10 @@ _DEFAULT_HOST = "localhost"
 _DEFAULT_PORT = 9876
 _TIMEOUT = 300.0
 _RECV_BUFFER_SIZE = 65536
+
+
+class BlenderUnavailableError(ConnectionError):
+    """The bridge explicitly refused the initial connection (safe disk fallback)."""
 
 
 def get_connection_params() -> tuple[str, int]:
@@ -51,7 +56,14 @@ def send_code(code: str, strict_json: bool) -> dict[str, object]:
     try:
         with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
             sock.settimeout(_TIMEOUT)
-            sock.connect((host, port))
+            try:
+                sock.connect((host, port))
+            except ConnectionRefusedError as ex:
+                raise BlenderUnavailableError(
+                    "Cannot connect to Blender Industrial CG Platform at {:s}:{:d}. "
+                    "Ensure Blender Industrial CG Platform is running with the MCP addon enabled, "
+                    "online access permitted, and the bridge server started.".format(host, port)
+                ) from ex
             sock.sendall(request.encode("utf-8"))
 
             # Read response until the null byte delimiter.
@@ -63,20 +75,16 @@ def send_code(code: str, strict_json: bool) -> dict[str, object]:
                 buf.extend(chunk)
                 if b"\0" in buf:
                     break
-    except ConnectionRefusedError as ex:
-        raise ConnectionError(
-            "Cannot connect to Blender Industrial CG Platform at {:s}:{:d}. "
-            "Ensure Blender Industrial CG Platform is running with the MCP addon enabled, "
-            "online access permitted, and the bridge server started.".format(host, port)
-        ) from ex
+    except BlenderUnavailableError:
+        raise
     except socket.timeout as ex:
         raise ConnectionError(
             "Blender connection timed out at {:s}:{:d}".format(host, port)
         ) from ex
     except OSError as ex:
         # NOTE: intentionally not catching `Exception` here.
-        # Callers use `ConnectionError` to trigger a fallback path;
-        # a broader catch would mask real bugs as connection failures.
+        # Preserve ConnectionError compatibility without treating transport failures
+        # after connecting as an offline bridge.
         raise ConnectionError(
             "Socket error communicating with Blender at {:s}:{:d}: {:s}".format(host, port, str(ex))
         ) from ex
@@ -85,11 +93,19 @@ def send_code(code: str, strict_json: bool) -> dict[str, object]:
         raise ConnectionError("Empty response from Blender")
 
     # Parse only up to the first null byte delimiter.
-    line, _sep, _rest = buf.partition(b"\0")
+    line, separator, _rest = buf.partition(b"\0")
+    if not separator:
+        raise ConnectionError("Truncated response from Blender (missing null delimiter)")
     try:
         response: dict[str, object] = json.loads(line.decode("utf-8"))
     except (json.JSONDecodeError, UnicodeDecodeError) as ex:
         raise ConnectionError(
             "Invalid response from Blender at {:s}:{:d}: {:s}".format(host, port, str(ex))
         ) from ex
+    if not isinstance(response, dict) or response.get("status") not in ("ok", "error"):
+        raise ConnectionError("Invalid response from Blender: expected a status object")
+    if response["status"] == "ok" and "result" not in response:
+        raise ConnectionError("Invalid response from Blender: missing result")
+    if response["status"] == "error" and not isinstance(response.get("message"), str):
+        raise ConnectionError("Invalid response from Blender: missing error message")
     return response

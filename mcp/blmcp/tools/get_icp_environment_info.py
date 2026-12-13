@@ -48,4 +48,6 @@ def register(mcp: FastMCP) -> None:
         *blend_file* in background Blender (using ``BLENDER_PATH``).
         """
         with synced_blend_for_cli(blend_file) as synced_path:
-            return run_blender_cli(synced_path, toolcode_format_call(_TOOL_CALL, None))
+            info = run_blender_cli(synced_path, toolcode_format_call(_TOOL_CALL, None))
+            info["input_source"] = "disk" if synced_path == blend_file else "live_snapshot"
+            return info

@@ -272,6 +272,14 @@ class TestSearchApiDocs(unittest.TestCase):
     Tests for the ``search_api_docs`` tool.
     """
 
+    def test_icp_feature_lookup(self) -> None:
+        for query in ("Light   Motion Blur", "灯光运动模糊"):
+            with self.subTest(query=query):
+                result = _call_server_tool("search_api_docs", {"query": query, "max_results": 1})
+                first = result["hits"][0]
+                self.assertEqual(first["path"], "api/bpy.types.CyclesObjectSettings.rst")
+                self.assertIn("use_motion_blur", first["text"])
+
     def test_basic_lookup(self) -> None:
         """
         Checks that the module page for a top-level API name appears in
@@ -350,7 +358,12 @@ class TestMCPServer(unittest.TestCase):
         """
         Checks that the server reports the expected public name.
         """
-        self.assertEqual(self._server_info.name, "blender-mcp")
+        self.assertEqual(self._server_info.name, "icp-blender-mcp")
+
+    def test_handshake_matches_project_version(self) -> None:
+        with open(os.path.join(_MCP_DIR, "pyproject.toml"), encoding="utf-8") as fh:
+            versions = re.findall(r'^version = "([^"]+)"', fh.read(), re.MULTILINE)
+        self.assertEqual(versions, [self._server_info.version])
 
     # -----------------------------------------------------------------
     # Instructions.
@@ -579,7 +592,7 @@ class TestMainConfiguration(unittest.TestCase):
             result = blmcp.main()
         self.assertEqual(result, 0)
         fastmcp_cls.assert_called_once_with(
-            "blender-mcp",
+            "icp-blender-mcp",
             instructions=str(self._prompts["initial_instructions"]),
         )
         mcp_instance.run.assert_called_once_with(transport="stdio")

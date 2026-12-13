@@ -110,7 +110,8 @@ async def _verify_runtime(
 
         async with stdio_client(params) as (read, write):
             async with ClientSession(read, write) as session:
-                await session.initialize()
+                init = await session.initialize()
+                assert init.serverInfo.name == "icp-blender-mcp", init.serverInfo
 
                 # 1. Live environment info before edits.
                 env_before = _parse_tool_json(
@@ -215,8 +216,15 @@ async def _verify_runtime(
                 assert cli_info["status"] == "ok", cli_info
                 assert cli_info["blender_version"] == expected_version, cli_info
                 assert cli_info["is_industrial_cg_platform"] is True, cli_info
+                assert cli_info["capabilities"]["light_motion_blur"] is True, cli_info
+                assert cli_info["input_source"] in {"disk", "live_snapshot"}, cli_info
+                if cli_info["input_source"] == "live_snapshot":
+                    assert cli_info["active_scene"]["exr_overscan"]["use_overscan"] is True, cli_info
+                assert not any(name.startswith("icp_cli_test_mcp_") for name in os.listdir(work_dir))
 
                 return {
+                    "server_name": init.serverInfo.name,
+                    "server_version": init.serverInfo.version,
                     "blender_exe": blender_exe,
                     "expected_version": expected_version,
                     "live_env_before": res_before,

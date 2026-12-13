@@ -8,8 +8,8 @@ Allows LLM assistants to interact with a running Blender Industrial CG Platform 
 ## Installation
 
 Install the MCP Server package in a dedicated Python virtual environment.
-The upstream `blmcp` module name is retained; the `uvx` client configuration
-in the repository README provides an isolated environment automatically.
+The upstream `blmcp` module name is retained. Use the absolute path to the
+environment's `icp-blender-mcp` executable in your client configuration.
 
 ```sh
 pip install ./mcp
@@ -23,7 +23,8 @@ Set `BLENDER_PATH` to your Industrial CG Platform `blender` executable if you us
 * Bundled with Industrial CG Platform 5.2.5 / 5.3.1 releases, or installable from `addon/blender_mcp_addon/`.
 * Enable **MCP (Industrial CG Platform)** in **Edit > Preferences > Add-ons**. It is included but disabled by default.
 * Allow **Online Access** in System preferences, then use **Auto Start** or **Start MCP Bridge Server**. Offline startup does not start the bridge.
-* See the [repository README](https://github.com/RolandVyens/industrial-cg-platform-mcp#readme) for an `uvx` MCP client configuration. No PyPI publication is required for these Git installation commands.
+* Check the repository README for a local client configuration. The server
+  identifies itself as `icp-blender-mcp` and offers `get_icp_environment_info`.
 
 ## Examples
 

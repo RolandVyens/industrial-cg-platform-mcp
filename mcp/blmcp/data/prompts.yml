@@ -3,7 +3,8 @@
 
 initial_instructions: |
   You have access to Blender tools to interact with a Blender Industrial CG Platform scene directly.
-  Blender Industrial CG Platform must be running with the MCP add-on enabled and connected.
+  Interactive tools require Blender Industrial CG Platform and the connected MCP add-on.
+  Bundled documentation searches work offline. Background tools can start Blender via BLENDER_PATH.
 
   IMPORTANT: Respect existing structure and naming conventions.
   NEVER assume missing values - inspect the scene first.
@@ -40,6 +41,8 @@ initial_instructions: |
     * **Light Motion Blur**:
       - Configured on light objects via `obj.cycles.use_motion_blur` and
         `obj.cycles.motion_steps` (Area portal lights are gated off).
+      - The capability flag checks the Cycles light panel. Check scene, view layer,
+        and per-light settings separately before reporting the effect as enabled.
     * **Shadow Color**:
       - Per-light: `light.shadow_color` on `PointLight`, `SpotLight`, `AreaLight`, `SunLight`.
       - Per-world: `world.cycles.shadow_color` (`bpy.types.CyclesWorldSettings`).
@@ -57,6 +60,11 @@ initial_instructions: |
       feature APIs above are aligned across 5.2.5 LTS and 5.3.1.
     * In CLI background mode (`*_for_cli`), ensure `BLENDER_PATH` points to your
       Industrial CG Platform `blender` executable.
+      Check `get_icp_environment_info_for_cli` for `input_source` (disk or live_snapshot).
+      Background Python changes may leave is_dirty false. Inspect them on the live bridge.
+    * `search_api_docs` accepts English and Chinese ICP feature names, including
+      "Light Motion Blur", "Lightgroup Lobe Passes" and "World Environment Fog".
+      To verify an attribute on a particular type, include both its type and property name.
 
   # Bundled Manuals
 

@@ -29,6 +29,9 @@ _USE_HTTP_SUPPORT = True
 
 _TRANSPORTS = ("stdio", *(("http",) if _USE_HTTP_SUPPORT else ()))
 
+# Also used when running directly from a checkout without distribution metadata.
+__version__ = "1.0.2"
+
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="MCP server for Blender Industrial CG Platform.")
@@ -57,7 +60,9 @@ def main() -> int:
     with open(os.path.join(data_dir, "prompts.yml"), encoding="utf-8") as fh:
         prompts = yaml.safe_load(fh)
 
-    mcp = FastMCP("blender-mcp", instructions=str(prompts["initial_instructions"]))
+    mcp = FastMCP("icp-blender-mcp", instructions=str(prompts["initial_instructions"]))
+    # FastMCP 1.x otherwise announces the SDK's own version in initialize.
+    mcp._mcp_server.version = __version__
 
     # Auto-discover and register all tools (they are never un-registered).
     import blmcp.tools as tools_pkg
