@@ -220,7 +220,7 @@ def _confirmation_token(path, raw, spec):
 def _target_description(entry):
     env = entry.get('env', {})
     return (str(entry.get('command', '(unset)')) + '\n' + str(entry.get('args', [])) + '\n' +
-            str(env.get('BLENDER_MCP_HOST', 'localhost')) + ':' + str(env.get('BLENDER_MCP_PORT', '9876')))
+            str(env.get('BLENDER_MCP_HOST', 'localhost')) + ':' + str(env.get('BLENDER_MCP_PORT', '9877')))
 
 
 def install(path, spec, client, confirm=False):
@@ -326,7 +326,7 @@ def main(directory, manifest):
     parser.add_argument('--action', required=True, choices=['status', 'copy', 'install', 'check'])
     parser.add_argument('--client', choices=CLIENTS)
     parser.add_argument('--host', default='localhost')
-    parser.add_argument('--port', type=int, default=9876)
+    parser.add_argument('--port', type=int, default=9877)
     parser.add_argument('--confirm-token', default='')
     parser.add_argument('--blender-pid', type=int, default=0)
     args = parser.parse_args()

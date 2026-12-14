@@ -124,7 +124,7 @@ Give the client a distinct entry and replace both paths with your local paths.
 ```
 
 Set `BLENDER_PATH` to the actual ICP executable for background tools. The
-interactive bridge defaults to `localhost:9876`; use `BLENDER_MCP_HOST` and
+interactive bridge defaults to `localhost:9877`; use `BLENDER_MCP_HOST` and
 `BLENDER_MCP_PORT` if you change the extension's Host or Port preferences.
 `get_icp_environment_info` checks the connected runtime and its ICP APIs.
 

@@ -44,6 +44,16 @@ class PortCollisionTests(unittest.TestCase):
                 connection, _ = other.accept()
                 connection.close()
 
+    def test_worker_default_uses_icp_port(self):
+        output = io.StringIO()
+        with patch.object(desktop, 'specification', return_value={}) as specification, \
+             patch.object(desktop, 'paths', return_value={}), \
+             patch.object(sys, 'argv', ['worker', '--action', 'status']), \
+             contextlib.redirect_stdout(output):
+            self.assertEqual(desktop.main(Path('.'), {}), 0)
+        self.assertEqual(specification.call_args.args[3], 9877)
+        self.assertEqual(self.server.DEFAULT_PORT, 9877)
+
     def test_own_listener_cannot_be_taken_and_restarts(self):
         self.server.start('127.0.0.1', 0)
         port = self.server._state.sock.getsockname()[1]

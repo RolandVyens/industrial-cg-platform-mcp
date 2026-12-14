@@ -19,7 +19,7 @@ import os
 import socket
 
 _DEFAULT_HOST = "localhost"
-_DEFAULT_PORT = 9876
+_DEFAULT_PORT = 9877
 _TIMEOUT = 300.0
 _RECV_BUFFER_SIZE = 65536
 

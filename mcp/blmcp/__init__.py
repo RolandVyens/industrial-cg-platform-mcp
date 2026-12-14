@@ -30,7 +30,7 @@ _USE_HTTP_SUPPORT = True
 _TRANSPORTS = ("stdio", *(("http",) if _USE_HTTP_SUPPORT else ()))
 
 # Also used when running directly from a checkout without distribution metadata.
-__version__ = "1.0.5"
+__version__ = "1.0.6"
 
 
 def main() -> int:
