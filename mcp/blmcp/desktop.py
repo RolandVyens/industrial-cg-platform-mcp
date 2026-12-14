@@ -352,7 +352,11 @@ def main(directory, manifest):
     except ConfigurationConflict as ex:
         result = dict(ok=False, status='conflict', confirmation_required=bool(ex.token),
                       confirmation_token=ex.token, message=str(ex))
+    except TimeoutError:
+        result = dict(ok=False, status='error', message=(
+            'The MCP connection check timed out. Check that the bridge address is available '
+            'and belongs to this Blender.'))
     except Exception as ex:
-        result = dict(ok=False, status='error', message=str(ex))
+        result = dict(ok=False, status='error', message=str(ex) or type(ex).__name__)
     print(json.dumps(result, ensure_ascii=True))
     return 0 if result['ok'] else 1
