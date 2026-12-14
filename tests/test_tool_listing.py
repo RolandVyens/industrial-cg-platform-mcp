@@ -9,6 +9,7 @@ Checks that the MCP server exposes the expected tool listing.
 __all__ = ()
 
 import asyncio
+import inspect
 import os
 import sys
 import unittest
@@ -765,9 +766,17 @@ class TestToolListing(unittest.TestCase):
 
     def test_tools_match_expected(self) -> None:
         """
-        Checks that the live tool listing exactly matches ``EXPECTED_TOOLS``.
+        Checks the complete tool contract, normalizing docstring indentation.
         """
-        self.assertEqual(self._tools, EXPECTED_TOOLS)
+        # Python 3.13 strips common indentation when compiling docstrings.
+        # Keep names, annotations, schemas and description text fully checked.
+        def canonical(tools):
+            return [
+                {**tool, "description": inspect.cleandoc(tool["description"])}
+                for tool in tools
+            ]
+
+        self.assertEqual(canonical(self._tools), canonical(EXPECTED_TOOLS))
 
 
 def _update_expected_tools() -> None:
