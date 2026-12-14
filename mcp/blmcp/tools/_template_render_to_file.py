@@ -40,13 +40,18 @@ def _render_to_file(filename, overrides):
             return state['result']
         state['done'] = True
         try:
-            actual_path = rd.frame_path()
+            # frame_path() adds animation frame digits; write_still does not.
+            # Let Blender resolve extensions/views and consume this job's unique directory.
+            products = sorted(os.path.join(directory, name) for name in os.listdir(directory)
+                              if os.path.isfile(os.path.join(directory, name)) and
+                              os.path.getsize(os.path.join(directory, name)) > 0)
             if error or state['cancelled'] or not state['complete']:
                 result = {'status': 'error', 'message': error or 'Render canceled or did not complete'}
-            elif not os.path.isfile(actual_path) or os.path.getsize(actual_path) == 0:
+            elif not products:
                 result = {'status': 'error', 'message': 'Render completed but output file was not created'}
             else:
-                result = {'status': 'ok', 'filepath': actual_path}
+                result = {'status': 'ok', 'filepath': output if output in products else products[0],
+                          'filepaths': products}
         except Exception as ex:
             result = {'status': 'error', 'message': str(ex)}
         finally:

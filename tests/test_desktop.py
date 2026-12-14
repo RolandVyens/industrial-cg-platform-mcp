@@ -90,6 +90,21 @@ class DesktopTests(unittest.TestCase):
         self.assertEqual(json.loads(d.exported('claude', SPEC))['mcpServers'][d.SERVER], SPEC)
         self.assertIn('[mcp_servers.icp-blender-mcp]', d.exported('codex', SPEC))
 
+    def test_linux_bundle_paths_and_xdg_client_location(self):
+        directory = self.root / 'mcp'
+        directory.mkdir()
+        binary = self.root / 'blender'
+        binary.write_bytes(b'fake fixture')
+        python = self.root / '5.3/python/bin/python3.13'
+        python.parent.mkdir(parents=True)
+        python.write_bytes(b'fake fixture')
+        manifest = dict(family='5.3', blender_executable='blender', python_executable='5.3/python/bin/python3.13')
+        spec = d.specification(directory, manifest, 'localhost', 9876)
+        self.assertEqual(spec['command'], str(python))
+        self.assertEqual(spec['env']['BLENDER_PATH'], str(binary))
+        with patch.object(d.sys, 'platform', 'linux'), patch.dict(d.os.environ, {'XDG_CONFIG_HOME': str(self.root/'xdg')}):
+            self.assertEqual(d.paths(home=self.root)['claude'], self.root/'xdg/Claude/claude_desktop_config.json')
+
     def test_confirmation_does_not_cover_later_file_or_target_changes(self):
         path = self.root / 'mcp.json'
         path.write_text(json.dumps({'mcpServers': {d.SERVER: {'command': 'old'}}}))

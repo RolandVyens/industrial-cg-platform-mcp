@@ -57,11 +57,17 @@ Connectivity
 
 ### Bundled ICP releases
 
-New integrated Windows packages include the complete Server and pinned dependencies.
+New integrated Windows and Linux x86_64 packages include the complete Server and platform-specific pinned dependencies.
 Use the top **MCP** menu to start the bridge and open **Configure...**. The Qt window
 uses the same runtime and style as ViewLayer Manager. **Add to AI** supports Claude
 Desktop, Cursor, local VS Code Copilot, and Codex; **Copy Config** supports manual setup.
 No separate Python or pip installation is needed for these complete packages.
+
+Linux packages use their bundled `5.x/python/bin/python3.13` and the existing
+Qt 6.9.3/X11 runtime. The Server wheel is shared across platforms; native
+dependency wheels and executable paths are selected for each package. On Linux,
+Claude Desktop configuration follows `~/.config/Claude` (or `XDG_CONFIG_HOME`),
+while Cursor, local VS Code Copilot and Codex retain their standard home paths.
 
 Opening Configure enables the bundled extension but cancels its pending startup
 for this session. If Auto Start stays enabled, the bridge can start on the next

@@ -33,8 +33,11 @@ class ConfigurationConflict(RuntimeError):
 def paths(home=None, appdata=None):
     home = Path(home) if home is not None else Path.home()
     appdata = Path(appdata or os.environ.get('APPDATA') or home / 'AppData/Roaming')
+    claude = appdata / 'Claude/claude_desktop_config.json'
+    if sys.platform.startswith('linux'):
+        claude = Path(os.environ.get('XDG_CONFIG_HOME') or home / '.config') / 'Claude/claude_desktop_config.json'
     return {
-        'claude': appdata / 'Claude/claude_desktop_config.json',
+        'claude': claude,
         'cursor': home / '.cursor/mcp.json',
         'vscode': Path(os.environ.get('COPILOT_HOME') or home / '.copilot') / 'mcp-config.json',
         'codex': Path(os.environ.get('CODEX_HOME') or home / '.codex') / 'config.toml',
@@ -44,11 +47,12 @@ def paths(home=None, appdata=None):
 def specification(directory, manifest, host, port):
     directory = Path(directory).resolve()
     root = directory.parent
-    python = root / manifest['family'] / 'python/bin/python.exe'
-    if not python.is_file() or not (root / 'blender.exe').is_file():
+    python = root / manifest.get('python_executable', manifest['family'] + '/python/bin/python.exe')
+    blender = root / manifest.get('blender_executable', 'blender.exe')
+    if not python.is_file() or not blender.is_file():
         raise RuntimeError('The bundled Python or Blender executable is missing')
     return dict(command=str(python), args=['-I', str(directory / 'launcher.py')], env={
-        'BLENDER_PATH': str(root / 'blender.exe'),
+        'BLENDER_PATH': str(blender),
         'BLENDER_MCP_HOST': host, 'BLENDER_MCP_PORT': str(port),
     })
 
