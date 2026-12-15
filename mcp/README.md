@@ -5,26 +5,34 @@ A lightweight MCP (Model Context Protocol) server dedicated to **Blender Industr
 
 Allows LLM assistants to interact with a running Blender Industrial CG Platform instance - inspecting scenes, checking ICP capabilities (`get_icp_environment_info`), querying bundled ICP Python API docs, executing Python code, rendering, and navigating the interface.
 
-## Installation
+## Setup
 
-Install the MCP Server package in a dedicated Python virtual environment.
-The upstream `blmcp` module name is retained. Use the absolute path to the
-environment's `icp-blender-mcp` executable in your client configuration.
+Industrial CG Platform 5.2.5 LTS and 5.3.1 include `icp-blender-mcp` **1.0.6**,
+its dependencies and the bridge on Windows x64 and Linux x86_64 (Beta).
+No separate Python or server installation is needed.
+
+1. Open **MCP > Configure...** in Blender. The bridge add-on is disabled by
+   default. Opening the window enables it without starting the bridge.
+2. With **Allow Online Access** enabled, click **Start** to listen on `localhost:9877`.
+3. Click **Add** or **Copy Config** for Claude Desktop, Cursor, local VS Code
+   Copilot or Codex. Reload the client and review its trust prompts.
+
+See the [MCP setup guide](../readme.md#mcp-server) for startup preferences,
+connection checks and client configuration.
+
+### Optional installation from source
+
+Use a dedicated Python 3.10+ environment because the upstream server also uses
+the `blmcp` module name. From the repository root, run
 
 ```sh
-pip install ./mcp
-# or from GitHub once published:
-pip install "git+https://github.com/RolandVyens/industrial-cg-platform-mcp.git@icp-blender-mcp-1.0.4#subdirectory=mcp"
+python -m pip install ./mcp
 ```
 
-Set `BLENDER_PATH` to your Industrial CG Platform `blender` executable if you use `*_for_cli` background tools.
-
-### Add-on
-* Bundled with Industrial CG Platform 5.2.5 / 5.3.1 releases, or installable from `addon/blender_mcp_addon/`.
-* Enable **MCP (Industrial CG Platform)** in **Edit > Preferences > Add-ons**. It is included but disabled by default.
-* Allow **Online Access** in System preferences, then use **Auto Start** or **Start MCP Bridge Server**. Offline startup does not start the bridge.
-* Check the repository README for a local client configuration. The server
-  identifies itself as `icp-blender-mcp` and offers `get_icp_environment_info`.
+Give the client the absolute path to the environment's `icp-blender-mcp`
+executable. Set `BLENDER_PATH` to the Industrial CG Platform executable for
+`*_for_cli` tools. Use `get_icp_environment_info` to check the running Blender
+instance.
 
 ## Examples
 

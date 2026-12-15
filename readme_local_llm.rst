@@ -7,7 +7,7 @@ Prerequisites
 
 - This repository.
 - `LLAMA.cpp <https://github.com/ggml-org/llama.cpp>`__ (version 8218 or newer).
-- Blender 5.1.
+- Industrial CG Platform 5.2.5 LTS or 5.3.1 with the bundled bridge.
 
 
 Components
@@ -20,13 +20,13 @@ with a brief explanation of what they do.
    Runs the LLM model.
 
 ``chat_client``: ``./chat_client/chat_client.py``
-   A simple text mode chat client that connects ``llama.cpp`` to ``blender_mcp``.
+   A simple text mode chat client that connects ``llama.cpp`` to ``icp-blender-mcp``.
 
-``blender_mcp``: ``./mcp/``
+``icp-blender-mcp``: ``./mcp/``
    The MCP server that provides tools and connects the ``chat_client`` to ``blender_mcp_addon``.
 
 ``blender_mcp_addon``: ``./addon/``
-   The Blender MCP add-on which connects Blender to the ``blender_mcp`` server.
+   The Blender MCP add-on which connects Blender to the ``icp-blender-mcp`` server.
 
 ``blender``: (external project)
    An instance of Blender running ``blender_mcp_addon``,
@@ -38,27 +38,26 @@ with a brief explanation of what they do.
 Setup
 =====
 
-Using ``virtualenv`` is optional but assumed in the instructions below.
+This example runs the ICP server from a source checkout with Python 3.10+ in a POSIX shell.
+The built-in Blender client setup needs no separate Python installation.
 
 Create & Activate a Virtual Environment:
    .. code-block::
 
-      virtualenv .venv -p python
-      source .venv/bin/activate
+      python3 -m venv .venv
+      . .venv/bin/activate
 
 Install Requirements & Blender MCP:
    .. code-block::
 
-      pip install -r mcp/requirements.txt
-      pip install -e mcp
+      python -m pip install -e ./mcp
 
-   Check that ``blender-mcp`` runs (it will do nothing, press Ctrl-C to exit).
+   Check the installed command with ``icp-blender-mcp --help``.
 
-Build the Blender Extension:
-   .. code-block::
-
-      blender -c extension build --source-dir ./addon/blender_mcp_addon
-      blender -c extension install-file blender_mcp_addon-0.1.0.zip --repo=user_default
+Start the bundled bridge:
+   Open Industrial CG Platform and enable **Allow Online Access**.
+   Choose **MCP > Start Bridge**. Leave Blender running while using either
+   client below. The default bridge address is ``localhost:9877``.
 
 Download a Model via LLAMA.cpp:
    .. code-block::
@@ -97,15 +96,9 @@ Run the chat client:
 
    .. code-block::
 
-      python chat_client/chat_client.py openai --api-url http://localhost:8080
+      python chat_client/chat_client.py --server-command icp-blender-mcp openai --api-url http://localhost:8080
 
-   Note that this will start ``blender-mcp``.
-
-Run Blender:
-   Ensure "Online Access" is enabled.
-
-   In the Add-on preferences, check the "MCP Bridge Server" is running,
-   if not - start it.
+   This starts ``icp-blender-mcp`` over stdio.
 
 
 LLAMA.CPP Web UI
@@ -116,14 +109,14 @@ Ensure the ``llama-server`` is running:
 
       llama-server --jinja --hf-repo $HF_REPO --hf-file $HF_FILE
 
-Run ``blender-mcp`` with HTTP enabled:
+Run ``icp-blender-mcp`` with HTTP enabled:
    Activate the virtual-environment (if you haven't already).
 
    .. code-block::
 
-      blender-mcp --transport http --port 9191
+      icp-blender-mcp --transport http --port 9191
 
-Connect LLAMA.CPP to ``blender-mcp``:
+Connect LLAMA.CPP to ``icp-blender-mcp``:
    - Open ``http://127.0.0.1:8080/`` in a web browser - you should see a chat prompt.
    - Click on the "Cog" icon at the top right.
    - Click on the "MCP" section in the settings.
@@ -132,10 +125,4 @@ Connect LLAMA.CPP to ``blender-mcp``:
    - Click on "Update", you should see server instructions, tools ... etc.
    - Enable the MCP server (a switch at the top right).
 
-     NOTE: for each new chat, you will need to enable ``blender-mcp`` from the web UI.
-
-Run Blender:
-   Ensure "Online Access" is enabled.
-
-   In the Add-on preferences, check the "MCP Bridge Server" is running,
-   if not - start it.
+     NOTE: for each new chat, you will need to enable ``icp-blender-mcp`` from the web UI.

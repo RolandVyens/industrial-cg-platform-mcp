@@ -1,107 +1,65 @@
 # Industrial CG Platform Blender MCP (`icp-blender-mcp`)
 
-## Overview
-
-A lightweight MCP (Model Context Protocol) server dedicated to **Blender Industrial CG Platform** (5.2.5 LTS / 5.3.1), derived from the official Blender Lab [blender_mcp](https://projects.blender.org/lab/blender_mcp) project under GPL-3.0-or-later.
-
-It bundles the full Industrial CG Platform Python API reference (including Deep EXR, EXR Overscan, Atmosphere Volume / World Environment Fog, Light Motion Blur, Shadow Color, and Lightgroup Lobe Passes), ICP-specific LLM instructions (`prompts.yml`), and the `get_icp_environment_info` diagnostic tool.
-
-----
-
-The project is deliberately small, maintainable, and does no more than
-necessary. It has two components that communicate over a TCP socket:
-
-- A **Blender add-on** (`addon/blender_mcp_addon/`) that runs inside Blender Industrial CG Platform and executes requests (bundled with ICP 5.2.5 / 5.3.1 releases).
-- An **MCP server** (`icp-blender-mcp`) that runs as a separate process, launched by the MCP client.
-
-The data flow is:
-```
-MCP Client  <= MCP/stdio =>  icp-blender-mcp  <= TCP socket =>  Blender ICP Add-on
-```
-
-
-## Blender Add-on
-
-Located in ``addon/blender_mcp_addon/``.
-
-A Blender extension that allows the MCP server to communicate with a
-running Blender instance. Enable **MCP (Industrial CG Platform)** in
-**Edit > Preferences > Add-ons**. The bridge is included in the Windows
-5.2.5 LTS and 5.3.1 packages and is disabled by default.
-
-Allow **Online Access** in Blender's System preferences to start the bridge.
-After enabling the extension, its **Auto Start** preference controls startup;
-otherwise use **Start MCP Bridge Server**. Offline Blender startup remains
-available and does not start a listener. Background `*_for_cli` tools use
-`BLENDER_PATH` and do not require the interactive bridge.
-
-The add-on provides a preferences panel for configuring the host, port,
-and an optional auto-start setting.
-
-### Functionality Overview
-
-Note that this is intended to be a fairly minimal add-on.
-
-Connectivity
-   - Auto-start (optional), is non-blocking any issues can be viewed from the preferences.
-   - Configurable polling intervals (active and idle rates) from preferences to avoid excessive overhead.
-   - Client timeout protection - stalled connections are evicted.
-   - Start/stop operators accessible from the preferences panel.
-   - Deferred responses are supported only by the interactive add-on server;
-     background mode requires requests to complete synchronously and rejects deferred results.
-
-
-
+Connect an MCP client to **Industrial CG Platform** to inspect scenes, query the
+bundled Python API reference, run Blender scripts and render. This project is
+derived from Blender Lab's [blender_mcp](https://projects.blender.org/lab/blender_mcp)
+and licensed under [GPL-3.0-or-later](LICENSE).
 
 ## MCP Server
 
-### Bundled ICP releases
+Industrial CG Platform [5.3.1](https://github.com/RolandVyens/industrial-cg-platform/releases/tag/industrial-cg-platform-5.3.1-r4)
+and [5.2.5 LTS](https://github.com/RolandVyens/industrial-cg-platform/releases/tag/industrial-cg-platform-5.2.5-r4)
+include **`icp-blender-mcp` 1.0.6**, its dependencies and the Blender bridge in
+both the Windows x64 ZIP and Linux x86_64 Beta archive. No separate server,
+Python or pip installation is needed.
 
-New integrated Windows and Linux x86_64 packages include the complete Server and platform-specific pinned dependencies.
-Use the top **MCP** menu to start the bridge and open **Configure...**. The Qt window
-uses the same runtime and style as ViewLayer Manager. **Add to AI** supports Claude
-Desktop, Cursor, local VS Code Copilot, and Codex; **Copy Config** supports manual setup.
-No separate Python or pip installation is needed for these complete packages.
+1. In Blender, open **MCP > Configure...** from the top bar. The menu is always
+   available. The bridge add-on is disabled by default. Opening the window for
+   the first time enables the add-on without opening a listening socket.
+2. With **Allow Online Access** enabled in Blender, click **Start** in the window
+   or choose **MCP > Start Bridge**. The default address is `localhost:9877`.
+3. Click **Add** for Claude Desktop, Cursor, local VS Code Copilot or Codex.
+   Use **Copy Config** for manual setup. Reload the client and review its trust
+   prompts.
+4. Use **Check Connection** to test the bundled server and Blender bridge.
+   To check the connection from your client, ask it to run
+   `get_icp_environment_info` and report the active Blender build.
 
-Linux packages use their bundled `5.x/python/bin/python3.13` and the existing
-Qt 6.9.3/X11 runtime. The Server wheel is shared across platforms; native
-dependency wheels and executable paths are selected for each package. On Linux,
-Claude Desktop configuration follows `~/.config/Claude` (or `XDG_CONFIG_HOME`),
-while Cursor, local VS Code Copilot and Codex retain their standard home paths.
+### Blender Add-on
 
-Opening Configure enables the bundled extension but cancels its pending startup
-for this session. If Auto Start stays enabled, the bridge can start on the next
-Blender launch; turn it off to keep startup manual. Online Access remains required.
-Closing the configuration window keeps an already running bridge active. Closing
-during client setup cancels that worker; check configuration status afterward,
-because a complete update may already have been saved. Backups remain local.
+**Auto Start** is on by default. Once you save preferences with the add-on
+enabled, the bridge starts on subsequent GUI launches if Blender allows online
+access. Turn off **Auto Start** for manual startup. Background mode ignores
+this setting. Closing the configuration window leaves a running bridge active.
+Use **Stop** to stop it.
 
-Client setup preserves other MCP entries and backs up changed configuration files.
-Updates to a conflicting ICP entry require confirmation. Unknown/commented JSON
-formats are left intact; use Copy Config to edit them manually. Codex TOML comments
-and existing tool policies are retained. Cursor uses its native installation prompt.
-VS Code setup targets the current local Copilot user configuration, not the legacy
-editor-managed format or a remote/WSL/container session.
+The window and **Edit > Preferences > Add-ons > MCP (Industrial CG Platform)**
+share the host, port, startup delay, polling and logging settings. Stop the
+bridge before changing its address. Use different ports for multiple bridges.
 
-Configured does not mean connected: reload your AI client and complete its trust
-prompts. **Check Connection** checks the bundled Server and the current Blender
-bridge, not the AI application's active session. Moving the Blender folder requires
-**Update** to refresh the absolute paths stored by clients. Closing the Qt window
-leaves the bridge running; use **Stop** to stop it. Online Access remains Blender's
-native permission, and opening configuration does not silently enable it.
+### Client configuration
 
-The standalone installation below remains available for other setups.
+Use **Update** after moving the Blender folder to refresh the client's absolute
+paths. Setup preserves other MCP entries, backs up changed files and asks
+before replacing a conflicting ICP entry. Use **Copy Config** to edit unsupported
+or commented JSON manually. Codex TOML comments and tool policies are retained.
+Closing the window during setup cancels the worker. Check the client settings
+afterward, since an update may already have been saved.
 
-Located in ``mcp/blmcp/``, installed as a Python package with the
-entry point ``icp-blender-mcp``.
+Cursor opens its own installation prompt. VS Code setup targets the current
+local Copilot user configuration. Configure remote, WSL and container sessions
+separately. On Linux, Claude Desktop settings use `~/.config/Claude` or the
+`Claude` directory under `XDG_CONFIG_HOME`.
 
-An MCP client launches this process and communicates with it over
-stdio. The server connects to the add-on's TCP socket to relay
-requests to Blender.
+### Optional installation from source
 
-Install from a local checkout in a dedicated environment. The upstream module
-is also named `blmcp`, so sharing its interpreter can load the wrong server.
-For example, from the repository root on Windows run
+The MCP client launches `icp-blender-mcp` as a separate process over stdio.
+For interactive tools, the server sends requests over TCP to the Blender
+add-on in [`addon/blender_mcp_addon/`](addon/blender_mcp_addon/).
+
+For a custom setup, install from this checkout in a dedicated Python 3.10+
+environment. The upstream server also uses the module name `blmcp`. On Windows,
+run these commands in PowerShell from the repository root.
 
 ```powershell
 python -m venv .venv
@@ -123,15 +81,14 @@ Give the client a distinct entry and replace both paths with your local paths.
 }
 ```
 
-Set `BLENDER_PATH` to the actual ICP executable for background tools. The
-interactive bridge defaults to `localhost:9877`; use `BLENDER_MCP_HOST` and
-`BLENDER_MCP_PORT` if you change the extension's Host or Port preferences.
-`get_icp_environment_info` checks the connected runtime and its ICP APIs.
+Set `BLENDER_PATH` to the ICP executable for background `*_for_cli` tools.
+These tools can launch Blender without a running bridge. If you change the
+bridge address, set `BLENDER_MCP_HOST` and `BLENDER_MCP_PORT` to match.
 
-Check that `initialize` returns the name `icp-blender-mcp` and the installed
-project version. The tool list includes `get_icp_environment_info` and
-`get_icp_environment_info_for_cli`. The client entry name can vary.
-Use separate bridge ports when running multiple Blender integrations.
+Check that `initialize` returns the name `icp-blender-mcp` and version `1.0.6`.
+The tool list includes `get_icp_environment_info` and
+`get_icp_environment_info_for_cli`. Only the interactive bridge supports
+deferred responses.
 
 For background tools, a refused bridge connection allows reading the named
 file from disk. A matching open file with unsaved edits uses a temporary copy
@@ -143,33 +100,20 @@ inspect such changes directly or explicitly save a copy before opening it via CL
 Synchronous CLI runs have a 120-second limit. A nonzero Blender exit
 is a failure even if the script already printed a result.
 
-See the [DB11 review and validation plan](DB11_MCP_PLAN.zh-CN.md) for scope
-and test coverage.
+## Tools and API reference
 
-The offline `search_api_docs` tool accepts complete feature names in English
-and Chinese, including `Light Motion Blur` or `灯光运动模糊`, `Lightgroup Lobe Passes`
+See [readme_tools.rst](readme_tools.rst) for the available tools and
+[readme_local_llm.rst](readme_local_llm.rst) for a local llama.cpp setup.
+
+The reference covers Deep EXR, EXR Overscan, Atmosphere Volume, Light Motion
+Blur, Shadow Color and Lightgroup Lobe Passes. The offline `search_api_docs`
+tool accepts complete feature names in English and Chinese, including
+`Light Motion Blur` or `灯光运动模糊`, `Lightgroup Lobe Passes`
 or `灯光组分项`, and `World Environment Fog` or `环境雾`. Searches for RNA names
 still use the original full-text query.
 
-``mcp/blmcp/data/``
-   Data files bundled with the package.
-
-   - ``prompts.yml`` provides instructions sent to the LLM at
-     connection time.
-   - ``api/`` contains Blender Python API reference in RST format.
-   - ``manual/`` contains Blender user manual excerpts in RST format.
-
-``mcp/blmcp/tools/``
-   Each tool is a single module, auto-discovered at startup.
-   Modules ending in ``_toolcode`` contain code that runs inside
-   Blender (sent to the add-on for execution) and are skipped during
-   discovery.
-
-``mcp/blmcp/tools_helpers/``
-   Shared utilities used by tools. Tools should not import from each
-   other; shared logic lives here instead.
-
-
-### Tools
-
-See [readme_tools.rst](readme_tools.rst) for the tools the MCP server exposes.
+- [`mcp/blmcp/data/`](mcp/blmcp/data/) contains ICP instructions in `prompts.yml`,
+  the Python API reference in `api/` and manual excerpts in `manual/`.
+- [`mcp/blmcp/tools/`](mcp/blmcp/tools/) contains the tools discovered at startup.
+  Modules ending in `_toolcode` run inside Blender and are skipped during discovery.
+- [`mcp/blmcp/tools_helpers/`](mcp/blmcp/tools_helpers/) contains shared utilities.
